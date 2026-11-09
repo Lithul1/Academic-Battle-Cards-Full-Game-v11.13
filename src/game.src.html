@@ -8694,8 +8694,8 @@ function abcPcLensPanels(c){
 }
 function abcPcLensHand(c,idx,straty,deal){
   if(!abcPfOn()) return '';
-  const you=S.you, cp=straty && !you.crit;
-  return `<div class="hc crit pc-lens ${cp?'playable':'spent'}${deal}" data-idx="${idx}">${abcPcLensFace(c,'hand','<div class="pfl-foot">'+(you.crit?'A Lens is already active':'Tap to deploy')+'</div>')}</div>`;
+  const you=S.you, cp=straty;
+  return `<div class="hc crit pc-lens ${cp?'playable':'spent'}${deal}" data-idx="${idx}">${abcPcLensFace(c,'hand','<div class="pfl-foot">'+(you.crit?'Tap to swap':'Tap to deploy')+'</div>')}</div>`;
 }
 /* the Lens in the Inspect column: same card, plus the thesis button and a close */
 function abcPcLensInsp(P,side){
@@ -9365,7 +9365,7 @@ function abcDdKind(c){
   if(!c) return '';
   if(c.cat==='abc') return 'abc';
   if(c.cat==='char') return (S&&S.drawn)?'char':'';
-  if(c.cat==='crit') return (S&&S.you&&!S.you.crit)?'lens':'';
+  if(c.cat==='crit') return (S&&S.you)?'lens':'';   /* fix_lens_swap */
   if(c.cat==='bookmark'){ const e=c.effect;
     if(ABC_BM_OWN.indexOf(e)>=0) return 'bmown'; if(ABC_BM_BENCH.indexOf(e)>=0) return 'bmbench'; if(ABC_BM_FOE.indexOf(e)>=0) return 'bmfoe';
     if(ABC_BM_ACTIVE.indexOf(e)>=0) return 'bmact'; if(ABC_BM_SIDE.indexOf(e)>=0) return 'bmside'; }
@@ -9385,11 +9385,11 @@ handViewModal=function(){
   const lensBusy=(k==='lens' && !!S.you.crit);
   const B=function(cls,d,ico,lbl,extra,dis,tip){ return '<button type="button" class="hv2-b '+cls+(dis?' off':'')+'" data-do="'+d+'"'+(dis?' disabled':'')+' title="'+(tip||lbl)+'" aria-label="'+(tip||lbl)+'"><span class="hv2-ico">'+ico+'</span>'+(extra||'')+'<span class="hv2-lbl">'+lbl+'</span></button>'; };
   let acts='';
-  if(!place) acts+=B('hv2-play','playhand','▶','Play','',lensBusy,lensBusy?'A Lens is already active':'Play card');
+  if(!place) acts+=B('hv2-play'+(lensBusy?' hv2-swap':''),'playhand',lensBusy?'⇄':'▶',lensBusy?'Swap':'Play','',false,lensBusy?('Swap Lenses: '+S.you.crit.name+' is archived with no reward'):'Play card');
   if(!place) acts+=B('hv2-disc','dischand','🗑','Discard','<i>'+disc+'</i>',disc<=0,'Discard ('+disc+' left this turn)');
   acts+=B('hv2-close','closehand','✕','Close');
   return `<div class="modal-bg" data-do="closehand"><div class="hand-view hv2 hv2-k-${k}">
-    <div class="hv2-row"><div class="hv2-col"><div class="hv-card">${card}</div>${info?`<div class="hv2-info">${info}</div>`:''}${lensBusy?'<div class="hv2-note">A Lens is already active</div>':''}</div><div class="hv2-acts">${acts}</div></div>
+    <div class="hv2-row"><div class="hv2-col"><div class="hv-card">${card}</div>${info?`<div class="hv2-info">${info}</div>`:''}${lensBusy?'<div class="hv2-note">Swapping archives <b>'+String(S.you.crit.name).replace(/</g,'&lt;')+'</b> \u2014 no reward, and its thesis progress is lost.</div>':''}</div><div class="hv2-acts">${acts}</div></div>
     ${S._discConfirm!=null?`<div class="hv-confirm"><b>Discard a Bookmark?</b><span>Bookmarks are scarce. This cannot be undone.</span>
       <div class="hv-cacts"><button class="hv-play" data-do="dischand-yes">Yes, shed it</button><button class="hv-close" data-do="dischand-no">Keep it</button></div></div>`:''}
     </div></div>`;
@@ -9450,7 +9450,7 @@ function abcDdTargets(kind,card){
     if(!live) out.push({el:side, region:true, rect:actRect, where:'active', uid:null, label:'Place '+nmc+' as your Active'});
     if(live || placing) out.push({el:row||side, region:true, rect:{l:br.left,t:br.top,rr:br.right,b:br.bottom}, where:'bench', uid:null, label:full?'Backstage is full':'Send '+nmc+' Backstage', no:full});
   } else if(kind==='lens'){
-    const z=d.querySelector('#game .you-side .lenschip') || d.querySelector('#game .lenschip'); if(z) out.push({el:z, uid:null, label:'Equip Lens'});
+    const z=d.querySelector('#game .you-side .lenschip') || d.querySelector('#game .lenschip'); if(z) out.push({el:z, uid:null, label:(S.you&&S.you.crit)?('Swap Lens \u00b7 archives '+abcDdShort(S.you.crit.name)):'Equip Lens'});
   } else if(kind==='bmact'){
     if(act){ const ch=alive('you',abcDdUid(act)); if(ch) out.push({el:act, uid:ch.uid, label:nm+' → '+abcDdShort(ch.name)}); }
   } else if(kind==='bmside'){
@@ -10964,13 +10964,13 @@ function handCard(c,idx){
   }
   if(c.cat==='crit'){
     try{ const _pc=abcPcLensHand(c,idx,straty,deal); if(_pc) return _pc; }catch(e){}   /* fix_print_cards */
-    const cp=straty && !you.crit;
+    const cp=straty;
     const img=c.img?`<img class="hcc-img" src="${c.img}" alt="${c.name}">`:`<span class="hcc-mono" style="background:${c.accent||'#444'}">${initials(c.name)}</span>`;
     return `<div class="hc crit ${cp?'playable':'spent'}${deal}" data-idx="${idx}">
       <div class="hc-top crt">◆ CRIT LENS</div>
       <div class="hcc-port">${img}</div>
       <div class="hcc-nm">${c.name}</div>
-      <div class="hcc-foot">${you.crit?'A Lens is already active':'Tap to deploy'}</div></div>`;
+      <div class="hcc-foot">${you.crit?'Tap to swap':'Tap to deploy'}</div></div>`;
   }
   if(c.cat==='char'){
     try{ const _pc=abcPcCharHand(c,idx,straty,deal); if(_pc) return _pc; }catch(e){}   /* fix_print_cards */
