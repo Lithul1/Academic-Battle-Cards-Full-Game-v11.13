@@ -5012,7 +5012,21 @@ const DATA = {
     { id:"boatsagainst", name:"Boats Against the Current", kind:"UTILITY", rarity:"C", pool:false, text:"Search your deck for 1 Act card, reveal it, and add it to your hand. Then shuffle your deck.", effect:"searchact" },
     { id:"valleyofashes", name:"The Valley of Ashes", kind:"ITEM", rarity:"C", pool:false, text:"Both Active characters lose 20 HP at the start of the next 2 turns.", effect:"poison" },
     { id:"greenlight", name:"The Green Light", kind:"BOOST", rarity:"U", pool:false, text:"Give one character ✨ Highlight. That character's next attack deals +20 damage.", effect:"horizonspromise" },
-    { id:"repeatthepast", name:"Repeat the Past", kind:"RESET", rarity:"E", pool:false, text:"Reattach up to 2 Attack and 2 Block ABC from your discard onto your Active, free of trivia.", effect:"restoration" }
+    { id:"repeatthepast", name:"Repeat the Past", kind:"RESET", rarity:"E", pool:false, text:"Reattach up to 2 Attack and 2 Block ABC from your discard onto your Active, free of trivia.", effect:"restoration" },
+    { id:"thepoppetfound", name:"The Poppet Found", kind:"UTILITY", rarity:"C", pool:false, text:"Search your deck for 1 Act card, reveal it, and add it to your hand. Then shuffle your deck.", effect:"searchact" },
+    { id:"goldencandlesticks", name:"Golden Candlesticks", kind:"SUPPORT", rarity:"C", pool:false, text:"Discard 2 random cards from the opponent's hand.", effect:"overexp" },
+    { id:"cryout", name:"Cry Out", kind:"STATUS", rarity:"U", pool:false, text:"Inflict Smudge — the enemy's next ABC attachment needs two correct answers.", effect:"smudge" },
+    { id:"spectralevidence", name:"Spectral Evidence", kind:"UTILITY", rarity:"U", pool:false, text:"The opponent reveals their hand; discard one Bookmark from it.", effect:"citation" },
+    { id:"moreweight", name:"More Weight", kind:"UTILITY", rarity:"R", pool:false, text:"Discard every Attack ABC charged on the enemy Active.", effect:"finaldraft" },
+    { id:"courtadjourns", name:"The Court Adjourns", kind:"SUPPORT", rarity:"R", pool:false, text:"Skip the opponent's next attack.", effect:"truce" },
+    { id:"hysteria", name:"Hysteria", kind:"RESET", rarity:"E", pool:false, text:"Both players discard every charged Attack ABC. Block ABC remain attached.", effect:"deadline" },
+    { id:"allhailmacbeth", name:"All Hail, Macbeth", kind:"UTILITY", rarity:"C", pool:false, text:"Search your deck for 1 Act card, reveal it, and add it to your hand. Then shuffle your deck.", effect:"searchact" },
+    { id:"knockknock", name:"Knock, Knock", kind:"STATUS", rarity:"C", pool:false, text:"Inflict Glue — the enemy Active cannot switch out or block on its next turn.", effect:"glue" },
+    { id:"outdamnedspot", name:"Out, Damned Spot", kind:"STATUS", rarity:"U", pool:false, text:"Inflict Spill and immediately discard one ABC charged on the enemy Active.", effect:"inkspill" },
+    { id:"toilandtrouble", name:"Toil and Trouble", kind:"STATUS", rarity:"U", pool:false, text:"Inflict Tear; the target's next attack costs +1 Attack ABC.", effect:"loosebind" },
+    { id:"vaultingambition", name:"Vaulting Ambition", kind:"UTILITY", rarity:"R", pool:false, text:"Discard one ABC from the enemy Active, then attach one ABC from your hand free of trivia.", effect:"redpen" },
+    { id:"birnamwood", name:"Birnam Wood Comes", kind:"RESET", rarity:"R", pool:false, text:"You and your opponents active characters are swapped with one from backstage.", effect:"roundrobin" },
+    { id:"tomorrowtomorrow", name:"Tomorrow, and Tomorrow", kind:"ITEM", rarity:"E", pool:false, text:"Discard your hand. Your Active's attack is instantly fully charged and its next attack deals +40 damage.", effect:"burnnotes" },
   ],
   // -------- 1ST EDITION (Commander) CARDS --------
   firsteds: [
@@ -5042,7 +5056,7 @@ const DATA = {
         atk:{n:"General's Wrath",t:"Gains Pierce, ignoring the defender's blocks and buffs. Othello takes 20 Sacrifice recoil.",cost:4,dmg:70,flags:["pierce"],sacrifice:20,label:"70/4"},
         blk:{n:"Tragic Realization",t:"Grants Othello \ud83d\udee1\ufe0f Laminate structural protection.",cost:2,block:50,grant:"laminate",label:"50/2"} },
       { id:"proctor_1e", name:"John Proctor (1E)", deck:"crucible", hp:100, archetype:'Trickster', accent:"#B53A2C", img:"", fe:true, base:["crucible","jproctor"],
-        passive:{id:"myname",name:"Because It Is My Name!",text:"Once per turn, attach 1 ABC to Proctor free of trivia. Caveat: Proctor carries a permanent, uncleansable 🫟 Spill (−10 HP each turn).",freeAttach:1,spillLock:true},
+        passive:{id:"myname",name:"Because It Is My Name!",text:"Once per turn, attach 1 ABC to Proctor free of trivia. Caveat: Proctor carries a permanent, uncleansable 🫟 Spill (−10 HP each turn).",bonusAttachOnCorrect:true,spillLock:true},
         atk:{n:"Righteous Denunciation",t:"Deals +10 damage for every Bookmark in your discard pile (max +30).",cost:2,dmg:40,bmDiscardBonus:10,bmDiscardCap:30,label:"40+/2"},
         blk:{n:"Unyielding Integrity",t:"Caps incoming damage at 20 for this Battle Phase. Discard 1 attached Block ABC after use.",cost:2,blockType:"capto",cap:20,postDiscardBlk:1,label:"Cap20/2"} },
       { id:"macbeth_1e", name:"Macbeth (1E)", deck:"macbeth", hp:110, archetype:'Fallen', accent:"#7A1F2B", img:"", fe:true, base:["macbeth","macbeth"],
@@ -5424,10 +5438,30 @@ window.ABC_BOSS_IMGPOS={"dyefone":"44% 40%","sandroid":"48% 40%","sinstaram":"50
       name:"Tragic Avenger", hp:160, archetype:"Force of Nature", accent:"#8A8170",
       atk:{n:"Vengeful Shot", t:"God's Retribution is worth the price. Costs 10 of your own HP.", cost:4, dmg:90, sacrifice:10, label:"90/4"},
       blk:{n:"Endurance Shield", t:"A man can only take but so much... +10 each of your turns it stays in play.", cost:3, block:30, blockType:"perTurn", base:30, step:10, label:"30+/3"},
-      passive:{id:"the_eyes_of_t_j_eckleburg", name:"The Eyes of T. J. Eckleburg", text:"Attacks deal +30 against the character that knocked out Myrtle Wilson. Caveat: it can never be healed.", vsKillerOf:"myrtle", dmgAdd:30, noHeal:true} }
+      passive:{id:"the_eyes_of_t_j_eckleburg", name:"The Eyes of T. J. Eckleburg", text:"Attacks deal +30 against the character that knocked out Myrtle Wilson. Caveat: it can never be healed.", vsKillerOf:"myrtle", dmgAdd:30, noHeal:true} },
+    {id:"lady_macbeth_the_haunted_que", deck:"macbeth", act:2, from:"lady_macbeth", base:["macbeth", "lady_macbeth"], plot:"hit", starter:false, name:"The Haunted Queen", hp:150, archetype:"Outlaw", accent:"#5C2E6B", atk:{n:"Pour My Spirits", t:"“Come, you spirits that tend on mortal thoughts, unsex me here.” Inflict 🪸 Siphon — 10 HP a turn for 2 turns, half returned.", cost:3, dmg:50, siphon:{amt:10, turns:2, leech:5, mode:"hp"}, label:"50/3"}, blk:{n:"A Little Water", t:"“A little water clears us of this deed.” Caps incoming damage at 20.", cost:2, blockType:"capto", cap:20, label:"20/2"}},
+    {id:"lady_macbeth_the_undone", deck:"macbeth", act:3, from:"lady_macbeth_the_haunted_que", base:["macbeth", "lady_macbeth"], plot:"climaxQ", resolution:"tragic", starter:false, name:"The Undone", hp:180, archetype:"Fallen", accent:"#5C2E6B", atk:{n:"Out, Damned Spot", t:"“Screw your courage to the sticking place.” +10 each turn it stays in play.", cost:3, dmg:40, dmgType:"perTurn", base:40, step:10, label:"40+/3"}, blk:{n:"All the Perfumes", t:"“My hands are of your colour, but I shame to wear a heart so white.” Clear 🫆 Smudge.", cost:2, block:30, blockType:"cleanse", blkCleanse:"smudge", label:"30/2"}, passive:{id:"sleepwalking", name:"Sleepwalking", text:"At the start of each of your turns, reveal the top card of your deck; if it is an ABC, attach it to this card free of trivia. Caveat: it can never clear a status from itself.", topAttachTurn:true, noSelfCleanse:true}},
+    {id:"macduff_the_truth_seeker", deck:"macbeth", act:2, from:"macduff", base:["macbeth", "macduff"], plot:"hit", name:"The Truth Seeker", hp:160, archetype:"Sentinel", accent:"#27496D", atk:{n:"Show Thy Face", t:"“Tyrant, show thy face!”", cost:2, dmg:50, label:"50/2"}, blk:{n:"All Our Trumpets", t:"“Make all our trumpets speak.” Caps incoming damage at 10.", cost:2, blockType:"capto", cap:10, label:"10/2"}},
+    {id:"macduff_agent_of_justice", deck:"macbeth", act:3, from:"macduff_the_truth_seeker", base:["macbeth", "macduff"], plot:"climaxQ", resolution:"comic", name:"Agent of Justice", hp:200, archetype:"Outlaw", accent:"#27496D", atk:{n:"Turn, Hell-hound", t:"“O horror, horror, horror!” Gains 🗡️ Pierce.", cost:3, dmg:50, flags:["pierce"], label:"50/3"}, blk:{n:"Feel It as a Man", t:"“I must also feel it as a man.” Prevent the next 🩹 Glue.", cost:2, block:30, immuneNext:["glue"], label:"30/2"}, passive:{id:"untimely_ripped", name:"Untimely Ripped", text:"Attacks deal +30 against Macbeth in any form — none of woman born, but Macduff was not. Caveat: it can never be healed.", vsCharId:"macbeth", dmgAdd:30, noHeal:true}},
+    {id:"malcolm_king_of_scotland", deck:"macbeth", act:2, from:"malcolm", base:["macbeth", "malcolm"], plot:"climaxQ", resolution:"comic", starter:false, name:"King of Scotland", hp:140, archetype:"Mentor", accent:"#3F6C3A", atk:{n:"Blood Will Have Blood", t:"“To show an unfelt sorrow is an office which the false man does easy.” Grant an ally ✨ Highlight.", cost:3, dmg:40, grantAlly:"highlight", label:"40/3"}, blk:{n:"A Charmed Life", t:"“It weeps, it bleeds, and each new day a gash is added to her wounds.” Clear one negative status from every ally.", cost:3, block:40, teamCleanse:true, label:"40/3"}, passive:{id:"the_king_s_evil", name:"The King's Evil", text:"At the start of each of your turns, heal every ally 10 HP. Caveat: its attacks never deal more than 40 damage.", teamHealTurn:10, dmgCap:40}},
+    {id:"fleance_fates_royal_ward", deck:"macbeth", act:2, from:"fleance", base:["macbeth", "fleance"], plot:"climaxQ", resolution:"comic", starter:false, name:"Fate's Royal Ward", hp:130, archetype:"Paragon", accent:"#2D6A4F", atk:{n:"Fight & Flight", t:"“Fly, good Fleance, fly!” Inflict 🪢 Tear.", cost:2, dmg:40, inflict:"tear", label:"40/2"}, blk:{n:"Cost of Murder", t:"🪃 Riposte — while charged, attackers take 20.", cost:2, block:20, riposte:{dmg:20, mode:"hp"}, label:"20/2"}, passive:{id:"the_line_of_kings", name:"The Line of Kings", text:"The first time this card would be knocked out, flip a coin: on heads it survives at 10 HP. Caveat: it can never be healed.", coinSurvive:true, noHeal:true}},
+    {id:"banquo_spectral_conscience", deck:"macbeth", act:2, from:"banquo", base:["macbeth", "banquo"], plot:"coin:tails", resolution:"tragic", starter:false, name:"Spectral Conscience", hp:120, archetype:"Urchin", accent:"#8A8A8A", atk:{n:"Astral Assault", t:"“Or have we eaten on the insane root that takes the reason prisoner?” +5 ⚔ per ⚔ and ⛊ card in your discard pile, to +40.", cost:3, dmg:20, pileScale:{counts:["atk", "blk"], step:5, cap:40}, label:"20+/3"}, blk:{n:"Voice in the Dark", t:"“What! can the devil speak true?” Clear 🩹 Glue.", cost:1, block:30, blockType:"cleanse", blkCleanse:"glue", label:"30/1"}, passive:{id:"thou_shalt_get_kings", name:"Thou Shalt Get Kings", text:"Your other characters' attacks deal +10 against Macbeth in any form. Caveat: it loses 10 HP at the start of each of your turns.", allyVsChar:{id:"macbeth", dmg:10}, drainTurn:10}},
+    {id:"abigail_voice_of_the_court", deck:"crucible", act:2, from:"abigail", base:["crucible", "abigail"], plot:"hit", name:"Voice of The Court", hp:200, archetype:"Inquisitor", accent:"#9C3B57", atk:{n:"Mark Them", t:"\"Think you to be so mighty that the power of Hell may not turn your wits?\" Inflict 🪢 Tear.", cost:2, dmg:30, inflict:"tear", label:"30/2"}, blk:{n:"Come and Try", t:"To go against the court would be a mistake. 🪃 Riposte — while charged, attackers take 20.", cost:2, block:30, riposte:{dmg:20, mode:"hp"}, label:"30/2"}},
+    {id:"abigail_the_absent_adjudicat", deck:"crucible", act:3, from:"abigail_voice_of_the_court", base:["crucible", "abigail"], plot:"climaxQ", resolution:"tragic", starter:false, name:"The Absent Adjudicator", hp:230, archetype:"Scourge", accent:"#9C3B57", atk:{n:"Cried Out Upon", t:"\"...and I will bring a pointy reckoning that will shudder you.\" Draw 1.", cost:3, dmg:60, drawAfter:1, label:"60/3"}, blk:{n:"No Confession", t:"Cowardly but effective. Clear 🩹 Glue.", cost:1, block:30, blockType:"cleanse", blkCleanse:"glue", label:"30/1"}, passive:{id:"pointy_reckoning", name:"Pointy Reckoning", text:"Attacks deal +20 against any character with 🫆 Smudge. Caveat: when it is knocked out, you discard 2 random cards.", vsStatusAdd:{status:"smudge", dmg:20}, koDiscardRandom:2}},
+    {id:"jproctor_the_accused_husband", deck:"crucible", act:2, from:"jproctor", base:["crucible", "jproctor"], plot:"hit", name:"The Accused Husband", hp:140, archetype:"Sentinel", accent:"#6E7B53", atk:{n:"Duty, Not Anger", t:"“What work you do! It's strange work for a Christian girl to hang old women!”", cost:2, dmg:50, label:"50/2"}, blk:{n:"Hold the Line", t:"“In the proper place where my beasts are bedded.” Caps incoming damage at 10.", cost:2, blockType:"capto", cap:10, label:"10/2"}},
+    {id:"jproctor_his_good_name", deck:"crucible", act:3, from:"jproctor_the_accused_husband", base:["crucible", "jproctor"], plot:"climaxQ", resolution:"comic", name:"His Good Name", hp:160, archetype:"Urchin", accent:"#6E7B53", atk:{n:"Signed and Witnessed", t:"“Oh, Elizabeth, your justice would freeze beer!” Draw 1.", cost:3, dmg:60, drawAfter:1, label:"60/3"}, blk:{n:"Stand Mute", t:"“Were I stone I would have cracked for shame this seven month” Clear 🩹 Glue.", cost:1, block:30, blockType:"cleanse", blkCleanse:"glue", label:"30/1"}, passive:{id:"homecoming", name:"Homecoming", text:"When it is knocked out, heal your team 20 HP. Caveat: its blocks never stop more than 30.", koTeamHeal:20, blockCap:30}},
+    {id:"hale_the_witch_hunter", deck:"crucible", act:2, from:"hale", base:["crucible", "hale"], plot:"hit", name:"The Witch Hunter", hp:100, archetype:"Monument", accent:"#4F6D8A", atk:{n:"A Warrant For It", t:"“Theology, sir, is a fortress; no crack in a fortress may be accounted small” Gains 🗡️ Pierce.", cost:2, dmg:30, flags:["pierce"], label:"30/2"}, blk:{n:"Too Quick for That", t:"“Until an hour before the Devil fell, God thought him beautiful in Heaven.” Prevent the next 🔥 Burn.", cost:2, block:30, immuneNext:["burn"], label:"30/2"}},
+    {id:"hale_the_broken_minister", deck:"crucible", act:3, from:"hale_the_witch_hunter", base:["crucible", "hale"], plot:"climaxQ", resolution:"tragic", starter:false, name:"The Broken Minister", hp:130, archetype:"Mentor", accent:"#4F6D8A", atk:{n:"The Right Advice", t:"“cleave not to faith when faith brings blood.” +10 each turn it stays in play.", cost:3, dmg:40, dmgType:"perTurn", base:40, step:10, label:"40+/3"}, blk:{n:"Cover Them", t:"“...private vengeance is working through this testimony.” Clear one negative status from every ally.", cost:3, block:50, teamCleanse:true, label:"50/3"}, passive:{id:"a_word_in_time", name:"A Word in Time", text:"Once per turn, after you answer a trivia question correctly, attach 1 additional ABC from your hand to this card free of trivia. Caveat: while it is your Active you cannot play Bookmarks.", bonusAttachOnCorrect:true, noBmWhileActive:true}},
+    {id:"eproctor_proctors_heart", deck:"crucible", act:2, from:"eproctor", base:["crucible", "eproctor"], plot:"hit", resolution:"comic", starter:false, name:"Proctors Heart", hp:150, archetype:"Innocent", accent:"#4F6D8A", atk:{n:"Enough to Stand", t:"“He have his goodness now. God forbid I take it from him.” Heal 20 HP.", cost:3, dmg:50, heal:20, label:"50/3"}, blk:{n:"Shake It Off", t:"“John - tell me, are we lost?” Clear 🔥 Burn and 🪢 Tear.", cost:2, block:30, blockType:"cleanse", blkCleanse:["burn", "tear"], label:"30/2"}, passive:{id:"open_door", name:"Open Door", text:"When it blocks, draw 1. Caveat: it cannot attack on the turn after it blocks.", blockDraw:1, noAttackAfterBlock:true}},
+    {id:"mary_official_of_the_court", deck:"crucible", act:2, from:"mary", base:["crucible", "mary"], plot:"climaxQ", resolution:"tragic", starter:false, name:"Official of the Court", hp:130, archetype:"Outlaw", accent:"#7A8A6A", atk:{n:"The Deposition", t:"“The Devil's loose in Salem, Mr. Proctor; we must discover where he's hiding!” +10 ⚔ for every Attack ABC charged.", cost:3, dmg:40, dmgType:"perABC", step:10, label:"40+/3"}, blk:{n:"Sworn Before God", t:"“I made a gift for you, Good Proctor. I had to sit long hours in a chair, and passed the time with sewing.” Prevent the next 🩹 Glue.", cost:2, block:30, immuneNext:["glue"], label:"30/2"}, passive:{id:"find_the_seam", name:"Find the Seam", text:"Attacks ignore 🛡️ Laminate. Caveat: this card takes +10 damage from every attack.", pierceLaminate:true, takeAdd:10}}
   ];
   D.actGate = D.actGate || {};
   D.actGate.macbeth = [
+    {tag:"climax", who:"Macbeth", q:"How does Macbeth’s understanding of the Witches' prophecies evolve by Act V?", opts:["Skeptical rejection to total reliance on fate.", "Blind trust to fatalistic realization of their double meanings.", "Fear of their power to commanding them as king.", "Ignoring warnings to seeking revenge on them."], ans:1},
+    {tag:"climax", who:"Lady Macbeth", q:"How does guilt invert Lady Macbeth’s control over the narrative?", opts:["Converts to religion to seek public forgiveness.", "Turns against Macbeth and joins Malcolm's army.", "Her ruthless ambition dissolves into sleepwalking torment and death.", "Exiled from Scotland by the nobility."], ans:2},
+    {tag:"climax", who:"Macduff", q:"Why does Macduff’s grief fuel personal vengeance rather than a bid for political power?", opts:["He prioritizes restoring the rightful heir, Malcolm, over personal ambition.", "He fears the witches will curse his lineage if he takes the throne.", "He wants to rule jointly with Fleance.", "He lacks noble status to claim the crown."], ans:0},
+    {tag:"climax", who:"Malcolm", q:"How does Malcolm prove himself fit to rule by the end of the play?", opts:["He confesses his faults to the thanes and gives the crown to Macduff.", "He bargains with Macbeth for a peaceful division of Scotland.", "He tests Macduff's loyalty, then leads the army that restores order.", "He relies on the witches' prophecies to time his return from England."], ans:2},
+    {tag:"climax", who:"Fleance", q:"Why does Fleance's escape matter to the play's ending?", opts:["It keeps alive the witches' promise that Banquo's heirs will reign.", "It gives Malcolm a living witness to Macbeth's crimes in England.", "It finally convinces Lady Macbeth to confess to Duncan's murder.", "It lets Macduff discover exactly where Macbeth's army is camped."], ans:0},
     { tag:"climax", q:"What finally breaks Macbeth\u2019s confidence in the last battle?", opts:["The witches take back their prophecy","Macduff reveals he was not born in the ordinary way","Lady Macbeth\u2019s ghost appears to him","Fleance returns with an army"], ans:1 },
     { tag:"climax", q:"How does Birnam Wood \u201ccome to Dunsinane\u201d?", opts:["A storm uproots the forest","The witches enchant the trees","Malcolm\u2019s soldiers carry cut branches as cover","Macbeth orders the wood burned"], ans:2 },
     { tag:"climax", q:"What news reaches Macbeth shortly before the final battle?", opts:["Banquo\u2019s ghost has returned","Duncan\u2019s sons have fled to France","The witches have been captured","Lady Macbeth is dead"], ans:3 },
@@ -5439,6 +5473,12 @@ window.ABC_BOSS_IMGPOS={"dyefone":"44% 40%","sandroid":"48% 40%","sinstaram":"50
     { tag:"climax", q:"How does Romeo's fatalism actively accelerate his tragic outcome?", opts:["He waits passively for the Prince's execution order.", "Believing he is \"fortune's fool,\" he acts recklessly without verifying facts.", "He refuses to duel Tybalt, causing Mercutio to disown him.", "He challenges the Montague family leadership directly."], ans:1 },
     { tag:"climax", q:"How does Juliet’s agency shift over the course of the play?", opts:["From passive obedience to radical self-determination.", "From rebellious independence to relying on the Nurse.", "From romance to seeking refuge in a convent.", "From loving Romeo to agreeing to marry Paris."], ans:0 },
     { tag:"climax", q:"Why is Tybalt's duel in Act III the turning point of the play?", opts:["It ends the feud between the two houses.", "Tybalt kills Mercutio, Romeo kills Tybalt, and Romeo is banished.", "It convinces Capulet to cancel Juliet's wedding.", "The Prince names Tybalt heir of Verona."], ans:1 }
+  ];
+  D.actGate.crucible = [
+    {tag:"climax", who:"John Proctor", q:"Why does John Proctor choose execution over signing a false public confession?", opts:["To preserve his personal name, integrity, and moral legacy for his sons.", "He expects the court to pardon him at the last moment.", "To spite Elizabeth and Reverend Hale.", "To lead an armed rebellion against Danforth."], ans:0},
+    {tag:"climax", who:"Reverend Hale", q:"How does Reverend Hale's view of court authority shift during the trials?", opts:["From doubt to strict enforcement of church law.", "From dogmatic belief in court authority to valuing human life over false confessions.", "From defending Proctor to becoming chief prosecutor.", "From fear of witchcraft to seeking political office."], ans:1},
+    {tag:"climax", who:"Abigail Williams", q:"What primary motivation drives Abigail's court accusations in Salem?", opts:["Establishing a female religious movement.", "Self-preservation, control, and personal vengeance against Elizabeth Proctor.", "Genuine religious conviction that she sees spirits.", "Financial greed to acquire neighbors' land."], ans:1},
+    {tag:"climax", who:"Mary Warren", q:"How does Mary Warren change during the trials?", opts:["She grows bolder and becomes the girls' new leader against Abigail.", "She refuses to testify and is hanged with Rebecca Nurse.", "She confesses to witchcraft to protect Elizabeth Proctor.", "She tries to tell the truth, then turns on Proctor to save herself."], ans:3}
   ];
   D.actGate.gatsby = [
     { tag:"climax", q:"What primary delusion drives Gatsby's ultimate downfall?", opts:["Inability to repay debts to Meyer Wolfsheim.", "His insistence on repeating the past and recreating his ideal image of Daisy.", "Betrayal by Nick Carraway in court.", "Lack of monetary wealth compared to Tom Buchanan."], ans:1 },
@@ -6496,6 +6536,8 @@ function applyDmg(c, amt, opts){
   let d=Math.min(amt, c.hp);
   if((S._cliffhanger||0)>0 && isActiveAny(c) && d>=c.hp){ d=Math.max(0,c.hp-1); if(!opts.quiet && typeof pushLog==='function') pushLog(`\u{1F4D6} Cliffhanger: ${c.name} holds on at 1 HP.`); }
   c.hp=Math.max(0,c.hp-d);
+  if(c.hp<=0 && c.act>1 && c.passive && c.passive.coinSurvive && !c._coinSaved){ c._coinSaved=true;
+    if(abcCoinFlip(`${c.passive.name} \u2014 ${c.name} would fall`)){ c.hp=10; d=Math.max(0,d-10); pushLog(`${c.name} survives at 10 HP.`); } }
   if(d>0) c._tookHit=true;
   return d;
 }
@@ -6706,6 +6748,7 @@ function startTurn(){
   }
   p.team.forEach(c=>{ ['hardcover','laminate','glue','costUp','plotarmor','antiq'].forEach(s=>{ if(c.status[s]) delete c.status[s]; }); });
   p.team.forEach(c=>{ if(c.hp>0) c.turnsInPlay++; });
+  cmTurnPassives(p); cmCoinTriggers(p);
   p.team.forEach(c=>{ if(c.hp>0&&c.act>1&&c.passive&&c.passive.healTurn){ const _h=healChar(c,c.passive.healTurn); if(_h>0) pushLog(`${c.passive.name}: ${c.name} heals ${_h} HP.`); } });
   feOnField(p).forEach(c=>{ if(c.passive&&c.passive.profileToggle && !c.status.highlight && !c.status.laminate){ grant(c,'highlight'); pushLog(`${c.name} shifts profile — Highlighted this turn.`); } });
   // crit per-turn tracking
@@ -6893,7 +6936,7 @@ function attach(side,handIdx,correct,targetUid){
     }
     p.attachesLeft--;
     p.critTurn.correct=(p.critTurn.correct||0)+1;
-    if(!p.flags._freeNow){ const _gb=p.team.find(c=>c.hp>0&&c.fe&&c.passive&&c.passive.bonusAttachOnCorrect);
+    if(!p.flags._freeNow){ const _gb=p.team.find(c=>c.hp>0&&(c.fe||c.act>1)&&c.passive&&c.passive.bonusAttachOnCorrect);
       if(_gb && p.flags._gbTurn!==(S._turnNo||0)){ p.flags._gbTurn=(S._turnNo||0); p.flags.feFree=(p.flags.feFree||0)+1; p.flags.feFreeTo=_gb.uid;
         pushLog(`${_gb.passive.name}: one more ABC may attach to ${_gb.name}, free of trivia.`); } }
     if(S.scrim && p===S.you){
@@ -6994,6 +7037,7 @@ function playBookmark(side,idx){
   let _bmCap = 2;
   feOnField(P).forEach(c=>{ if(c.passive&&c.passive.bookmarkCap!=null) _bmCap=Math.min(_bmCap,c.passive.bookmarkCap); });
   { const _a=active(P); if(_a&&_a.fe&&_a.passive&&_a.passive.bookmarkCapActive!=null) _bmCap=Math.min(_bmCap,_a.passive.bookmarkCapActive); }
+  { const _a2=active(P); if(_a2&&_a2.act>1&&_a2.passive&&_a2.passive.noBmWhileActive) _bmCap=0; }
   if(_bmCap<=0){ if((P.flags.bmCount||0)>=0 && side==='you') toast('No Bookmarks while she holds the circle.'); return; }
   if((P.flags.bmCount||0)>=_bmCap){ if(side==='you') toast('Up to '+_bmCap+' bookmark'+(_bmCap>1?'s':'')+' per turn.'); return; }
   const card=P.hand[idx], isYou=side==='you', act=active(P);
@@ -7473,6 +7517,7 @@ function actCanEvolve(c,a){
   if((c.turnsInPlay||0)<1) return {ok:false,why:c.name+' entered play this turn \u2014 evolve next turn.'};
   if(a.plot==='hit' && !c._tookHit && !(a.act===2 && S && ((S.you.team.indexOf(c)>=0?S.you:S.opp).flags||{})._inMediasTurn===(S._turnNo||0))) return {ok:false,why:'Plot Point 1 not met \u2014 '+c.name+' hasn\u2019t taken damage yet.'};
   if(a.plot==='climaxQ' && c._gateSpent===actTurnKey()) return {ok:false,why:'The climax attempt is spent for this turn.'};
+  if(String(a.plot||'').indexOf('coin:')===0 && c._coinOk!==actTurnKey()) return {ok:false,why:'Plot Point: the coin hasn\u2019t landed '+String(a.plot).slice(5)+' for '+c.name+' this turn.'};
   return {ok:true};
 }
 function actTargets(p,a){ return (p.team||[]).filter(function(c){ return c.hp>0 && actBaseOk(c) && actStageId(c)===a.from; }); }
@@ -7503,7 +7548,7 @@ function actEvolve(side,handIdx,c){
   if(a.passive) c.passive=clone(a.passive); else delete c.passive;
   c.act=a.act; c._actId=a.id; c.resolution=a.resolution||null;
   clearAllStatus(c);
-  if(c.passive){ if(c.passive.spillLock){ c.status.spill=true; c.status._spillLock=true; } if(c.passive.smudgeLock){ c.status.smudge=true; c.status._smudgeLock=true; } /* fix_act_passives_2 */ if(c.passive.noHealAbove) c._evoHp=c.hp; if(c.passive.noBlockOnEvolve) c._noBlockTurn=(S._turnNo||0)+1; }
+  if(c.passive){ if(c.passive.spillLock||c.passive.drainTurn){ c.status.spill=true; c.status._spillLock=true; } if(c.passive.smudgeLock){ c.status.smudge=true; c.status._smudgeLock=true; } /* fix_act_passives_2 */ if(c.passive.noHealAbove) c._evoHp=c.hp; if(c.passive.noBlockOnEvolve) c._noBlockTurn=(S._turnNo||0)+1; }
   c.turnsInPlay=0; c._grow=0; c._tookHit=false; c._evoFx=true;
   try{ abcChEv(side,{t:'evolve',act:a.act}); }catch(e){}   /* fix_challenges */
   pushLog(`\u2605 ${from} evolves into ${a.name} (Act ${roman(a.act)}) \u2014 ${taken} damage and ${c.atkCharge.length+c.blkCharge.length} charge${(c.atkCharge.length+c.blkCharge.length)===1?'':'s'} carried over.`);
@@ -7562,7 +7607,8 @@ function actGateModal(){
    brings back Act I without needing its own guard. */
 function actOnKO(p,c){
   if(!c||!c._actBase) return;
-  if(!c._offstaging&&c.passive&&c.passive.koDiscardRandom&&p.hand.length){ const _lost=p.hand.splice(rnd(p.hand.length),1)[0]; p.discard.push(_lost); pushLog(`${c.passive.name}: ${who(p)} discards a random card.`); }
+  if(!c._offstaging&&c.passive&&c.passive.koDiscardRandom&&p.hand.length){ const _n=(typeof c.passive.koDiscardRandom==='number')?c.passive.koDiscardRandom:1; let _k=0; for(;_k<_n&&p.hand.length;_k++) p.discard.push(p.hand.splice(rnd(p.hand.length),1)[0]); pushLog(`${c.passive.name}: ${who(p)} discards ${_k} random card${_k>1?'s':''}.`); }
+  if(!c._offstaging&&c.passive&&c.passive.koTeamHeal){ let _t=0; p.team.forEach(function(t){ if(t!==c&&t.hp>0) _t+=healChar(t,c.passive.koTeamHeal)||0; }); if(_t) pushLog(`${c.passive.name}: the team heals ${_t} HP.`); }
   delete c._evoHp; delete c._noBlockTurn;
   const b=c._actBase, top=c.name;
   (c._actCards||[]).forEach(function(x){ p.discard.push(x); }); c._actCards=[];
@@ -7630,6 +7676,7 @@ function doSwitch(p, newIdx, opts){
 }
 function performAttack(side,abilKey){           // == beginAttack
   if(S&&S.drawn){ const _ap=S[arguments[0]]||S.you; if(!_ap||!_ap.team[_ap.activeIdx]||_ap.team[_ap.activeIdx].hp<=0){ sideToast(side,'No Active character on the field.'); return false; } }
+  { const _me=S[arguments[0]], _am=_me&&_me.team[_me.activeIdx]; if(_am&&_am._noAtkTurn!=null&&_am._noAtkTurn===(S._turnNo||0)){ sideToast(side,_am.name+' blocked last turn and can\u2019t attack this turn.'); return false; } }
   if(S&&S.arena){ const _dp=S[arguments[0]==='you'?'opp':'you']; if(!_dp||!_dp.team[_dp.activeIdx]||_dp.team[_dp.activeIdx].hp<=0){ sideToast(side,'Nobody is on the other side of the field.'); return false; } }
   const A=S[side], att=active(A), ab=att[abilKey];
   if(!A.critTurn) A.critTurn={};
@@ -7668,8 +7715,12 @@ function performAttack(side,abilKey){           // == beginAttack
     if(_P.entryAtkAdd && (att.turnsInPlay||0)===0){ dmg+=_P.entryAtkAdd; pushLog(`${_P.name}: +${_P.entryAtkAdd} on the turn it evolves.`); }
     if(_P.statusedAtkAdd && STATUS_NEG.some(function(x){ return att.status[x]; })){ dmg+=_P.statusedAtkAdd; pushLog(`${_P.name}: +${_P.statusedAtkAdd} while ${att.name} carries a negative status.`); }
     if(_P.inflictAtkAdd && (ab.inflict||ab.inflictChoice||ab.siphon||ab.inflictIfHas)){ dmg+=_P.inflictAtkAdd; pushLog(`${_P.name}: +${_P.inflictAtkAdd} on an attack that afflicts.`); }
+    if(_P.vsStatusAdd && def && def.status && def.status[_P.vsStatusAdd.status]){ dmg+=(_P.vsStatusAdd.dmg||0); pushLog(`${_P.name}: +${_P.vsStatusAdd.dmg||0} against ${def.name}.`); }
+    if(_P.vsCharId && def && cmIsChar(def,_P.vsCharId)){ dmg+=(_P.dmgAdd||0); pushLog(`${_P.name}: +${_P.dmgAdd||0} against ${def.name}.`); }
     if(_P.vsKillerOf && def && (def._killedIds||[]).indexOf(_P.vsKillerOf)>=0){ dmg+=(_P.dmgAdd||0); pushLog(`${_P.name}: +${_P.dmgAdd||0} \u2014 ${def.name} knocked out ${actStageName(_P.vsKillerOf)}.`); }
   }
+  { const _A=S[sideOfChar(att)]; ((_A&&_A.team)||[]).forEach(function(t){ const _v=t!==att&&t.hp>0&&t.act>1&&t.passive&&t.passive.allyVsChar; if(_v&&def&&cmIsChar(def,_v.id)){ dmg+=(_v.dmg||0); pushLog(`${t.passive.name}: +${_v.dmg||0} against ${def.name}.`); } }); }   /* fix_precon_cm_engine */
+  if(def&&def.act>1&&def.passive&&def.passive.takeAdd){ dmg+=def.passive.takeAdd; pushLog(`${def.passive.name}: ${def.name} takes +${def.passive.takeAdd}.`); }
   if(att.act>1&&att.passive&&att.passive.lowHpAtkAdd&&att.hp>0&&att.hp<att.maxHp/2){ dmg+=att.passive.lowHpAtkAdd; pushLog(`${att.passive.name||att.name}: +${att.passive.lowHpAtkAdd} damage below half health.`); }
   if((att.fe||att.act>1)&&att.passive&&att.passive.soloBonus&&isSoloAlive(A)){ /* fix_act_passives_2 */ dmg+=att.passive.soloBonus; pushLog(`${att.name} stands alone — +${att.passive.soloBonus} damage.`); }
   if((att.fe||att.act>1)&&att.passive&&att.passive.statusDmgBonus&&STATUS_NEG.some(x=>def.status[x])){ /* fix_act_passives_2 */ dmg+=att.passive.statusDmgBonus; pushLog(`${att.name}: +${att.passive.statusDmgBonus} against an afflicted target.`); }
@@ -7860,6 +7911,9 @@ function finishAttack(blocked,negated,forceNet){
   S.lastAtk={ side:side, name:ab.n, dmg:dmg, inflict:[].concat(ab.inflict||[]).filter(Boolean) };   /* Plagiarism source */
   net=applyDmg(def,net);
   if(S.arena&&S._tel){ try{ arenaTelAtk(att,def,net,blocked,negated); }catch(e){} }
+  if((blocked>0||negated)&&def.hp>0&&def.act>1&&def.passive){ const _dk=sideOfChar(def);
+    if(def.passive.blockDraw){ drawN(_dk,def.passive.blockDraw); pushLog(`${def.passive.name}: ${def.name}'s side draws ${def.passive.blockDraw}.`); }
+    if(def.passive.noAttackAfterBlock) def._noAtkTurn=(S._turnNo||0)+1; }
   pushLog(`${att.name} uses ${ab.n}: ${net} damage to ${def.name}. (${def.hp}/${def.maxHp} HP)`);
   flashLog(side,'atk',`${att.name} uses ${ab.n} \u2014 ${net} damage to ${def.name}.`);
   if(pierce) pushLog(`${ab.n} pierced the defense!`);
@@ -7870,9 +7924,9 @@ function finishAttack(blocked,negated,forceNet){
   if(ab.stripBlocks && def.blkCharge.length){ const n=def.blkCharge.length; D.discard.push(...def.blkCharge.splice(0)); pushLog(`Quick-Sand Crash buries ${def.name}'s defense — ${n} Block ABC lost.`); }
   if(!symbolsOff(side)){
     if(ab.inflictIfHas && def.hp>0){ const _p=[].concat(ab.inflict)[0], _h=ab.inflictIfHas.has, _t=ab.inflictIfHas.then; if(def.status[_h]){ if(inflict(def,_t)) pushLog(`${def.name} already had ${statusName(_h)} \u2014 afflicted with ${statusName(_t)}!`); } else if(_p){ if(inflict(def,_p)) pushLog(`${def.name} is afflicted with ${statusName(_p)}.`); } }
-    if(ab.inflict && !ab.inflictIfHas && def.hp>0){ [].concat(ab.inflict).forEach(function(_st){ if(inflict(def,_st,ab.pierceLaminate)) pushLog(`${def.name} is afflicted with ${statusName(_st)}.`); }); }
-    if(atkCtx&&atkCtx.condInflict && def.hp>0){ if(inflict(def,atkCtx.condInflict,ab.pierceLaminate)) pushLog(`${def.name} is afflicted with ${statusName(atkCtx.condInflict)}.`); }
-    if(ab.inflictChoice && ab.inflictChoice.length && def.hp>0){ const opts=ab.inflictChoice; const pick=opts.find(s=>!def.status[s])||opts[rnd(opts.length)]; if(inflict(def,pick,ab.pierceLaminate)) pushLog(`${def.name} is afflicted with ${statusName(pick)}.`); }
+    if(ab.inflict && !ab.inflictIfHas && def.hp>0){ [].concat(ab.inflict).forEach(function(_st){ if(inflict(def,_st,ab.pierceLaminate||cmPierceLam(att))) pushLog(`${def.name} is afflicted with ${statusName(_st)}.`); }); }
+    if(atkCtx&&atkCtx.condInflict && def.hp>0){ if(inflict(def,atkCtx.condInflict,ab.pierceLaminate||cmPierceLam(att))) pushLog(`${def.name} is afflicted with ${statusName(atkCtx.condInflict)}.`); }
+    if(ab.inflictChoice && ab.inflictChoice.length && def.hp>0){ const opts=ab.inflictChoice; const pick=opts.find(s=>!def.status[s])||opts[rnd(opts.length)]; if(inflict(def,pick,ab.pierceLaminate||cmPierceLam(att))) pushLog(`${def.name} is afflicted with ${statusName(pick)}.`); }
     if(ab.stripPos && def.hp>0 && def.status[ab.stripPos]){ delete def.status[ab.stripPos]; pushLog(`${def.name} loses ${statusName(ab.stripPos)}.`); }
     if(atkCtx&&atkCtx.condFoeDiscard){ for(let i=0;i<atkCtx.condFoeDiscard;i++){ if(D.hand.length) D.discard.push(D.hand.splice(rnd(D.hand.length),1)[0]); } pushLog(`${who(D)} is forced to discard ${atkCtx.condFoeDiscard} card.`); }
     if(ab.grant){ grant(att,ab.grant); pushLog(`${att.name} gains ${ab.grant}.`); }
@@ -11685,6 +11739,29 @@ PXD.tyes={frames:10,fps:14,draw:function(P,f){ const C=PXC;   /* correct: green 
   if(f>=2&&f<=7){ const k=f-1; P.ring(32,32,8+k*5,C.green2,k>=4?1:0); P.ring(32,32,6+k*5,C.white,2); }
   if(f>=3&&f<=8){ const r=pxRng(41); for(let i=0;i<6;i++){ const a=r()*6.28, rr=14+r()*14+(f-3)*2; P.star4(32+Math.cos(a)*rr,32+Math.sin(a)*rr,(f+i)%2?1:2,C.green2); } }
 }};
+/* pixel coin (fix_precon_cm_engine): spins, settles on heads (crown) or tails (quill) */
+function pxCoinDraw(heads){ return function(P,f){ const C=PXC, cx=32, cy=32, spin=f<10;
+  const w=spin?Math.max(1,Math.round(Math.abs(Math.cos(f*0.75))*14)):14, lift=spin?Math.round(Math.sin(f/9*Math.PI)*14):0, y=cy-lift;
+  for(let yy=-14;yy<=14;yy++) for(let xx=-w;xx<=w;xx++) if((xx*xx)/(w*w||1)+(yy*yy)/196<=1){ const edge=(xx*xx)/((w-1.5)*(w-1.5)||1)+(yy*yy)/156>1;
+    P.px(cx+xx,y+yy, edge?C.gold:(spin&&f%2?C.gold2:C.yellow)); }
+  if(!spin){ if(heads){ [[-6,-2],[-6,4],[6,-2],[6,4],[-3,1],[0,-3],[3,1]].forEach(function(o){ P.px(cx+o[0],y+o[1],C.dred); });
+        for(let i=-6;i<=6;i++) P.px(cx+i,y+5,C.dred); for(let i=-6;i<=6;i++) P.px(cx+i,y+6,C.dred); }
+      else { for(let i=0;i<12;i++) P.px(cx-5+i,y+6-i,C.dred); for(let i=0;i<4;i++){ P.px(cx+3+i,y-4+i,C.dred); P.px(cx+5+i,y-6+i,C.dred); } }
+      if(f>=11){ const r=pxRng(9); for(let i=0;i<8;i++){ const a=r()*6.28, d=16+(f-10)*3; P.px(cx+Math.cos(a)*d,y+Math.sin(a)*d,r()<.5?C.white:C.gold2,f>=13?1:0); } } }
+  else { P.px(cx-w+2,y-6,C.white); } }; }
+PXD.coinH={frames:15,fps:14,draw:pxCoinDraw(true)};
+PXD.coinT={frames:15,fps:14,draw:pxCoinDraw(false)};
+function abcPxCoin(heads){
+  if(!abcPxOn()) return false;
+  const fx=abcPxFx(); if(!fx||!fx.coinH) return false;
+  const W=window.innerWidth, H=window.innerHeight, sc=Math.max(2,Math.min(4,Math.round(Math.min(W,H)*.3/PXN))), size=PXN*sc;
+  const o=abcPxLayer({left:W/2-size/2,top:H*.42-size/2,width:size,height:size},999); o.classList.add('pxstamp');
+  const ms=abcPxSprite(o,heads?'coinH':'coinT',sc,size/2,size/2);
+  setTimeout(function(){ if(o.isConnected) abcPxPop(o,heads?'HEADS!':'TAILS!',heads?PXC.gold2:PXC.teal2,Math.max(2,sc-1),96); },Math.round(ms*0.66));
+  document.body.appendChild(o); setTimeout(function(){ o.remove(); },Math.max(ms,1100)+400);
+  return true;
+}
+if(typeof window!=='undefined' && window.ABC_PXFX){ window.ABC_PXFX.coin=abcPxCoin; }
 PXD.tno={frames:10,fps:14,draw:function(P,f){ const C=PXC;   /* not quite: red cross scribbled, ink splats, a shake */
   const dx=[0,0,0,0,-2,2,-1,1,0,0][f], d=f>=8?(f===9?2:1):0, g1=Math.min(1,(f+1)/2), g2=Math.max(0,Math.min(1,(f-1)/2));
   const stroke=function(x0,y0,x1,y1,g){ if(g<=0) return; const ex=x0+(x1-x0)*g, ey=y0+(y1-y0)*g; P.thick(x0+dx,y0,ex+dx,ey,3,C.ink,d); P.thick(x0+dx,y0,ex+dx,ey,2,C.red2,d); P.line(x0+dx-1,y0,ex+dx-1,ey,C.yellow,d?2:1); };
@@ -15707,6 +15784,47 @@ function arenaOffstageStart(uid){ if(!S) return; const p=S.you;
   askPick('Offstage \u2014 which Backstage character?', el.map(function(c){ return {label:`${c.name} (${c.hp}/${c.maxHp} HP, ${c.atkCharge.length+c.blkCharge.length} ABC)`, val:c.uid}; }),
     function(id){ const c=p.team.find(function(t){ return t.uid===id; }); if(c) go(c); }); }
 
+/* ================= Crucible + Macbeth precon support (fix_precon_cm_engine) =================
+   New Act passives (flags come from the catalog's passive_json):
+     vsStatusAdd{status,dmg}  attacks deal +dmg against a target carrying that status
+     vsCharId + dmgAdd        attacks deal +dmgAdd against that character in any form (base, Act, 1E)
+     allyVsChar{id,dmg}       your OTHER characters deal +dmg against that character in any form
+     takeAdd                  this card takes +N from every attack
+     pierceLaminate           this card's attacks ignore Laminate
+     drainTurn                loses N HP at the start of each of your turns (a locked Spill)
+     teamHealTurn             heals every ally N at the start of each of your turns
+     topAttachTurn            start of turn: reveal your top card; an ABC attaches here free
+     koTeamHeal               when it is knocked out, heal the rest of your team N
+     blockCap                 its blocks never stop more than N
+     blockDraw / noAttackAfterBlock   draw N when it blocks / it can't attack on your next turn
+     coinSurvive              the first time it would be knocked out, flip: heads = it survives at 10 HP
+     bonusAttachOnCorrect     (now also on Act cards) one extra attach to it after a correct answer
+     noBmWhileActive          you can't play Bookmarks while it is your Active
+   Coin flips: abcCoinFlip(label) flips (Math.random, so seeded sims replay), logs the
+   result and plays the pixel coin. Used by the "coin:heads|tails" evolution trigger and
+   by coinSurvive; any future coin effect should call it too. */
+function cmIsChar(t,id){ return !!t && (t.id===id || (t.fe&&t.base&&t.base[1]===id)); }
+function cmPierceLam(att){ return !!(att&&att.act>1&&att.passive&&att.passive.pierceLaminate); }
+function abcCoinFlip(label){ const heads=Math.random()<0.5;
+  pushLog(`\uD83E\uDE99 ${label} \u2014 the coin lands ${heads?'HEADS':'TAILS'}.`);
+  try{ if(typeof abcPxCoin==='function') abcPxCoin(heads); }catch(e){}
+  return heads; }
+/* start of a player's turn: coin-flip evolution triggers */
+function cmCoinTriggers(p){ if(!p||!p.hand) return; const key=actTurnKey();
+  p.hand.forEach(function(card){ if(card.cat!=='act') return; const a=actById(card.actId); if(!a||String(a.plot||'').indexOf('coin:')!==0) return;
+    const want=String(a.plot).slice(5)==='heads';
+    actTargets(p,a).forEach(function(c){ if(c._coinFlipTurn===key||(c.turnsInPlay||0)<1) return; c._coinFlipTurn=key;
+      const h=abcCoinFlip(`${c.name} \u2014 Plot Point (${want?'heads':'tails'} to evolve)`);
+      if(h===want){ c._coinOk=key; pushLog(`${c.name} may become ${a.name} this turn.`); } }); }); }
+/* start of a player's turn: passives that tick */
+function cmTurnPassives(p){ p.team.forEach(function(c){ if(!(c.hp>0&&c.act>1&&c.passive)) return; const P=c.passive;
+    if(P.teamHealTurn){ let tot=0; p.team.forEach(function(t){ if(t.hp>0) tot+=healChar(t,P.teamHealTurn)||0; }); if(tot) pushLog(`${P.name}: your team heals ${tot} HP.`); }
+    if(P.topAttachTurn && p.deck.length){ const top=p.deck[p.deck.length-1];
+      if(top && top.cat==='abc'){ p.deck.pop(); (top.type==='BLOCK'?c.blkCharge:c.atkCharge).push(top); pushLog(`${P.name}: ${c.name} takes the top card \u2014 a ${top.type==='BLOCK'?'Block':'Attack'} ABC, attached free.`); }
+      else pushLog(`${P.name}: the top card is not an ABC.`); } }); }
+
+(function(){ const _cmCB=calcBlock; calcBlock=function(ch,ab){ const r=_cmCB.apply(this,arguments);
+  if(r&&ch&&ch.act>1&&ch.passive&&ch.passive.blockCap&&typeof r.amt==='number'&&r.amt>ch.passive.blockCap) r.amt=ch.passive.blockCap; return r; }; })();
 window.ABC_DEBUG = {
   abcArenaOn, abcArenaFit, abcLayoutSync, abcInspectHtml,   /* fix_board_layout_v1 */
   defaultDeck:(k)=>defaultDeck(k), compFor:(k)=>compFor(k), poolAb:(k)=>poolAb(k),

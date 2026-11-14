@@ -86,7 +86,7 @@ def read_xlsx(path):
                 t, s = c.get('t'), int(c.get('s', 0))
                 v = c.find('m:v', NS)
                 if t == 's':
-                    val = shared[int(v.text)] if v is not None else ''
+                    val = shared[int(v.text)] if (v is not None and v.text) else ''
                 elif t == 'inlineStr':
                     val = ''.join(x.text or '' for x in c.iter('{%s}t' % NS['m']))
                 elif t in ('str', 'e'):
@@ -94,7 +94,7 @@ def read_xlsx(path):
                 elif t == 'b':
                     val = bool(int(v.text)) if v is not None else ''
                 else:
-                    if v is None: val = ''
+                    if v is None or v.text is None or v.text.strip() == '': val = ''   # empty <v/> (some exporters)
                     else:
                         num = float(v.text)
                         if s in date_styles:   # repair: 10/2 stored as a date
@@ -358,11 +358,13 @@ def main():
     ap.add_argument('--src', default='src/game.src.html')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--decks', default='')
+    ap.add_argument('--skip', default='', help='card ids to leave untouched, comma-separated (e.g. hecate_1e)')
     a = ap.parse_args()
     if not os.path.exists(a.src): raise SystemExit('Source not found: %s (run from the repo root)' % a.src)
     s = open(a.src, encoding='utf8').read()
     if 'romeojuliet' not in s: raise SystemExit('This does not look like the live src/game.src.html.')
     decks = set(x.strip() for x in a.decks.split(',') if x.strip())
+    skip = set(x.strip() for x in a.skip.split(',') if x.strip())
     sheets = read_xlsx(a.catalog)
     for need in ('Characters', '1st Editions'):
         if need not in sheets: raise SystemExit('Catalog is missing the "%s" sheet.' % need)
@@ -388,6 +390,7 @@ def main():
     for r in base_rows:
         dk = str(r['deck']).strip()
         if decks and dk not in decks: continue
+        if str(r['id']).strip() in skip: notes.append('%s skipped (--skip)' % r['id']); continue
         reg = region(s[:chars_reg[1]], r'^    %s: \[' % re.escape(dk), chars_reg[0])
         if not reg: notes.append('deck "%s" is not in the game — %s skipped' % (dk, r['id'])); continue
         lit = find_literal(s, reg[0], reg[1], str(r['id']).strip())
@@ -396,6 +399,7 @@ def main():
     for r in fe_rows:
         dk = str(r['deck']).strip()
         if decks and dk not in decks: continue
+        if str(r['id']).strip() in skip: notes.append('1E %s skipped (--skip)' % r['id']); continue
         lit = find_literal(s, fe_reg[0], fe_reg[1], str(r['id']).strip())
         if not lit: notes.append('1E %s is not in the game — not added' % r['id']); continue
         jobs.append((lit[0], lit[1], lit[2], fe_from_row(r), FE_OWNED, True, '1E %s' % r['id']))
