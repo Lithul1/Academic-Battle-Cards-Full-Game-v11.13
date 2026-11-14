@@ -10,6 +10,11 @@ SCOPE (v1)
   * 1st Editions +
     Special Editions  -> DATA.firsteds            (passive name/text only — the
                                                   passive's engine flags are kept)
+  * Precons tab       -> the generated PRECONS block (PreCon Arena decks), between
+                         the PRECONS:BEGIN / PRECONS:END markers.  Trivia are
+                         matched by exact question text, Bookmarks and Lenses by
+                         id.  Any unmatched card or a deck that isn't 2+12+30+14+4
+                         stops the tool before anything is written.
   * Bookmarks         -> REPORT ONLY.  Decks store Bookmarks by array index, and
                          the game's list no longer matches catalog order, so
                          writing here could silently swap cards in saved decks.
@@ -81,7 +86,7 @@ def read_xlsx(path):
                 t, s = c.get('t'), int(c.get('s', 0))
                 v = c.find('m:v', NS)
                 if t == 's':
-                    val = shared[int(v.text)] if v is not None else ''
+                    val = shared[int(v.text)] if (v is not None and v.text) else ''
                 elif t == 'inlineStr':
                     val = ''.join(x.text or '' for x in c.iter('{%s}t' % NS['m']))
                 elif t in ('str', 'e'):
@@ -89,7 +94,7 @@ def read_xlsx(path):
                 elif t == 'b':
                     val = bool(int(v.text)) if v is not None else ''
                 else:
-                    if v is None: val = ''
+                    if v is None or v.text is None or v.text.strip() == '': val = ''   # empty <v/> (some exporters)
                     else:
                         num = float(v.text)
                         if s in date_styles:   # repair: 10/2 stored as a date
@@ -353,11 +358,13 @@ def main():
     ap.add_argument('--src', default='src/game.src.html')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--decks', default='')
+    ap.add_argument('--skip', default='', help='card ids to leave untouched, comma-separated (e.g. hecate_1e)')
     a = ap.parse_args()
     if not os.path.exists(a.src): raise SystemExit('Source not found: %s (run from the repo root)' % a.src)
     s = open(a.src, encoding='utf8').read()
     if 'romeojuliet' not in s: raise SystemExit('This does not look like the live src/game.src.html.')
     decks = set(x.strip() for x in a.decks.split(',') if x.strip())
+    skip = set(x.strip() for x in a.skip.split(',') if x.strip())
     sheets = read_xlsx(a.catalog)
     for need in ('Characters', '1st Editions'):
         if need not in sheets: raise SystemExit('Catalog is missing the "%s" sheet.' % need)
@@ -383,6 +390,7 @@ def main():
     for r in base_rows:
         dk = str(r['deck']).strip()
         if decks and dk not in decks: continue
+        if str(r['id']).strip() in skip: notes.append('%s skipped (--skip)' % r['id']); continue
         reg = region(s[:chars_reg[1]], r'^    %s: \[' % re.escape(dk), chars_reg[0])
         if not reg: notes.append('deck "%s" is not in the game — %s skipped' % (dk, r['id'])); continue
         lit = find_literal(s, reg[0], reg[1], str(r['id']).strip())
@@ -391,6 +399,7 @@ def main():
     for r in fe_rows:
         dk = str(r['deck']).strip()
         if decks and dk not in decks: continue
+        if str(r['id']).strip() in skip: notes.append('1E %s skipped (--skip)' % r['id']); continue
         lit = find_literal(s, fe_reg[0], fe_reg[1], str(r['id']).strip())
         if not lit: notes.append('1E %s is not in the game — not added' % r['id']); continue
         jobs.append((lit[0], lit[1], lit[2], fe_from_row(r), FE_OWNED, True, '1E %s' % r['id']))
@@ -417,18 +426,103 @@ def main():
         print('\n-- Act cards (%d) are handled by the Act-card patch, not this tool --' % len(acts))
     bm_report(sheets, s)
 
+    pre_new = None
+    if PRE_BEGIN in s and PRE_END in s:
+        pre_txt = build_precons(sheets, s)
+        if pre_txt is not None:
+            i, j = s.index(PRE_BEGIN), s.index(PRE_END) + len(PRE_END)
+            if s[i:j] != pre_txt:
+                pre_new = (i, j, pre_txt); print('\n-- PRECONS block: differs from the Precons tab; will be rewritten --')
+            else:
+                print('\n-- PRECONS block: up to date --')
+
     if not a.apply:
         print('\nDry run only. Re-run with --apply to write %s.' % a.src); return
-    if not edits:
+    if not edits and not pre_new:
         print('\nNothing to write.'); return
     back = js_eval([e[2] for e in edits])          # rendered text must read back exactly
     for e, b in zip(edits, back):
         if b != json.loads(json.dumps(e[3])): raise SystemExit('Round-trip mismatch writing a card — nothing written.')
+    # PRECONS sits outside DATA, after it in the file — splice it first so card offsets stay valid
+    if pre_new:
+        s = s[:pre_new[0]] + pre_new[2] + s[pre_new[1]:]
     for lo, hi, txt, _ in sorted(edits, key=lambda e: e[0], reverse=True):
         s = s[:lo] + txt + s[hi:]
     shutil.copy2(a.src, a.src + '.bak')
     open(a.src, 'w', encoding='utf8').write(s)
-    print('\nWrote %s (%d cards). Backup: %s.bak' % (a.src, len(edits), a.src))
+    print('\nWrote %s (%d cards%s). Backup: %s.bak' % (a.src, len(edits), ', PRECONS block' if pre_new else '', a.src))
+
+PRE_BEGIN = '/* PRECONS:BEGIN (generated by tools/sync_catalog.py from the Precons tab \u2014 do not edit by hand) */'
+PRE_END = '/* PRECONS:END */'
+PRE_SHEETS = ('Precons', 'ABC_precon_decklists')
+
+def _list_block(s, start_pat, frm):
+    reg = region(s, start_pat, frm)
+    if not reg: raise SystemExit('Could not find %s in the source.' % start_pat)
+    return reg
+
+def build_precons(sheets, s):
+    """Return the JS text of the PRECONS block, or None if there is no Precons tab."""
+    name = next((n for n in PRE_SHEETS if n in sheets), None)
+    if not name: return None
+    rows = table(sheets, name)
+    dstart = s.find('const DATA = {'); dend = match_close(s, s.index('{', dstart))
+    # Bookmarks / Lenses: id -> index, in game order
+    def ids_in(pat):
+        lo, hi = _list_block(s[:dend], pat, dstart); out = []; i = lo + 1
+        for m in re.finditer(r'\{\s*["\']?id["\']?\s*:\s*(["\'])([^"\']+)\1', s[lo:hi]):
+            out.append(m.group(2))
+        return out
+    bm_ids, cr_ids = ids_in(r'^  bookmarks: \['), ids_in(r'^  crits: \[')
+    abc_reg = _list_block(s[:dend], r'^  abcs: \{', dstart)
+    def questions(deck):
+        reg = region(s[:abc_reg[1]], r'^    %s: \[' % re.escape(deck), abc_reg[0])
+        if not reg: raise SystemExit('No trivia pool for deck "%s" in the game.' % deck)
+        qs = []
+        for m in re.finditer(r"_abc\('[AB]',\s*\d+,\s*", s[reg[0]:reg[1]]):
+            r = _JS(s); r.i = reg[0] + m.end(); qs.append(r.string())
+        return qs
+    chars = table(sheets, 'Characters')
+    act_ids = set(str(r['id']).strip() for r in chars if not blank(r.get('act')))
+    fe_deck = {str(r['id']).strip(): str(r['deck']).strip() for r in table(sheets, '1st Editions') + table(sheets, 'Special Editions') if not blank(r.get('deck'))}
+    decks, order = {}, []
+    for r in rows:
+        lab = str(r.get('deck', '')).strip()
+        if not lab: continue
+        if lab not in decks: decks[lab] = {'Commander': [], 'Character': [], 'Trivia': [], 'Bookmark': [], 'Crit Lens': []}; order.append(lab)
+        sec = str(r.get('section', '')).strip()
+        if sec not in decks[lab]: raise SystemExit('%s: unknown section "%s" in the Precons tab.' % (lab, sec))
+        decks[lab][sec].append(str(r.get('id_or_question', '')).strip())
+    out, errs = [], []
+    for lab in order:
+        D = decks[lab]
+        dk = next((fe_deck.get(c) for c in D['Commander'] if fe_deck.get(c)), None)
+        if not dk: errs.append('%s: its commanders are not in the 1st Editions sheet.' % lab); continue
+        qs = questions(dk)
+        ab = []
+        for q in D['Trivia']:
+            if q in qs: ab.append(qs.index(q))
+            else: errs.append('%s: trivia not in the game\'s %s pool: "%s"' % (lab, dk, q[:70]))
+        bm = []
+        for b in D['Bookmark']:
+            if b in bm_ids: bm.append(bm_ids.index(b))
+            else: errs.append('%s: Bookmark "%s" is not in the game.' % (lab, b))
+        cr = []
+        for c in D['Crit Lens']:
+            if c in cr_ids: cr.append(cr_ids.index(c))
+            else: errs.append('%s: Lens "%s" is not in the game.' % (lab, c))
+        ch = [c for c in D['Character'] if c not in act_ids]
+        act = [c for c in D['Character'] if c in act_ids]
+        for c in act:
+            if ('id:"%s"' % c) not in s: errs.append('%s: Act card "%s" is not in the game (run fix_precon_acts.py).' % (lab, c))
+        n = (len(D['Commander']), len(D['Character']), len(ab) + len([q for q in D['Trivia'] if q not in qs]), len(D['Bookmark']), len(D['Crit Lens']))
+        if n != (2, 12, 30, 14, 4):
+            errs.append('%s: deck is %d commanders + %d characters + %d trivia + %d Bookmarks + %d Lenses; precons must be 2+12+30+14+4 = 62.' % ((lab,) + n))
+        name = re.sub(r'\s*precon\s*$', '', lab, flags=re.I).strip()
+        out.append({'id': dk, 'name': name, 'd': dk, 'fe': D['Commander'], 'ch': ch, 'act': act, 'ab': ab, 'bm': bm, 'cr': cr})
+    if errs: raise SystemExit('Precons tab problems — nothing written:\n  ' + '\n  '.join(errs))
+    body = ',\n'.join('  ' + ser(d, '"') for d in out)
+    return PRE_BEGIN + '\nwindow.PRECONS = [\n' + body + '\n];\n' + PRE_END
 
 def bm_report(sheets, s):
     rows = table(sheets, 'Bookmarks')
