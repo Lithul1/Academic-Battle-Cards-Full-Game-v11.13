@@ -5030,7 +5030,7 @@ const DATA = {
     { id:"hysteria", name:"Hysteria", kind:"RESET", rarity:"E", pool:false, text:"Both players discard every charged Attack ABC. Block ABC remain attached.", effect:"deadline" },
     { id:"allhailmacbeth", name:"All Hail, Macbeth", kind:"UTILITY", rarity:"C", pool:false, text:"Search your deck for 1 Act card, reveal it, and add it to your hand. Then shuffle your deck.", effect:"searchact" },
     { id:"knockknock", name:"Knock, Knock", kind:"STATUS", rarity:"C", pool:false, text:"Inflict Glue — the enemy Active cannot switch out or block on its next turn.", effect:"glue" },
-    { id:"outdamnedspot", name:"Out, Damned Spot", kind:"STATUS", rarity:"U", pool:false, text:"Inflict Spill and immediately discard one ABC charged on the enemy Active.", effect:"inkspill" },
+    { id:"outdamnedspot", name:"What's Done Is Done", kind:"STATUS", rarity:"U", pool:false, text:"Inflict Spill and immediately discard one ABC charged on the enemy Active.", effect:"inkspill" },
     { id:"toilandtrouble", name:"Toil and Trouble", kind:"STATUS", rarity:"U", pool:false, text:"Inflict Tear; the target's next attack costs +1 Attack ABC.", effect:"loosebind" },
     { id:"vaultingambition", name:"Vaulting Ambition", kind:"UTILITY", rarity:"R", pool:false, text:"Discard one ABC from the enemy Active, then attach one ABC from your hand free of trivia.", effect:"redpen" },
     { id:"birnamwood", name:"Birnam Wood Comes", kind:"RESET", rarity:"R", pool:false, text:"You and your opponents active characters are swapped with one from backstage.", effect:"roundrobin" },
@@ -5087,10 +5087,10 @@ const DATA = {
         passive:{id:"dissolve",name:"Liquid Dissolution",text:"The Witch's attacks deal +20 against any character with a negative status. Caveat: whenever the opponent successfully attaches a Block ABC, she suffers an uncleansable 🫟 Spill (−15 HP each turn).",statusDmgBonus:20,spillOnFoeBlockAttach:15},
         atk:{n:"Winged Monkey Ambush",t:"Inflicts \ud83e\ude79 Glue on the defender (cannot switch positions next phase).",cost:2,dmg:40,inflict:"glue",label:"40/2"},
         blk:{n:"Hourglass Countdown",t:"Caps incoming damage at 20 and inflicts \ud83e\udea2 Tear on the attacker.",cost:2,blockType:"capto",cap:20,inflictAtt:"tear",label:"Cap20/2"} },
-      { id:"hecate_1e", name:"Hecate (1E)", deck:"macbeth", hp:90, archetype:'Corrupter', accent:"#2F2142", img:"", fe:true, base:["macbeth","hecate"],
-        passive:{id:"darkmagic",name:"Dark Magic",text:"An ABC that would be wasted on a full pile charges Hecate’s other move instead — ⚔ feeds ⛊ and back. Caveat: while Hecate is your Active you cannot play Bookmarks.",crossCharge:true,bookmarkCapActive:0},
-        atk:{n:"Whisper of the Wood",t:"“Beldams as you are, saucy and overbold?” Gains 🗡️ Pierce.",cost:2,dmg:30,flags:["pierce"],label:"30/2"},
-        blk:{n:"Fate’s Foresight",t:"“Security is mortals’ chiefest enemy.” Inflict 🪢 Tear on the attacker.",cost:2,block:30,inflictAtt:"tear",label:"30/2"} },
+      { id:"hecate_1e", name:"Hecate (1E)", deck:"macbeth", hp:90, archetype:"Corrupter", accent:"#2F2142", img:"", fe:true, base:["macbeth", "hecate"],
+        passive:{id:"darkmagic", name:"Dark Magic", text:"Hecate’s attack and block may be charged with either ⚔ or ⛊. Caveat: while Hecate is your Active you cannot play Bookmarks.", anyTypeCharge:true, bookmarkCapActive:0},
+        atk:{n:"Whisper of the Wood", t:"“Beldams as you are, saucy and overbold?” Gains 🗡️ Pierce.", cost:2, dmg:30, flags:["pierce"], label:"30/2"},
+        blk:{n:"Fate’s Foresight", t:"“Security is mortals’ chiefest enemy.” Inflict 🪢 Tear on the attacker.", cost:2, block:30, inflictAtt:"tear", label:"30/2"} },
       { id:"toto_1e", name:"Toto (1E)", deck:"oz", hp:80, archetype:'Urchin', accent:"#7A518E", img:"", fe:true, base:["oz","toto"],
         passive:{id:"terriervigil",name:"Terrier’s Vigil",text:"While Toto is Backstage, your Active has 🛡️ Laminate. Caveat: Toto carries a permanent, uncleansable 🫠 Spill (−10 HP each turn).",benchStatusAura:"laminate",spillLock:true},
         atk:{n:"Watch Your Ankles",t:"Small, low, and under every guard. Gains 🗡️ Pierce.",cost:1,dmg:20,flags:["pierce"],label:"20/1"},
@@ -5448,7 +5448,7 @@ window.ABC_BOSS_IMGPOS={"dyefone":"44% 40%","sandroid":"48% 40%","sinstaram":"50
       blk:{n:"Endurance Shield", t:"A man can only take but so much... +10 each of your turns it stays in play.", cost:3, block:30, blockType:"perTurn", base:30, step:10, label:"30+/3"},
       passive:{id:"the_eyes_of_t_j_eckleburg", name:"The Eyes of T. J. Eckleburg", text:"Attacks deal +30 against the character that knocked out Myrtle Wilson. Caveat: it can never be healed.", vsKillerOf:"myrtle", dmgAdd:30, noHeal:true} },
     {id:"lady_macbeth_the_haunted_que", deck:"macbeth", act:2, from:"lady_macbeth", base:["macbeth", "lady_macbeth"], plot:"hit", starter:false, name:"The Haunted Queen", hp:150, archetype:"Outlaw", accent:"#5C2E6B", atk:{n:"Pour My Spirits", t:"“Come, you spirits that tend on mortal thoughts, unsex me here.” Inflict 🪸 Siphon — 10 HP a turn for 2 turns, half returned.", cost:3, dmg:50, siphon:{amt:10, turns:2, leech:5, mode:"hp"}, label:"50/3"}, blk:{n:"A Little Water", t:"“A little water clears us of this deed.” Caps incoming damage at 20.", cost:2, blockType:"capto", cap:20, label:"20/2"}},
-    {id:"lady_macbeth_the_undone", deck:"macbeth", act:3, from:"lady_macbeth_the_haunted_que", base:["macbeth", "lady_macbeth"], plot:"climaxQ", resolution:"tragic", starter:false, name:"The Undone", hp:180, archetype:"Fallen", accent:"#5C2E6B", atk:{n:"Out, Damned Spot", t:"“Screw your courage to the sticking place.” +10 each turn it stays in play.", cost:3, dmg:40, dmgType:"perTurn", base:40, step:10, label:"40+/3"}, blk:{n:"All the Perfumes", t:"“My hands are of your colour, but I shame to wear a heart so white.” Clear 🫆 Smudge.", cost:2, block:30, blockType:"cleanse", blkCleanse:"smudge", label:"30/2"}, passive:{id:"sleepwalking", name:"Sleepwalking", text:"At the start of each of your turns, reveal the top card of your deck; if it is an ABC, attach it to this card free of trivia. Caveat: it can never clear a status from itself.", topAttachTurn:true, noSelfCleanse:true}},
+    {id:"lady_macbeth_the_undone", deck:"macbeth", act:3, from:"lady_macbeth_the_haunted_que", base:["macbeth", "lady_macbeth"], plot:"climaxQ", resolution:"tragic", starter:false, name:"The Undone", hp:180, archetype:"Fallen", accent:"#5C2E6B", atk:{n:"Here's the Smell of Blood", t:"“Screw your courage to the sticking place.” +10 each turn it stays in play.", cost:3, dmg:40, dmgType:"perTurn", base:40, step:10, label:"40+/3"}, blk:{n:"All the Perfumes", t:"“My hands are of your colour, but I shame to wear a heart so white.” Clear 🫆 Smudge.", cost:2, block:30, blockType:"cleanse", blkCleanse:"smudge", label:"30/2"}, passive:{id:"sleepwalking", name:"Sleepwalking", text:"At the start of each of your turns, reveal the top card of your deck; if it is an ABC, attach it to this card free of trivia. Caveat: it can never clear a status from itself.", topAttachTurn:true, noSelfCleanse:true}},
     {id:"macduff_the_truth_seeker", deck:"macbeth", act:2, from:"macduff", base:["macbeth", "macduff"], plot:"hit", name:"The Truth Seeker", hp:160, archetype:"Sentinel", accent:"#27496D", atk:{n:"Show Thy Face", t:"“Tyrant, show thy face!”", cost:2, dmg:50, label:"50/2"}, blk:{n:"All Our Trumpets", t:"“Make all our trumpets speak.” Caps incoming damage at 10.", cost:2, blockType:"capto", cap:10, label:"10/2"}},
     {id:"macduff_agent_of_justice", deck:"macbeth", act:3, from:"macduff_the_truth_seeker", base:["macbeth", "macduff"], plot:"climaxQ", resolution:"comic", name:"Agent of Justice", hp:200, archetype:"Outlaw", accent:"#27496D", atk:{n:"Turn, Hell-hound", t:"“O horror, horror, horror!” Gains 🗡️ Pierce.", cost:3, dmg:50, flags:["pierce"], label:"50/3"}, blk:{n:"Feel It as a Man", t:"“I must also feel it as a man.” Prevent the next 🩹 Glue.", cost:2, block:30, immuneNext:["glue"], label:"30/2"}, passive:{id:"untimely_ripped", name:"Untimely Ripped", text:"Attacks deal +30 against Macbeth in any form — none of woman born, but Macduff was not. Caveat: it can never be healed.", vsCharId:"macbeth", dmgAdd:30, noHeal:true}},
     {id:"malcolm_king_of_scotland", deck:"macbeth", act:2, from:"malcolm", base:["macbeth", "malcolm"], plot:"climaxQ", resolution:"comic", starter:false, name:"King of Scotland", hp:140, archetype:"Mentor", accent:"#3F6C3A", atk:{n:"Blood Will Have Blood", t:"“To show an unfelt sorrow is an office which the false man does easy.” Grant an ally ✨ Highlight.", cost:3, dmg:40, grantAlly:"highlight", label:"40/3"}, blk:{n:"A Charmed Life", t:"“It weeps, it bleeds, and each new day a gash is added to her wounds.” Clear one negative status from every ally.", cost:3, block:40, teamCleanse:true, label:"40/3"}, passive:{id:"the_king_s_evil", name:"The King's Evil", text:"At the start of each of your turns, heal every ally 10 HP. Caveat: its attacks never deal more than 40 damage.", teamHealTurn:10, dmgCap:40}},
@@ -6924,6 +6924,15 @@ function attach(side,handIdx,correct,targetUid){
     let pile=(card.type==='ATTACK'?act.atkCharge:act.blkCharge);
     /* Dark Magic (hecate_1e): an ABC that would be wasted on a full pile is
        redirected to the pile that still needs it. Never adds charges. */
+    /* Dark Magic, catalog version (fix_cm_followups): Hecate's moves take either ABC type.
+       Any ABC charges her attack until it is full, then her block. */
+    if(act.fe && act.passive && act.passive.anyTypeCharge){
+      const aNeed=(act.atk&&act.atk.cost!=null)?attackCostFor(side,act.atk):Infinity;
+      const bNeed=(act.blk&&act.blk.cost!=null)?blockCostFor(act,act.blk):Infinity;
+      const aRoom=act.atkCharge.length<aNeed, bRoom=act.blkCharge.length<bNeed;
+      if(card.type==='BLOCK' && aRoom){ pile=act.atkCharge; pushLog(`Dark Magic \u2014 ${act.name} turns a \u26DB into \u2694.`); }
+      else if(card.type==='ATTACK' && !aRoom && bRoom){ pile=act.blkCharge; pushLog(`Dark Magic \u2014 ${act.name} turns a \u2694 into \u26DB.`); }
+    }
     if(act.fe && act.passive && act.passive.crossCharge){
       const aNeed=(act.atk&&act.atk.cost!=null)?attackCostFor(side,act.atk):Infinity;
       const bNeed=(act.blk&&act.blk.cost!=null)?blockCostFor(act,act.blk):Infinity;
@@ -7488,7 +7497,7 @@ function teamAbcCount(ch){
 function calcDamage(ch,ab){
   let d=ab.dmg||0;
   if(ab.dmgType==='perTurn') d=(ab.base||0)+arenaGrow(ch,ab);   /* starts at the printed number */
-  else if(ab.dmgType==='perABC') d=(ab.step||10)*ch.atkCharge.length;
+  else if(ab.dmgType==='perABC') d=(ab.base||0)+(ab.step||10)*ch.atkCharge.length;   /* fix_cm_followups: base was ignored */
   else if(ab.dmgType==='perTeamABC') d=(ab.base||0)+(ab.step||10)*teamAbcCount(ch);
   else if(ab.dmgType==='koScale'){ const _P=pileOwnerOf(ch); d=(ab.dmg||ab.base||0)+(ab.step||10)*((_P&&_P.grave)?_P.grave.length:0); }
   if(ab.pileScale) d += pileBonus(ch,ab.pileScale);
