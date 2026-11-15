@@ -3842,16 +3842,16 @@ const DATA = {
       { id:'abigail', name:'Abigail Williams', hp:165, "archetype":"Sentinel", accent:'#9C3B57',
         atk:{n:'Rapier of Revenge', t:'A vengeful thrust that builds on chaos. +5 ⚔ per ⚔ card in your discard pile and +10 for every fallen ally, to +40.', cost:2, dmg:20, label:'20+/2', 'pileScale':{counts:["atk"],step:5,cap:40,koStep:10}},
         blk:{n:'Alliance of Death', t:'A grim pact wards off the blow and marks whoever threw it. 🪃 Riposte — while charged, attackers take 20.', cost:3, block:50, label:'50/3', riposte:{dmg:20,mode:"hp"}} },
-      { id:'jproctor', name:'John Proctor', hp:105, 'archetype':'Paragon', accent:'#6E7B53',
-        atk:{n:'Late Jab of Truth', t:'The truth can wait no longer. +5 ⚔ per ⚔ and ⛊ card in your discard pile, to +50.', cost:3, dmg:20, label:'20+/3', 'pileScale':{counts:["atk","blk"],step:5,cap:50}},
-        blk:{n:'Leave Me My Name', t:'He defends his name, and the accusation costs the accuser. 🪃 Riposte — while charged, attackers play one fewer Bookmark next turn.', cost:2, block:30, label:'30/2', riposte:{mode:"tempo"}} },
+      { id:'jproctor', name:'John Proctor', hp:105, archetype:'Paragon', accent:'#6E7B53',
+        atk:{n:'Late Jab of Truth', t:'The truth can wait no longer. +5 ⚔ per ⚔ and ⛊ card in your discard pile, to +40.', cost:2, dmg:30, pileScale:{counts:['atk', 'blk'], step:5, cap:40}, label:'30+/2'},
+        blk:{n:'Leave Me My Name', t:'He defends his name, and the accusation costs the accuser. 🪃 Riposte — while charged, attackers play one fewer Bookmark next turn.', cost:2, block:30, riposte:{mode:'tempo'}, label:'30/2'} },
       { id:'eproctor', name:'Elizabeth Proctor', hp:125, archetype:'Paragon', accent:'#4F6D8A',
         atk:{n:'Curtain Call', t:'A lie that closes the door. Gains 🗡️ Pierce.', cost:3, dmg:70, flags:['pierce'], label:'70/3'},
         blk:{n:'Mirror Shield', t:'Hesitates, then turns the next attack aside.', cost:1, block:30, label:'30/1'} },
       { id:'parris', name:'Reverend Parris', hp:75, archetype:'Steadfast', accent:'#8A6A3C',
         atk:{n:'Paranoia\'s Flame', t:'A flickering light from pewter handlestick holders. Inflict 🔥 Burn.', cost:1, dmg:20, inflict:'burn', label:'20/1'},
         blk:{n:'Greed\'s Shield', t:'Greed compounds. Negate the attack entirely, but every use costs 1 more ABC than the last, up to 4.', cost:1, blockType:'negate', escalate:{step:1, cap:4}, label:'X/1+'} },
-      { id:'putnam', name:'Thomas & Ann Putnam', hp:115, archetype:'Paragon', accent:'#6B4E8A',
+      { id:'putnam', name:'Thomas & Ann Putnam', hp:150, archetype:'Paragon', accent:'#6B4E8A',
         atk:{n:'The Do Over', t:'Husband and wife strike together with cruel intensity.', cost:3, dmg:70, label:'70/3'},
         blk:{n:'Neighborly Spite', t:'They forget nothing and it return it in kind. 🪃 Riposte — while charged, attackers take 10.', cost:2, block:30, riposte:{dmg:10, mode:'hp'}, label:'30/2'} },
       { id:'mary', name:'Mary Warren', hp:90, archetype:'Paragon', accent:'#7A8A6A',
@@ -3860,21 +3860,21 @@ const DATA = {
       { id:'giles', name:'Giles Corey', hp:80, archetype:'Outlaw', accent:'#8A5A4A',
         atk:{n:'Frustration Strike', t:'"Sometimes I just can\'t seem to pray." Gains 🗡️ Pierce.', cost:2, dmg:30, flags:['pierce'], label:'30/2'},
         blk:{n:'Stonewall', t:'"More weight." The pact turns the blow aside and presses back. 🪃 Riposte — while charged, attackers take 20.', cost:3, block:50, riposte:{dmg:20, mode:'hp'}, label:'50/3'} },
-      { id:'danforth', name:'Judge Danforth', hp:75, archetype:'Innocent', accent:'#5A6E8A',
+      { id:'danforth', name:'Judge Danforth', hp:110, archetype:'Innocent', accent:'#5A6E8A',
         atk:{n:'Final Judgement', t:'A ruling that lands no matter what. Gains 🗡️ Pierce.', cost:2, dmg:50, flags:['pierce'], label:'50/2'},
         blk:{n:'Blind Justice', t:'The letter of the law deflects harm. 🪃 Riposte — while charged, attackers lose a Bookmark from hand.', cost:1, block:20, riposte:{mode:'hand'}, label:'20/1'} },
-      { id:'tituba', name:'Tituba', hp:70, 'archetype':'Innocent', accent:'#7A5C8A', img:'',
-        atk:{n:'Barbados Songs', t:'Old songs that draw the words out of you. Inflict 🩸 Siphon — each turn the target discards a card and Tituba draws one.', cost:2, dmg:30, label:'30/2', siphon:{amt:10,turns:2,leech:5,mode:"hand"}},
-        blk:{n:'Chains of Society', t:'Binds the blow with whispered names. +5 ⛊ per ⛊ and Bookmark card in your discard pile, to +30.', cost:2, block:20, label:'20+/2', 'pileScale':{counts:["blk","bm"],step:5,cap:30}} },
-      { id:'hale', name:'Reverend Hale', hp:65, archetype:'Outlaw', accent:'#4F6D8A', img:'',
-        atk:{n:'Persistent Strike', t:'Finding a witch is harder than one would think. +10 ⚔ for every Attack ABC charged.', cost:2, dmgType:'perABC', step:10, label:'X+/2'},
+      { id:'tituba', name:'Tituba', hp:80, archetype:'Innocent', accent:'#7A5C8A', img:'',
+        atk:{n:'Barbados Songs', t:'Old songs that draw the words out of you. Inflict 🩸 Siphon — each turn the target discards a card and Tituba draws one.', cost:2, dmg:30, siphon:{amt:10, turns:2, leech:5, mode:'hand'}, label:'30/2'},
+        blk:{n:'Chains of Society', t:'Binds the blow with whispered names. +5 ⛊ per ⛊ and Bookmark card in your discard pile, to +30.', cost:2, block:20, pileScale:{counts:['blk', 'bm'], step:5, cap:30}, label:'20+/2'} },
+      { id:'hale', name:'Reverend Hale', hp:85, archetype:'Outlaw', accent:'#4F6D8A', img:'',
+        atk:{n:'Persistent Strike', t:'Finding a witch is harder than one would think. +10 ⚔ for every Attack ABC charged, on top of 20.', cost:2, dmg:20, dmgType:'perABC', base:20, step:10, label:'20+/2'},
         blk:{n:'Detectives Retort', t:'Challenging the investigation will only bring more pain. 🪃 Riposte — while charged, attackers lose a charged ABC.', cost:2, block:30, riposte:{mode:'charge'}, label:'30/2'} },
-      { id:'rebecca', name:'Rebecca Nurse', hp:70, archetype:'Corrupter', accent:'#6E7B6A',
-        atk:{n:'Quiet Conscience', t:'Quiet civility. Inflict 🫆 Smudge.', cost:2, dmg:30, inflict:'smudge', label:'30/2'},
-        blk:{n:'Unbending Grace', t:'May her goodness bless us all. Grant 🛡️ Laminate.', cost:2, block:30, grant:'laminate', label:'30/2'} },
-      { id:'salem', name:'Town of Salem', hp:70, "archetype":"Inquisitor", accent:'#7A6A4A',
-        atk:{n:'Mass Hysteria', t:'Accusation feeds on whoever it touches. Inflict 🩸 Siphon — 10 HP a turn for 2 turns, half returned to the town.', cost:2, dmg:20, label:'20/2', siphon:{amt:10,turns:2,leech:5,mode:"hp"}},
-        blk:{n:'Weight of the Mob', t:'The crowd closes ranks and turns on the striker. 🪃 Riposte — while charged, attackers take 20.', cost:3, block:50, label:'50/3', riposte:{dmg:20,mode:"hp"}} },
+      { id:'rebecca', name:'Rebecca Nurse', hp:90, archetype:'Corrupter', accent:'#6E7B6A',
+        atk:{n:'Quiet Conscience', t:'Quiet civility.  Inflict 🫆 Smudge.', cost:2, dmg:30, inflict:'smudge', label:'30/2'},
+        blk:{n:'Unbending Grace', t:'May her goodness bless us all. Gain ✨ Highlight amd 🛡️ Laminate after a successful block.', cost:2, block:30, grant:'laminate', label:'30/2'} },
+      { id:'salem', name:'Town of Salem', hp:120, archetype:'Inquisitor', accent:'#7A6A4A',
+        atk:{n:'Mass Hysteria', t:'Accusation feeds on whoever it touches. Inflict 🩸 Siphon — 10 HP a turn for 2 turns, half returned to the town.', cost:2, dmg:20, siphon:{amt:10, turns:2, leech:5, mode:'hp'}, label:'20/2'},
+        blk:{n:'Weight of the Mob', t:'The crowd closes ranks and turns on the striker. 🪃 Riposte — while charged, attackers take 20.', cost:3, block:50, riposte:{dmg:20, mode:'hp'}, label:'50/3'} },
     ],
     hamlet: [
       { id:'claudius', name:'Claudius', hp:140, 'archetype':'Paragon', accent:'#7A2E3B', img:'',
@@ -5035,6 +5035,7 @@ const DATA = {
     { id:"vaultingambition", name:"Vaulting Ambition", kind:"UTILITY", rarity:"R", pool:false, text:"Discard one ABC from the enemy Active, then attach one ABC from your hand free of trivia.", effect:"redpen" },
     { id:"birnamwood", name:"Birnam Wood Comes", kind:"RESET", rarity:"R", pool:false, text:"You and your opponents active characters are swapped with one from backstage.", effect:"roundrobin" },
     { id:"tomorrowtomorrow", name:"Tomorrow, and Tomorrow", kind:"ITEM", rarity:"E", pool:false, text:"Discard your hand. Your Active's attack is instantly fully charged and its next attack deals +40 damage.", effect:"burnnotes" },
+    { id:"courtgallows", name:"The Court Gallows", kind:"UTILITY", rarity:"L", saga:true, pool:false, stages:["gallows1","gallows2","gallows3"], text:"Saga. Chapter I: sacrifice a Backstage character or a character in your hand (not a commander); a Backstage sacrifice counts as a knockout for your opponent, one from your hand is only a fallen ally. If you can't, the Gallows close. Chapter II: search your deck for a Bookmark or an Act card. Chapter III: fully charge the attack and block of your Active and one Backstage character.", effect:"saga" },
   ],
   // -------- 1ST EDITION (Commander) CARDS --------
   firsteds: [
@@ -5088,7 +5089,7 @@ const DATA = {
         atk:{n:"Winged Monkey Ambush",t:"Inflicts \ud83e\ude79 Glue on the defender (cannot switch positions next phase).",cost:2,dmg:40,inflict:"glue",label:"40/2"},
         blk:{n:"Hourglass Countdown",t:"Caps incoming damage at 20 and inflicts \ud83e\udea2 Tear on the attacker.",cost:2,blockType:"capto",cap:20,inflictAtt:"tear",label:"Cap20/2"} },
       { id:"hecate_1e", name:"Hecate (1E)", deck:"macbeth", hp:90, archetype:"Corrupter", accent:"#2F2142", img:"", fe:true, base:["macbeth", "hecate"],
-        passive:{id:"darkmagic", name:"Dark Magic", text:"Hecate’s attack and block may be charged with either ⚔ or ⛊. Caveat: while Hecate is your Active you cannot play Bookmarks.", anyTypeCharge:true, bookmarkCapActive:0},
+        passive:{id:"darkmagic", name:"Dark Magic", text:"Hecate’s attack and block may be charged with either ⚔ or ⛊. Any ABC charges her attack until it is full, then her block. Caveat: while Hecate is your Active you cannot play Bookmarks.", anyTypeCharge:true, bookmarkCapActive:0},
         atk:{n:"Whisper of the Wood", t:"“Beldams as you are, saucy and overbold?” Gains 🗡️ Pierce.", cost:2, dmg:30, flags:["pierce"], label:"30/2"},
         blk:{n:"Fate’s Foresight", t:"“Security is mortals’ chiefest enemy.” Inflict 🪢 Tear on the attacker.", cost:2, block:30, inflictAtt:"tear", label:"30/2"} },
       { id:"toto_1e", name:"Toto (1E)", deck:"oz", hp:80, archetype:'Urchin', accent:"#7A518E", img:"", fe:true, base:["oz","toto"],
@@ -5502,7 +5503,7 @@ window.ABC_BOSS_IMGPOS={"dyefone":"44% 40%","sandroid":"48% 40%","sinstaram":"50
 window.PRECONS = [
   {id:"romeojuliet", name:"Romeo & Juliet", d:"romeojuliet", fe:["romeo_1e", "juliet_1e"], ch:["romeo", "juliet", "mercutio", "tybalt", "friar", "nurse", "paris", "benvolio"], act:["romeo_husband_of_juliet", "romeo_fortunes_fool", "juliet_wife_of_romeo", "mercutio_worms_meat"], ab:[0, 3, 8, 13, 22, 26, 30, 33, 34, 23, 27, 38, 39, 41, 43, 56, 57, 62, 68, 76, 77, 80, 85, 88, 78, 92, 94, 96, 100, 102], bm:[25, 23, 43, 65, 68, 69, 67, 70, 12, 62, 63, 21, 66, 64], cr:[16, 5, 3, 9]},
   {id:"gatsby", name:"Great Gatsby", d:"gatsby", fe:["gatsby_1e", "daisy_1e"], ch:["gatsby", "daisy", "george", "myrtle", "tom", "jordan", "meyer_wolfsheim", "nick"], act:["gatsby_the_host_of_west_egg", "gatsby_doomed_dreamer", "daisy_the_golden_girl", "george_tragic_avenger"], ab:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], bm:[25, 23, 43, 65, 68, 69, 67, 71, 72, 73, 31, 24, 66, 74], cr:[0, 3, 10, 2]},
-  {id:"crucible", name:"The Crucible", d:"crucible", fe:["proctor_1e", "abigail_1e"], ch:["jproctor", "abigail", "hale", "eproctor", "parris", "giles", "mary", "danforth"], act:["jproctor_the_accused_husband", "jproctor_his_good_name", "abigail_voice_of_the_court", "hale_the_witch_hunter"], ab:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], bm:[25, 23, 43, 65, 68, 69, 67, 75, 76, 77, 78, 79, 80, 81], cr:[3, 2, 9, 10]},
+  {id:"crucible", name:"The Crucible", d:"crucible", fe:["proctor_1e", "abigail_1e"], ch:["jproctor", "abigail", "hale", "eproctor", "parris", "giles", "mary", "danforth"], act:["jproctor_the_accused_husband", "jproctor_his_good_name", "abigail_voice_of_the_court", "hale_the_witch_hunter"], ab:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], bm:[25, 23, 43, 65, 68, 69, 67, 75, 76, 77, 78, 79, 80, 89], cr:[3, 2, 9, 10]},
   {id:"macbeth", name:"Macbeth", d:"macbeth", fe:["macbeth_1e", "hecate_1e"], ch:["macbeth", "macduff", "lady_macbeth", "banquo", "witches", "malcolm", "duncan", "porter"], act:["macbeth_thane_of_cawdor", "macbeth_tyrant_of_dunsinane", "macduff_the_truth_seeker", "macduff_agent_of_justice"], ab:[1, 6, 10, 15, 16, 18, 20, 22, 26, 30, 33, 36, 39, 45, 49, 0, 4, 11, 14, 24, 27, 29, 31, 34, 35, 37, 42, 44, 48, 50], bm:[25, 23, 43, 65, 68, 69, 67, 82, 83, 84, 85, 86, 87, 88], cr:[3, 7, 16, 9]}
 ];
 /* PRECONS:END */
@@ -6572,6 +6573,7 @@ function sagaAct(p, card, key){
       if(side==='you' && dead.length>1) askPick(`${card.name} — return which character?`, dead.map(g=>({label:`${g.name}  (${Math.max(10,Math.round(g.maxHp/2))} HP)`,val:g.uid})), uid=>go(p.grave.find(g=>g.uid===uid)));
       else go(dead[0]);
       break; }
+    case 'gallows1': case 'gallows2': case 'gallows3': gallowsChapter(p,card,key); break;   /* fix_court_gallows */
     default: break;
   }
 }
@@ -7353,6 +7355,7 @@ function playBookmark(side,idx){
       const live=(P.activeBm||[]).find(c=>c._tag==='saga');
       if(live){ if(isYou) toast(`${live.name} is already running — one Saga at a time.`); return; }
       if(!card.stages||!card.stages.length){ if(isYou) toast('This Saga has no acts.'); return; }
+      if(card.id==='courtgallows' && !gallowsCands(P).length){ if(isYou) toast('The Court Gallows need someone to condemn \u2014 a Backstage character or a character in your hand (not a commander).'); return; }
       card._stage=0;
       pushLog(`${who(P)} opens ${card.name} — Chapter I begins at the start of your next turn.`);
       hold('saga'); commit(); render&&render(); return;
@@ -8088,7 +8091,7 @@ function bmPlayable(p,c){
     case 'forgottenchapter': return (p.discard||[]).length>0 || (foe&&(foe.discard||[]).length>0);
     case 'plagiarism':  return !!(S.lastAtk && S.lastAtk.side!==(p===S.you?'you':'opp') && fa && fa.hp>0);
     case 'cardcatalog': case 'researchassist': return (p.deck||[]).some(x=>x.cat==='bookmark');
-    case 'saga':        return !(p.activeBm||[]).some(x=>x._tag==='saga') && !!(c.stages&&c.stages.length);
+    case 'saga':        return !(p.activeBm||[]).some(x=>x._tag==='saga') && !!(c.stages&&c.stages.length) && (c.id!=='courtgallows' || gallowsCands(p).length>0);
     case 'defib':       return (p.grave||[]).length>0 && others.length>=3;
     case 'searchchar': return (p.deck||[]).some(x=>x.cat==='char');
     case 'searchact':  return (p.deck||[]).some(x=>x.cat==='act');
@@ -15518,7 +15521,7 @@ function arenaTelEnd(){ const T=S._tel; S._telDone=true; arenaScan();
   const g={ game_id:T.id, date:T.date, seed:T.seed, deck_a:T.deckA, deck_b:T.deckB, control_a:T.ctrlA, control_b:T.ctrlB, first_player:T.first, rules:T.rules||'baseline',
     winner:S._arenaDraw?'draw':(S.winner&&S[S.winner]?S[S.winner]._arenaSide:''), end_reason:S._arenaStall?'stalled':(S._arenaCap?'turn_cap':'knockouts'),
     player_turns:pt, rounds:Math.ceil(pt/2), kos_a:arenaSide('A').kos, kos_b:arenaSide('B').kos,
-    mulligans_a:T.mull.A, mulligans_b:T.mull.B, bonus_draws_a:T.bonus.A, bonus_draws_b:T.bonus.B, offstage_a:(T.offstage||{}).A||0, offstage_b:(T.offstage||{}).B||0,
+    mulligans_a:T.mull.A, mulligans_b:T.mull.B, bonus_draws_a:T.bonus.A, bonus_draws_b:T.bonus.B, offstage_a:(T.offstage||{}).A||0, offstage_b:(T.offstage||{}).B||0, gallows_chapters_a:(T.gallows||{}).A||0, gallows_chapters_b:(T.gallows||{}).B||0,
     first_act2_turn_a:firstAt('A',2), first_act3_turn_a:firstAt('A',3), first_act2_turn_b:firstAt('B',2), first_act3_turn_b:firstAt('B',3),
     evolutions_a:T.evo.A.length, evolutions_b:T.evo.B.length, avg_host_turns_before_evolve_a:avgHost('A'), avg_host_turns_before_evolve_b:avgHost('B'),
     climax_tries_a:T.climax.A.t, climax_ok_a:T.climax.A.ok, climax_tries_b:T.climax.B.t, climax_ok_b:T.climax.B.ok };
@@ -15844,6 +15847,93 @@ function cmTurnPassives(p){ p.team.forEach(function(c){ if(!(c.hp>0&&c.act>1&&c.
 
 (function(){ const _cmCB=calcBlock; calcBlock=function(ch,ab){ const r=_cmCB.apply(this,arguments);
   if(r&&ch&&ch.act>1&&ch.passive&&ch.passive.blockCap&&typeof r.amt==='number'&&r.amt>ch.passive.blockCap) r.amt=ch.passive.blockCap; return r; }; })();
+/* ---- The Court Gallows (fix_court_gallows): a Crucible Saga ----
+   Chapter I   Sacrifice a Backstage character or a character in your hand (never a
+               commander). A Backstage sacrifice counts as a knockout for your opponent;
+               a sacrifice from your hand is only a fallen ally (gallows_v2). If there is
+               no one to sacrifice, the Gallows close and the Saga ends.
+   Chapter II  Search your deck for a Bookmark or an Act card; shuffle.
+   Chapter III Fully charge the attack and block of your Active and one Backstage
+               character (bonus charges, spent like Mise en Scene's).
+   The AI opens it whenever it has a character in hand to sacrifice, or a Backstage one
+   when the opponent is two or more knockouts from winning; it always prefers the hand. */
+const GALLOWS_ID='courtgallows';
+function gallowsHuman(side){ return side==='you' && !(S&&S._sim); }
+function gallowsCands(p){ const out=[];
+  p.team.forEach(function(c,i){ if(c.hp>0 && i!==p.activeIdx && !c.fe && !c._pmCmd) out.push({kind:'bench',c:c}); });
+  p.hand.forEach(function(c){ if(c.cat==='char' && !c.fe && !c._pmCmd) out.push({kind:'hand',c:c}); });
+  return out; }
+function gallowsAiPick(p,cands){
+  const unfield=cands.filter(function(o){ return o.kind==='hand' && (typeof arenaCanField!=='function' || !arenaCanField(p,o.c) || (p._hasActive && drawnBench(p)>=DRAWN_BENCH_MAX)); });
+  const pool=unfield.length?unfield:(cands.some(function(o){ return o.kind==='hand'; })?cands.filter(function(o){ return o.kind==='hand'; }):cands);
+  return pool.slice().sort(function(a,b){ return (a.c.hp||0)-(b.c.hp||0); })[0]; }
+function gallowsAiWants(p){ const foe=(p===S.you)?S.opp:S.you, c=gallowsCands(p);
+  return c.some(function(o){ return o.kind==='hand'; }) || (c.length>0 && foe.kos < S.settings.koTarget-1); }
+function gallowsTel(p){ if(S&&S._tel&&p._arenaSide){ S._tel.gallows=S._tel.gallows||{A:0,B:0}; S._tel.gallows[p._arenaSide]=(S._tel.gallows[p._arenaSide]||0)+1; } }
+function gallowsHang(p,side,card,o){
+  const foe=foeOf(side), c=o.c;
+  if(o.kind==='bench'){ if(c._actBase){ try{ actOnKO(p,c); }catch(e){} }
+    const i=p.team.indexOf(c); p.team.splice(i,1); if(i<p.activeIdx) p.activeIdx--; c.hp=0; if(!p.grave.includes(c)) p.grave.push(c); }
+  else { const i=p.hand.indexOf(c); p.hand.splice(i,1); const ch=makeChar(c._cdef,p._hpScale||1.0); ch.hp=0; p.grave.push(ch); }
+  const ko=(o.kind==='bench'); if(ko) foe.kos++; gallowsTel(p);
+  pushLog(ko?`⚖ ${card.name} — ${c.name} is condemned from the Backstage and hanged. It counts as a knockout for ${who(foe)} (${foe.kos}/${S.settings.koTarget}).`
+            :`⚖ ${card.name} — ${c.name} is condemned from the hand and hanged — a fallen ally, no knockout for ${who(foe)}.`);
+  try{ fxKO(side,c.name); }catch(e){}
+  if(ko && foe.kos>=S.settings.koTarget){ S.over=true; S.winner=(foe===S.you)?'you':'opp'; pushLog(`${who(foe)} reached ${S.settings.koTarget} knockouts — match over!`); }
+  render&&render(); }
+function gallowsCharge(side,c,isActive){
+  if(!c||c.hp<=0) return 0; c.atkCharge=c.atkCharge||[]; c.blkCharge=c.blkCharge||[];
+  let na=0, n=0;
+  if(c.atk&&c.atk.cost!=null) na=isActive?attackCostFor(side,c.atk):Math.max(1,escCost(c,c.atk,'Atk')+(((c.fe||c.act>1)&&c.passive&&c.passive.costMod)||0));
+  const nb=(c.blk&&c.blk.cost!=null)?blockCostFor(c,c.blk):0;
+  while(c.atkCharge.length<na){ c.atkCharge.push({cat:'abc',type:'ATTACK',power:0,_wild:true,_gallows:true}); n++; }
+  while(c.blkCharge.length<nb){ c.blkCharge.push({cat:'abc',type:'BLOCK',power:0,_wild:true,_gallows:true}); n++; }
+  return n; }
+function gallowsChapter(p,card,key){
+  const side=(p===S.you)?'you':'opp', human=gallowsHuman(side);
+  if(key==='gallows1'){ const cands=gallowsCands(p);
+    if(!cands.length){ card._stage=card.stages.length; pushLog(`⚖ ${card.name} — there is no one to hang. The Gallows close.`); return; }
+    if(human && cands.length>1) askPick(`${card.name} — Chapter I: who is condemned?`,
+      cands.map(function(o,i){ return {label:`${o.c.name} — ${o.kind==='hand'?'from your hand (fallen ally only)':'on your Backstage, '+o.c.hp+'/'+o.c.maxHp+' HP (counts as a knockout for your opponent)'}`, val:i}; }),
+      function(i){ const o=cands[+i]; if(o) gallowsHang(p,side,card,o); });
+    else gallowsHang(p,side,card,human?cands[0]:gallowsAiPick(p,cands));
+    return; }
+  if(key==='gallows2'){ gallowsTel(p);
+    const hits=p.deck.map(function(c,i){ return {c:c,i:i}; }).filter(function(o){ return o.c.cat==='bookmark'||o.c.cat==='act'; });
+    const take=function(i){ const c=(i!=null&&i>=0)?p.deck.splice(i,1)[0]:null;
+      if(c){ c._new=true; p.hand.push(c); pushLog(`⚖ ${card.name} — Chapter II: ${who(p)} searches the deck${human?' — '+c.name:''} to hand.`); }
+      else pushLog(`⚖ ${card.name} — Chapter II: no Bookmark or Act card left in the deck.`);
+      p.deck=shuffle(p.deck); render&&render(); };
+    if(!hits.length){ take(-1); return; }
+    if(human && hits.length>1){ askPick(`${card.name} — Chapter II: take a Bookmark or an Act card`,
+      hits.map(function(o){ return {label:o.c.cat==='act'?`${o.c.name} (Act ${roman(o.c.act)})`:`${o.c.name} (Bookmark)`, val:o.i}; }), function(i){ take(+i); }); return; }
+    if(human){ take(hits[0].i); return; }
+    const host=hits.find(function(o){ if(o.c.cat!=='act') return false; const a=actById(o.c.actId); return a && (p.team.some(function(t){ return t.hp>0&&actStageId(t)===a.from; }) || p.hand.some(function(h){ return h.cat==='char'&&h.charId===a.from; })); });
+    const bm=hits.find(function(o){ return o.c.cat==='bookmark' && o.c.id!==GALLOWS_ID; });
+    take((host||bm||hits[0]).i); return; }
+  if(key==='gallows3'){ gallowsTel(p); const a=active(p);
+    const bench=p.team.filter(function(c,i){ return c.hp>0 && i!==p.activeIdx; });
+    const finish=function(b){ const n=gallowsCharge(side,a,true)+(b?gallowsCharge(side,b,false):0);
+      pushLog(`⚖ ${card.name} — Chapter III: ${a?a.name:'no Active'}${b?' and '+b.name:''} are fully charged (${n} bonus charge${n===1?'':'s'}).`); render&&render(); };
+    if(human && bench.length>1){ askPick(`${card.name} — Chapter III: fully charge which Backstage character?`,
+      bench.map(function(c){ return {label:`${c.name} (${c.atk?c.atk.label:''} / ${c.blk?c.blk.label:''})`, val:c.uid}; }),
+      function(uid){ finish(bench.find(function(c){ return c.uid===uid; })); }); return; }
+    finish(human?bench[0]:bench.slice().sort(function(x,y){ return ((y.atk&&y.atk.dmg)||0)-((x.atk&&x.atk.dmg)||0); })[0]); return; }
+}
+(function(){ if(typeof arenaAiField!=='function') return; const _af=arenaAiField; arenaAiField=function(p){
+  /* AI plays the middle-ground rule well: while it holds The Court Gallows, or Chapter I is still to come,
+     it keeps its lowest-HP non-commander character in hand so the sacrifice costs no knockout. */
+  const want=p.hand.some(function(c){ return c.cat==='bookmark'&&c.id===GALLOWS_ID; }) ||
+    (p.activeBm||[]).some(function(c){ return c.id===GALLOWS_ID && (c._stage||0)===0; });
+  const pool=want?p.hand.filter(function(c){ return c.cat==='char'&&!c.fe&&!c._pmCmd; }):[];
+  if(!pool.length || (!drawnHasActive(p) && pool.length===p.hand.filter(function(c){ return c.cat==='char'; }).length)) return _af.apply(this,arguments);
+  const keep=pool.slice().sort(function(a,b){ return (a.hp||0)-(b.hp||0); })[0], i=p.hand.indexOf(keep);
+  p.hand.splice(i,1); try{ return _af.apply(this,arguments); } finally { p.hand.push(keep); } }; })();
+(function(){ const _ap=aiPickBookmark; aiPickBookmark=function(p,prof){
+  const gi=p.hand.findIndex(function(c){ return c.cat==='bookmark' && c.id===GALLOWS_ID; });
+  if(gi>=0 && bmPlayable(p,p.hand[gi]) && gallowsAiWants(p)) return gi;
+  return _ap.apply(this,arguments); }; })();
+
 window.ABC_DEBUG = {
   abcArenaOn, abcArenaFit, abcLayoutSync, abcInspectHtml,   /* fix_board_layout_v1 */
   defaultDeck:(k)=>defaultDeck(k), compFor:(k)=>compFor(k), poolAb:(k)=>poolAb(k),
