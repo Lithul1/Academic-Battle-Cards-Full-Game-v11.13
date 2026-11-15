@@ -7893,7 +7893,7 @@ function doBlock(){
   if(def.status.antiq && !neg){ amt+=10; pushLog("Antiquarian's Eye: block reduces an extra 10."); }
   D.discard.push(...spentBlk.filter(c=>!c._wild));
   if(!symbolsOff(dKey)){
-    if(b.grant){ grant(def,b.grant); pushLog(`${def.name} gains ${b.grant}.`); }
+    if(b.grant){ [].concat(b.grant).forEach(function(k){ if(grant(def,k)!==false) pushLog(`${def.name} gains ${statusName(k)}.`); }); }   /* fix_block_multigrant */
     if(b.inflictAtt && att.hp>0){ if(inflict(att,b.inflictAtt)) pushLog(`${att.name} is afflicted with ${b.inflictAtt.charAt(0).toUpperCase()+b.inflictAtt.slice(1)}.`); }
     if(b.siphon){ applySiphon(att,def,dKey,b.siphon); }
     if(b.selfStatus){ def.status[b.selfStatus]=true; pushLog(`${def.name} suffers ${b.selfStatus}.`); }
