@@ -53,12 +53,19 @@ async def main():
       t1=await pg.evaluate("ABC_DEBUG.S.phase")
       ok(f'{tag}: tapping the action button works ({t0} → {t1})', btn is not None and t1!=t0)
       ok(f'{tag}: no page errors', not pg._e); await pg.close()
-    # ---- a hand card opened sideways reads on the right page ----
+    # ---- every kind of card opened sideways reads on the right page, clear of the fold ----
     pg=await boot(b,890,626)
     hc=await pg.query_selector('.hand .hc'); await hc.tap(); await pg.wait_for_timeout(500)
-    r=await pg.evaluate("(()=>{const m=document.querySelector('.modal-bg'),v=m&&m.querySelector('.hand-view');if(!v)return null;const a=m.getBoundingClientRect(),c=v.getBoundingClientRect();return [Math.round(a.left),Math.round(c.left),Math.round(c.right)];})()")
-    ok(f'open sideways: a hand card opens on the right page, the battlefield stays in view ({r})', r and r[0]>=445 and r[1]>=445+16 and r[2]<=890)
-    if SHOT: await pg.screenshot(path=f'{SHOT}_l_view.png')
+    ok('open sideways: tapping a hand card opens the card view', await pg.evaluate("!!document.querySelector('.modal-bg .hand-view')"))
+    await pg.evaluate("ABC_DEBUG.S._handView=null; ABC_DEBUG.render()")
+    for kind,js in [('Lens',"(()=>{const c=JSON.parse(JSON.stringify(DATA.crits[0]));c.cat='crit';c._new=false;return c;})()"),('Bookmark',"(()=>{const c=JSON.parse(JSON.stringify(DATA.bookmarks[0]));c.cat='bookmark';c._new=false;return c;})()"),('trivia',None)]:
+      if js: await pg.evaluate(f"ABC_DEBUG.S.you.hand.unshift({js})")
+      else: await pg.evaluate("(()=>{const H=ABC_DEBUG.S.you.hand,i=H.findIndex(c=>c.cat==='abc'); H.unshift(H.splice(i,1)[0]);})()")
+      await pg.evaluate("ABC_DEBUG.S._handView=0; ABC_DEBUG.render()"); await pg.wait_for_timeout(450)
+      r=await pg.evaluate("(()=>{const m=document.querySelector('.modal-bg'),v=m&&m.querySelector('.hand-view');if(!v)return null;let l=9e9,rr=0,bt=0;[v].concat([...v.querySelectorAll('*')]).forEach(e=>{const q=e.getBoundingClientRect();if(q.width){l=Math.min(l,q.left);rr=Math.max(rr,q.right);bt=Math.max(bt,q.bottom);}});return [Math.round(m.getBoundingClientRect().left),Math.round(l),Math.round(rr),Math.round(bt),!!v.querySelector('.hv2-b')];})()")
+      ok(f'open sideways: a {kind} card view sits wholly on the right page, clear of the fold and the screen edge ({r})', r and r[0]>=445 and r[1]>=445+16 and r[2]<=890 and r[3]<=626 and r[4])
+      if SHOT: await pg.screenshot(path=f'{SHOT}_l_view_{kind}.png')
+      await pg.evaluate("ABC_DEBUG.S._handView=null; ABC_DEBUG.render()")
     await pg.close()
     for w,h in [(466,678),(626,890)]:
       pg=await boot(b,w,h); hc=await pg.query_selector('.hand .hc'); await hc.tap(); await pg.wait_for_timeout(500)

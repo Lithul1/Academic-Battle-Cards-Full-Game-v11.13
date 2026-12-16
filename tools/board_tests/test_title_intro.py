@@ -1,0 +1,76 @@
+import asyncio, os, pathlib
+_ROOT = pathlib.Path(__file__).resolve().parents[2]
+URL = (pathlib.Path(os.environ.get('ABC_STUB', _ROOT / 'dist' / 'stub.html')).resolve()).as_uri()
+_CHROME = os.environ.get('ABC_CHROME')
+def _launch_kw(): return {'executable_path': _CHROME} if _CHROME else {}
+from playwright.async_api import async_playwright
+R=[]; ok=lambda n,c: R.append(('PASS' if c else 'FAIL')+'  '+n)
+SPY="window.__snd=[]; const o=ABC_DEBUG.SFX.card; ABC_DEBUG.SFX.card=function(k,v){ __snd.push(k); try{ return o.apply(this,arguments); }catch(e){} }"
+async def fresh(b,w,h,q='?intro=1',touch=False,rm=None):
+  kw={'viewport':{'width':w,'height':h},'has_touch':touch,'is_mobile':touch}
+  if rm: kw['reduced_motion']=rm
+  pg=await b.new_page(**kw); pg._e=[]; pg.on('pageerror',lambda e: pg._e.append(str(e)))
+  await pg.goto(URL+q); await pg.wait_for_timeout(1300); return pg
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(**_launch_kw())
+    for w,h,touch,tag in [(1280,800,False,'desk'),(390,844,True,'phone')]:
+      pg=await fresh(b,w,h,touch=touch)
+      r=await pg.evaluate("(()=>{const o=document.getElementById('abcIntro');if(!o)return null;const kb=o.querySelector('.ti-book'),k={left:parseFloat(kb.style.left),width:parseFloat(kb.style.width)},m=document.querySelector('.mb-book').getBoundingClientRect();return [o.className, Math.round(k.left),Math.round(k.width),Math.round(m.left),Math.round(m.width), !!o.querySelector('.ti-cover .ti-label img'), !!o.querySelector('.ti-skip'), document.documentElement.scrollWidth<=innerWidth];})()")
+      ok(f'{tag}: the first menu of the session opens on the closed book, over the menu already in place ({r and r[0]})', r and 'in' in r[0] and r[5] and r[6] and r[7])
+      if tag=='desk': ok(f'desk: the open book is laid out at the menu book\'s exact place and size, and the closed book sits centred ({r[1:5]})', abs(r[1]-r[3])<=2 and abs(r[2]-r[4])<=2)
+      n=await pg.evaluate("[...document.querySelectorAll('#abcIntro .ti-leaf img')].filter(i=>i.getAttribute('src')&&i.getAttribute('src').length>200).length")
+      ok(f'{tag}: the plates are the game\'s own art ({n} pictures: portraits, Lenses, bosses, editions, the Over-lord, the crest)', n>=25)
+      ok(f'{tag}: nothing in the menu can be tapped through the closed book', await pg.evaluate("(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!e&&!!e.closest('#abcIntro');})()"))
+      await pg.evaluate(SPY)
+      await pg.mouse.click(w/2,h/2); await pg.wait_for_timeout(400)
+      r=await pg.evaluate("[document.getElementById('abcIntro').classList.contains('opening'), document.querySelector('#abcIntro .ti-leaf.cv').classList.contains('turn')]")
+      ok(f'{tag}: a tap opens the cover ({r})', all(r))
+      await pg.wait_for_timeout(1700)
+      t=await pg.evaluate("['cv','p1','p2','p3','title'].map(k=>document.querySelector('#abcIntro .ti-leaf.'+k).classList.contains('turn'))")
+      ok(f'{tag}: then the leaves flip one after another ({t})', t[0] and t[1] and not t[4])
+      await pg.wait_for_timeout(1500)
+      r=await pg.evaluate("[ABC_TIX.state.stage, document.getElementById('abcIntro').classList.contains('titled'), getComputedStyle(document.querySelector('#abcIntro .ti-begin')).opacity, __snd.filter(k=>k==='book_flip').length, [...document.querySelectorAll('#abcIntro .ti-leaf')].map(l=>+l.style.zIndex||0).join(',')]")
+      ok(f'{tag}: …to the title page, with a page-flip sound per leaf, last turned on top ({r})', r[0]==2 and r[1] and float(r[2])>0.9 and r[3]>=4)
+      ok(f'{tag}: no sideways scroll on the open book', await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+      await pg.mouse.click(w/2,h/2); await pg.wait_for_timeout(420)
+      r=await pg.evaluate("(()=>{const o=document.getElementById('abcIntro');return o?[o.classList.contains('away'), document.querySelector('#abcIntro .ti-leaf.title').classList.contains('turn'), getComputedStyle(o).backgroundColor]:null;})()")
+      ok(f'{tag}: Tap to begin turns the last page with the table cleared, so the menu shows through ({r})', r and r[0] and r[1] and r[2] in ('rgba(0, 0, 0, 0)','transparent'))
+      await pg.wait_for_timeout(1000)
+      r=await pg.evaluate("[!!document.getElementById('abcIntro'), document.body.classList.contains('ti-on'), sessionStorage.getItem('abc_intro_seen'), ABC_DEBUG.APP.screen]")
+      ok(f'{tag}: then it is gone and the menu is live ({r})', (not r[0]) and (not r[1]) and r[2]=='1' and r[3]=='menu')
+      sel='.mb [data-do="go-custom"]'; await pg.locator(sel).scroll_into_view_if_needed()
+      if touch: await pg.tap(sel)
+      else: await pg.click(sel)
+      await pg.wait_for_timeout(700)
+      ok(f'{tag}: the menu works straight away', await pg.evaluate("ABC_DEBUG.APP.screen")!='menu')
+      await pg.evaluate("ABC_DEBUG.APP.screen='menu'; ABC_DEBUG.render()"); await pg.wait_for_timeout(300)
+      ok(f'{tag}: coming back to the menu does not replay it', not await pg.evaluate("!!document.getElementById('abcIntro')"))
+      ok(f'{tag}: no page errors', not pg._e); await pg.close()
+    # ---- skipping ----
+    pg=await fresh(b,1280,800)
+    await pg.click('#abcIntro .ti-skip'); await pg.wait_for_timeout(350)
+    ok('Skip ends it at once', not await pg.evaluate("!!document.getElementById('abcIntro')"))
+    await pg.close()
+    pg=await fresh(b,1280,800); await pg.mouse.click(640,400); await pg.wait_for_timeout(300); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
+    ok('Esc ends it, even mid-flip', not await pg.evaluate("!!document.getElementById('abcIntro')"))
+    await pg.close()
+    pg=await fresh(b,1280,800); await pg.mouse.click(640,400); await pg.wait_for_timeout(700); await pg.mouse.click(640,400); await pg.wait_for_timeout(200)
+    r=await pg.evaluate("[ABC_TIX.state.stage, ['cv','p1','p2','p3'].every(k=>document.querySelector('#abcIntro .ti-leaf.'+k).classList.contains('turn'))]")
+    ok(f'a tap while pages are flipping jumps to the title page ({r})', r[0]==2 and r[1])
+    await pg.keyboard.press('Enter'); await pg.wait_for_timeout(1200)
+    ok('Enter begins from the title page', not await pg.evaluate("!!document.getElementById('abcIntro')"))
+    ok('no page errors (skipping)', not pg._e); await pg.close()
+    # ---- when it stays away ----
+    pg=await fresh(b,1280,800,q='')
+    ok('automated browsers (the test suite) skip it unless ?intro=1', not await pg.evaluate("!!document.getElementById('abcIntro')"))
+    await pg.close()
+    pg=await fresh(b,1280,800,rm='reduce')
+    ok('Reduce motion: no intro, even when forced', not await pg.evaluate("!!document.getElementById('abcIntro')"))
+    await pg.close()
+    pg=await fresh(b,1280,800,q=''); await pg.evaluate("sessionStorage.removeItem('abc_intro_seen'); localStorage.setItem('abc_intro','off')")
+    ok('localStorage abc_intro=off turns it off', await pg.evaluate("ABC_TIX.wanted()")==False)
+    await pg.evaluate("localStorage.removeItem('abc_intro')"); await pg.close()
+    await b.close()
+  print('\n'.join(R)); fails=sum(1 for x in R if x.startswith('FAIL')); print(f'\n{len(R)-fails}/{len(R)} passed'); raise SystemExit(1 if fails else 0)
+asyncio.run(main())
