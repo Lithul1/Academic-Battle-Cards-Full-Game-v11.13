@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABC — Mascot actions, editorial ink</title>
+<meta name="claude:search" content="A concept preview for a literature trading card game, drawn as an editorial ink illustration: bold hand-drawn black linework on ivory shapes over a pink colour field. Two cartoon character mascots climb out of their cards to act out attacks, blocks, burns and knock-outs, triggered by buttons or a short scripted scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{--field:#C46686;--ivory:#FAF9F5;--ink:#141413;--sky:#6A9BCC;--clay:#D97757}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--field);color:var(--ink)}
+body{font:16px/1.5 'Anton',Impact,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:clip}
+header{text-align:center;padding:18px 16px 0}
+h1{font:400 clamp(26px,4.4vw,44px)/1.05 'Alfa Slab One',Georgia,serif;margin:0}
+header p{margin:6px 0 0;font-size:15px;letter-spacing:.3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}
+button{font:15px 'Alfa Slab One',Georgia,serif;color:var(--ink);background:var(--ivory);border:3px solid var(--ink);border-radius:22px 18px 24px 16px;padding:8px 16px;min-height:44px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(4px);box-shadow:none}
+button:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.go{font-size:17px;padding:8px 22px}
+.busy [data-a]:not([data-a="twos"]){opacity:.5;pointer-events:none}
+#cap{min-height:34px;margin-top:8px;font:clamp(16px,2.4vw,22px) 'Alfa Slab One',Georgia,serif;text-align:center;padding:0 12px}
+#cap.on{animation:cap .3s steps(3)}@keyframes cap{from{opacity:0;transform:translateY(6px)}}
+.wrap{width:min(1240px,100%);padding:0 8px}
+svg{display:block;width:100%;height:auto}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(1240px,100%);padding:4px 16px 8px}
+.pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pad h2{width:100%;margin:0;text-align:center;font:400 18px 'Alfa Slab One',Georgia,serif}
+.pad button{font-size:13px;padding:6px 12px}
+.note{max-width:720px;text-align:center;font:15px/1.45 Georgia,serif;padding:6px 16px 24px}
+/* ---- svg ink system ---- */
+.ink{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:6}.heavy{stroke-width:18}.limb{stroke-width:13}
+.carrier{fill:var(--ivory)}.carrier.ink{fill:var(--ivory)}
+.node{fill:var(--ink);stroke:none}
+.pen{filter:url(#wobble)}.penS{filter:url(#wobbleS)}
+.lbl{font-family:'Anton',Impact,sans-serif;fill:var(--ink)}
+.nm{font-family:'Alfa Slab One',Georgia,serif;fill:var(--ink)}
+.word,.dmg{font-family:'Alfa Slab One',Georgia,serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--ivory);stroke-width:10px;stroke-linejoin:round}
+.word{stroke:none}
+.ghost .rig .ink{stroke-dasharray:18 16}.ghost .rig .carrier{fill-opacity:.2}.ghost .rig .node{opacity:.5}
+.card{transform-box:fill-box;transform-origin:50% 100%}
+.card .ghostline,.card .stamp{display:none}
+.vacant .portrait{opacity:.12}.vacant .ghostline{display:inline}
+.koed .portrait{opacity:.3}.koed .stamp{display:inline}
+.shake{animation:shake .42s steps(5)}@keyframes shake{20%{transform:translate(-6px,2px) rotate(-1.2deg)}40%{transform:translate(6px,-2px) rotate(1.2deg)}60%{transform:translate(-4px,0)}80%{transform:translate(3px,0)}}
+.hit{animation:hit .38s steps(4)}@keyframes hit{35%{transform:translateX(12px) rotate(1.5deg)}70%{transform:translateX(-8px)}}
+.pop{animation:pop .4s steps(4)}@keyframes pop{45%{transform:scale(1.04)}}
+.burnt .win{animation:burnt 1.5s steps(6)}@keyframes burnt{30%,70%{fill:var(--clay)}}
+@media (max-width:640px){.pads{grid-template-columns:1fr 1fr;gap:8px;padding:4px 8px}.pad button{font-size:12px;padding:5px 9px;min-height:40px}.pad h2{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.shake,.hit,.pop,#cap.on{animation:none}}
+</style></head><body>
+<header><h1>Mascot actions</h1><p>Each character climbs out of its card and acts out the move.</p>
+<div class="bar"><button class="go" data-a="scene">Play the scene</button><button data-a="reset">Reset</button><button data-a="twos">On twos · 12 fps</button></div>
+<div id="cap" aria-live="polite"></div></header>
+<div class="wrap">
+<svg id="stage" viewBox="0 170 1600 710" role="img" aria-label="Two character cards with ink mascots that act out their moves">
+<defs>
+  <filter id="wobble" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="wobbleS" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <path id="winGd" d="M156 300 Q310 288 466 302 Q474 430 464 556 Q310 566 154 554 Q146 430 156 300Z"/>
+  <path id="winLd" d="M1136 302 Q1290 288 1446 300 Q1454 430 1446 554 Q1290 566 1134 556 Q1126 430 1136 302Z"/>
+  <clipPath id="clipG"><use href="#winGd"/></clipPath><clipPath id="clipL"><use href="#winLd"/></clipPath>
+
+  <!-- Jay Gatsby: origin at his feet, facing right -->
+  <g id="tplG"><g data-p="body">
+    <g data-p="armB"><path class="ink limb" d="M0 0 Q40 10 80 0"/><circle class="node" cx="82" cy="0" r="10"/></g>
+    <g data-p="legB"><path class="ink limb" d="M-14 -98 L-22 -12"/><ellipse class="node" cx="-28" cy="-9" rx="22" ry="10"/></g>
+    <g data-p="legF"><path class="ink limb" d="M14 -98 L22 -12"/><ellipse class="node" cx="30" cy="-9" rx="22" ry="10"/></g>
+    <path class="carrier ink" d="M-48 -192 Q0 -206 48 -192 Q62 -142 54 -94 Q0 -82 -54 -94 Q-62 -142 -48 -192Z"/>
+    <path class="ink thin" d="M-20 -194 L2 -142 L24 -194"/>
+    <path class="node" d="M-16 -192 L2 -184 L-16 -176Z M20 -192 L2 -184 L20 -176Z"/>
+    <circle class="node" cx="2" cy="-124" r="5"/><circle class="node" cx="2" cy="-106" r="5"/>
+    <path class="ink thin" d="M24 -150 L40 -150"/>
+    <g transform="translate(0 -254)">
+      <circle class="carrier ink" r="54"/>
+      <path class="ink thin" d="M-50 -6 Q-66 4 -50 16"/>
+      <path class="node" d="M-57 -2 Q-62 -68 2 -66 Q58 -64 59 -12 Q36 -42 6 -38 Q-28 -36 -57 -2Z"/>
+      <g data-f="eyes:n"><circle class="node" cx="10" cy="0" r="7"/><circle class="node" cx="38" cy="0" r="7"/></g>
+      <g data-f="eyes:wide"><circle class="carrier ink thin" cx="10" cy="0" r="12"/><circle class="carrier ink thin" cx="40" cy="0" r="12"/><circle class="node" cx="12" cy="2" r="4"/><circle class="node" cx="42" cy="2" r="4"/></g>
+      <g data-f="eyes:x"><path class="ink thin" d="M2 -8 L18 8 M18 -8 L2 8 M30 -8 L46 8 M46 -8 L30 8"/></g>
+      <g data-f="brows:on"><path class="ink thin" d="M-2 -22 L18 -12 M30 -12 L50 -22"/></g>
+      <g data-f="mouth:smile"><path class="ink thin" d="M10 24 Q26 38 44 22"/></g>
+      <g data-f="mouth:grin"><path class="carrier ink thin" d="M8 20 Q26 48 46 18Z"/></g>
+      <g data-f="mouth:grim"><path class="ink thin" d="M10 28 L42 24"/></g>
+      <g data-f="mouth:o"><circle class="node" cx="26" cy="28" r="9"/></g>
+      <g data-f="mouth:wave"><path class="ink thin" d="M8 28 Q16 20 24 28 Q32 36 42 28"/></g>
+      <g data-f="soot:on"><path class="ink thin" d="M-34 12 L-16 -6 M-24 28 L2 2 M16 34 L42 8 M30 40 L50 20"/></g>
+    </g>
+    <g data-p="armF"><path class="ink limb" d="M0 0 Q40 10 82 0"/>
+      <g data-prop="glass" data-up="translate(84 0)"><path class="carrier ink thin" d="M-20 -44 L20 -44 L0 -18Z"/><path class="ink thin" d="M0 -18 L0 -4 M-13 -4 L13 -4"/></g>
+      <g data-prop="light" data-up="translate(84 0)"><circle class="ink thin" r="40"/><circle class="ink thin" r="24"/><circle class="node" r="12"/></g>
+      <circle class="node" cx="84" cy="0" r="10"/></g>
+  </g></g>
+
+  <!-- The Undone (Lady Macbeth, Act III): origin at the hem, facing right -->
+  <g id="tplL"><g data-p="body">
+    <g data-p="armB"><path class="ink limb" d="M0 0 Q40 8 80 0"/><circle class="node" cx="82" cy="0" r="9"/></g>
+    <path class="carrier ink" d="M-42 -196 Q0 -210 42 -196 Q58 -126 92 -24 Q66 -8 44 -18 Q22 -4 0 -16 Q-22 -4 -44 -18 Q-66 -8 -92 -24 Q-58 -126 -42 -196Z"/>
+    <path class="ink thin" d="M-16 -150 Q-26 -84 -40 -28 M18 -150 Q28 -84 42 -28"/>
+    <path class="ink thin" d="M-50 -144 Q0 -130 50 -144"/><circle class="node" cx="0" cy="-136" r="7"/>
+    <g transform="translate(0 -260)">
+      <path class="node" d="M-70 -6 Q-76 -100 0 -104 Q76 -100 70 -6 Q74 56 62 94 L-62 94 Q-74 56 -70 -6Z"/>
+      <circle class="carrier ink" r="48"/>
+      <path class="carrier ink thin" d="M-36 -44 L-32 -86 L-14 -62 L2 -98 L18 -62 L34 -86 L38 -44Z"/><circle class="node" cx="2" cy="-98" r="6"/>
+      <g data-f="eyes:sleep"><path class="ink thin" d="M4 -2 Q14 9 24 -2 M30 -2 Q40 9 50 -2"/><path class="ink thin" d="M6 15 Q14 20 22 15 M32 15 Q40 20 48 15" opacity=".55"/></g>
+      <g data-f="eyes:wide"><circle class="carrier ink thin" cx="14" cy="0" r="12"/><circle class="carrier ink thin" cx="42" cy="0" r="12"/><circle class="node" cx="16" cy="2" r="4"/><circle class="node" cx="44" cy="2" r="4"/></g>
+      <g data-f="eyes:x"><path class="ink thin" d="M6 -8 L22 8 M22 -8 L6 8 M32 -8 L48 8 M48 -8 L32 8"/></g>
+      <g data-f="mouth:lips"><ellipse class="node" cx="28" cy="28" rx="10" ry="5"/></g>
+      <g data-f="mouth:o"><circle class="node" cx="28" cy="28" r="9"/></g>
+      <g data-f="mouth:wave"><path class="ink thin" d="M12 28 Q20 20 28 28 Q36 36 44 28"/></g>
+      <g data-f="soot:on"><path class="ink thin" d="M-30 12 L-12 -6 M-20 28 L6 2 M18 32 L42 8"/></g>
+    </g>
+    <g data-p="armF"><path class="ink limb" d="M0 0 Q40 8 82 0"/>
+      <g data-prop="candle" data-up="translate(84 0)"><path class="carrier ink thin" d="M-11 -8 L11 -8 L11 -50 L-11 -50Z"/><path class="carrier ink thin" d="M0 -92 Q16 -70 0 -56 Q-16 -70 0 -92Z"/><circle class="node" cx="0" cy="-66" r="4"/></g>
+      <g data-prop="dagger" transform="translate(84 0)"><path class="carrier ink thin" d="M4 -9 L96 -3 L112 0 L96 3 L4 9Z"/><path class="ink" d="M2 -24 L2 24"/><circle class="node" cx="58" cy="0" r="4"/><circle class="node" cx="78" cy="0" r="3"/></g>
+      <g data-prop="perfume" data-up="translate(84 0)"><circle class="carrier ink thin" cx="0" cy="-30" r="22"/><path class="ink thin" d="M-6 -52 L-6 -62 L6 -62 L6 -52 M-18 -40 Q-34 -46 -38 -60"/><circle class="node" cx="-40" cy="-64" r="9"/></g>
+      <circle class="node" cx="84" cy="0" r="9"/></g>
+  </g></g>
+</defs>
+
+<!-- LAYER 1: full-bleed colour field -->
+<rect x="-200" y="0" width="2000" height="1000" fill="#C46686"/>
+<!-- LAYER 2: the stage floor carrier -->
+<path d="M300 742 Q800 708 1300 742 Q1350 800 1300 852 Q800 884 300 852 Q252 800 300 742Z" fill="#F0EEE6"/>
+
+<!-- Card: Jay Gatsby -->
+<g id="cardG" class="card">
+  <path d="M138 214 Q310 194 484 212 Q502 480 490 760 Q310 778 130 762 Q114 480 138 214Z" fill="#FAF9F5"/>
+  <use href="#winGd" class="win" fill="#6A9BCC"/>
+  <g clip-path="url(#clipG)"><g class="portrait pen"></g>
+    <g class="ghostline pen"><circle class="ink thin" cx="310" cy="400" r="54" stroke-dasharray="14 12"/><path class="ink thin" d="M240 560 Q244 480 310 470 Q376 480 380 560" stroke-dasharray="14 12"/></g></g>
+  <g class="pen">
+    <path class="ink" d="M138 214 Q310 194 484 212 Q502 480 490 760 Q310 778 130 762 Q114 480 138 214Z"/>
+    <use href="#winGd" class="ink"/>
+    <path class="ink thin" d="M160 604 L460 604"/>
+    <line class="ink thin hptrack" x1="214" y1="584" x2="404" y2="584" opacity=".35"/><line class="ink hpfill" x1="214" y1="584" x2="404" y2="584"/><circle class="node hpnode" cx="404" cy="584" r="11"/>
+    <circle class="node" cx="168" cy="648" r="7"/><circle class="node" cx="168" cy="706" r="7"/>
+  </g>
+  <text class="nm" x="310" y="256" font-size="34" text-anchor="middle">Jay Gatsby</text>
+  <text class="lbl" x="310" y="286" font-size="17" text-anchor="middle" letter-spacing="1">THE GREAT GATSBY · MONUMENT</text>
+  <text class="lbl" x="164" y="592" font-size="22">HP</text><text class="lbl hpv" x="460" y="593" font-size="24" text-anchor="end">105</text>
+  <text class="lbl" x="186" y="656" font-size="22">Green Light Ambition</text><text class="nm" x="462" y="656" font-size="20" text-anchor="end">40+/3</text>
+  <text class="lbl" x="186" y="714" font-size="22">Fading Illusions</text><text class="nm" x="462" y="714" font-size="20" text-anchor="end">X/3+</text>
+  <g class="stamp pen" transform="rotate(-14 310 430)"><path class="carrier ink" d="M200 386 Q310 372 420 388 Q426 432 418 476 Q310 488 202 474 Q194 432 200 386Z"/><text class="nm" x="310" y="452" font-size="62" text-anchor="middle">K.O.</text></g>
+</g>
+
+<!-- Card: The Undone (Lady Macbeth, Act III) -->
+<g id="cardL" class="card">
+  <path d="M1118 212 Q1290 194 1464 214 Q1486 480 1470 762 Q1290 778 1110 760 Q1098 480 1118 212Z" fill="#FAF9F5"/>
+  <use href="#winLd" class="win" fill="#D97757"/>
+  <g clip-path="url(#clipL)"><g class="portrait pen"></g>
+    <g class="ghostline pen"><circle class="ink thin" cx="1290" cy="398" r="54" stroke-dasharray="14 12"/><path class="ink thin" d="M1220 560 Q1224 480 1290 470 Q1356 480 1360 560" stroke-dasharray="14 12"/></g>
+    <!-- Act III curtains, tied back -->
+    <path class="node" d="M1126 296 Q1200 300 1196 330 Q1172 380 1180 560 L1126 560Z"/><path class="node" d="M1454 296 Q1380 300 1384 330 Q1408 380 1400 560 L1454 560Z"/></g>
+  <g class="pen">
+    <path class="ink" d="M1118 212 Q1290 194 1464 214 Q1486 480 1470 762 Q1290 778 1110 760 Q1098 480 1118 212Z"/>
+    <path class="ink thin" d="M1100 202 Q1290 182 1478 204"/>
+    <use href="#winLd" class="ink"/>
+    <path class="ink thin" d="M1140 604 L1440 604"/>
+    <line class="ink thin hptrack" x1="1194" y1="584" x2="1384" y2="584" opacity=".35"/><line class="ink hpfill" x1="1194" y1="584" x2="1384" y2="584"/><circle class="node hpnode" cx="1384" cy="584" r="11"/>
+    <circle class="node" cx="1148" cy="648" r="7"/><circle class="node" cx="1148" cy="706" r="7"/>
+    <path class="carrier ink thin" d="M1152 516 Q1220 510 1286 516 Q1290 532 1286 546 Q1220 552 1152 546 Q1148 532 1152 516Z"/>
+  </g>
+  <text class="lbl" x="1219" y="539" font-size="18" text-anchor="middle" letter-spacing=".5">✦ SLEEPWALKING</text>
+  <text class="nm" x="1290" y="256" font-size="34" text-anchor="middle">The Undone</text>
+  <text class="lbl" x="1290" y="286" font-size="17" text-anchor="middle" letter-spacing="1">LADY MACBETH · ACT III · TRAGIC</text>
+  <text class="lbl" x="1144" y="592" font-size="22">HP</text><text class="lbl hpv" x="1440" y="593" font-size="24" text-anchor="end">180</text>
+  <text class="lbl" x="1166" y="656" font-size="22">Here’s the Smell of Blood</text><text class="nm" x="1442" y="656" font-size="20" text-anchor="end">40+/3</text>
+  <text class="lbl" x="1166" y="714" font-size="22">All the Perfumes</text><text class="nm" x="1442" y="714" font-size="20" text-anchor="end">30/2</text>
+  <g class="stamp pen" transform="rotate(-14 1290 430)"><path class="carrier ink" d="M1180 386 Q1290 372 1400 388 Q1406 432 1398 476 Q1290 488 1182 474 Q1174 432 1180 386Z"/><text class="nm" x="1290" y="452" font-size="62" text-anchor="middle">K.O.</text></g>
+</g>
+
+<!-- LAYER 3: the floor line, the mascots and their effects -->
+<path class="ink pen" d="M250 800 Q520 788 800 796 Q1080 804 1350 792"/>
+<g id="mascots" class="pen"></g>
+<g id="fx" class="pen"></g>
+</svg>
+</div>
+<div class="pads">
+  <div class="pad"><h2>Jay Gatsby</h2><button data-m="G" data-a="emerge">Emerge</button><button data-m="G" data-a="attack">Attack</button><button data-m="G" data-a="block">Block</button><button data-m="G" data-a="burn">Burned</button><button data-m="G" data-a="ko">Knock out</button><button data-m="G" data-a="retreat">Return</button></div>
+  <div class="pad"><h2>The Undone</h2><button data-m="L" data-a="emerge">Emerge</button><button data-m="L" data-a="attack">Attack</button><button data-m="L" data-a="block">Block</button><button data-m="L" data-a="burn">Burned</button><button data-m="L" data-a="ko">Knock out</button><button data-m="L" data-a="retreat">Return</button></div>
+</div>
+<p class="note">Concept only — nothing in the game is changed. Block makes the other card attack so you can see the defence.</p>
+<script>
+/* ABC mascot actions — editorial ink edition.
+   One SVG stage: fig colour field → ivory carriers → near-black dip-pen ink that boils (turbulence seed cycles on twos). */
+{
+const NS='http://www.w3.org/2000/svg', INK='#141413', IVORY='#FAF9F5';
+const $=(s,r)=>(r||document).querySelector(s);
+const svg=$('#stage'), turb=$('#wobble feTurbulence'), turbS=$('#wobbleS feTurbulence'), fxL=$('#fx');
+const el=(tag,attrs,parent)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||fxL).appendChild(e); return e; };
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), seg=(k,a,b)=>clamp((k-a)/(b-a),0,1), ease=k=>1-Math.pow(1-k,3), easeIn=k=>k*k;
+let TWOS=true, NOW=0;
+
+/* ---------- the two mascots (markup lives in #defs templates; each is cloned to the stage and into its card window) ---------- */
+const M={
+  G:{key:'G',name:'Jay Gatsby',dir:1,home:[600,786],card:'#cardG',win:[150,292,320,262],hp:105,max:105,tpl:'#tplG',prop:'glass'},
+  L:{key:'L',name:'The Undone',dir:-1,home:[1000,786],card:'#cardL',win:[1130,292,320,262],hp:180,max:180,tpl:'#tplL',prop:'candle'}
+};
+const foe=m=>m===M.G?M.L:M.G;
+function build(m){
+  const root=el('g',{id:'m'+m.key,class:'mascot'},$('#mascots'));
+  const rig=$(m.tpl).cloneNode(true); rig.removeAttribute('id'); rig.setAttribute('class','rig'); root.appendChild(rig);
+  m.root=root; m.rig=rig; m.parts={}; rig.querySelectorAll('[data-p]').forEach(n=>m.parts[n.dataset.p]=n);
+  m.props={}; rig.querySelectorAll('[data-prop]').forEach(n=>m.props[n.dataset.prop]=n);
+  m.face={}; rig.querySelectorAll('[data-f]').forEach(n=>(m.face[n.dataset.f.split(':')[0]]=m.face[n.dataset.f.split(':')[0]]||{})[n.dataset.f.split(':')[1]]=n);
+  /* the card portrait is the same character, standing still inside its window */
+  const [wx,wy,ww,wh]=m.win, port=$(m.card+' .portrait'), still=$(m.tpl).cloneNode(true); still.removeAttribute('id');
+  still.setAttribute('transform',`translate(${wx+ww/2+(m.dir>0?-6:6)} ${wy+wh+120}) scale(${m.dir*1.05} 1.05)`); port.appendChild(still);
+  m.still=still; setPose(m.still,m,idle(m),true);
+  m.out=false; m.act=null; m.soot=0; m.ko=false;
+}
+/* ---------- poses ---------- */
+function idle(m){ const t=NOW/1000;
+  if(m.key==='G') return {dx:0,dy:0,s:1,sx:1,sy:1+Math.sin(t*3)*.02,rot:0,lean:0,armF:22+Math.sin(t*3)*3,armB:104,legF:0,legB:0,eyes:'n',mouth:'smile',brows:0,prop:'glass',alpha:1,ghost:0,shown:m.out};
+  return {dx:0,dy:-26+Math.sin(t*2.2)*7,s:1,sx:1,sy:1,rot:0,lean:0,armF:6+Math.sin(t*2.2)*3,armB:12,legF:0,legB:0,eyes:'sleep',mouth:'lips',brows:0,prop:'candle',alpha:1,ghost:0,shown:m.out}; }
+function pose(m){
+  const p=idle(m); if(m.soot){ p.soot=1; }
+  const a=m.act; if(!a) { if(m.ko) p.shown=false; return p; }
+  const k=clamp((NOW-a.t0)/a.dur,0,1); if(k>=1){ m.act=null; if(a.name==='retreat'||a.name==='ko') m.out=false; return pose(m); }
+  const [wx,wy,ww,wh]=m.win, H=m.home, toWinX=((wx+ww/2)-H[0])*m.dir, toWinY=(wy+wh*.95)-H[1];
+  switch(a.name){
+    case 'emerge':{ p.shown=k>.18; const u=seg(k,.18,.7), e=ease(u); p.dx=toWinX*(1-e); p.dy=toWinY*(1-e)-Math.sin(u*Math.PI)*140; p.s=.45+.55*e; p.clip=u<.25;
+      p.armF=-70*(1-u)+p.armF*u; p.armB=-110*(1-u)+p.armB*u; p.mouth=m.key==='G'?'grin':'lips'; p.eyes=m.key==='G'?'n':'sleep';
+      if(k>.7){ const w=seg(k,.7,1); p.sy=1-.3*Math.sin(w*Math.PI)*(1-w*.3); p.sx=2-p.sy; } break; }
+    case 'retreat':{ const u=seg(k,0,.75), e=easeIn(u); p.dx=toWinX*e; p.dy=toWinY*e-Math.sin(u*Math.PI)*130; p.s=1-.55*e; p.armF=-70*u+p.armF*(1-u); p.armB=-110*u+p.armB*(1-u); p.clip=u>.75; p.shown=k<.75; break; }
+    case 'atkG':{ const w=seg(k,0,.3), th=seg(k,.3,.42), back=seg(k,.55,1);
+      p.dx=-14*w+40*th-40*back; p.lean=-12*w+16*th-16*back; p.armF=k<.3?22-150*w:(k<.55?-128+165*th:37-15*back); p.prop=k<.42?'light':'glass';
+      p.eyes='n'; p.brows=k<.55?1:0; p.mouth=k<.55?'grim':'grin'; p.legF=16*th*(1-back); p.legB=-12*th*(1-back); break; }
+    case 'atkL':{ const go=seg(k,0,.3), up=seg(k,.25,.4), st=seg(k,.4,.5), back=seg(k,.6,1), D=a.o.reach;
+      p.dx=D*ease(go)*(1-ease(back))+st*40*(1-back); p.dy+=-20*up*(1-back); p.armF=k<.4?6-96*up:(k<.6?-90+104*st:14-8*back); p.prop='dagger';
+      p.eyes=(k>.2&&k<.6)?'wide':'sleep'; p.mouth=(k>.2&&k<.6)?'o':'lips'; p.lean=14*st*(1-back); break; }
+    case 'blockG':{ const f=Math.sin(k*Math.PI); p.ghost=f; p.alpha=1-.35*f; p.armF=-35; p.armB=130; p.mouth='grin'; p.brows=0; break; }
+    case 'blockL':{ const f=seg(k,0,.2); p.prop='perfume'; p.armF=6-30*f; p.lean=-6*f; break; }
+    case 'hurt':{ const f=Math.sin(k*Math.PI); p.dx=-28*f; p.lean=-14*f; p.eyes='wide'; p.mouth='o'; p.armF=p.armF*(1-f)-100*f; p.armB=p.armB*(1-f)-70*f; p.sy*=1+.12*f; p.sx=1-.08*f; break; }
+    case 'burn':{ const hop=Math.abs(Math.sin(k*Math.PI*3.2)); p.dy+=-90*hop*(1-k*.4); p.eyes='wide'; p.mouth='o'; p.armF=-110+Math.sin(k*34)*22; p.armB=-70-Math.sin(k*34)*22;
+      p.legF=Math.sin(k*40)*20; p.legB=-Math.sin(k*40)*20; p.dx=Math.sin(k*Math.PI*2)*-30; if(k>.5) m.soot=1; p.soot=m.soot; break; }
+    case 'ko':{ const fly=seg(k,0,.32), sink=seg(k,.78,1); p.eyes='x'; p.mouth='wave'; p.prop=null; p.armF=-120; p.armB=-60;
+      if(k<.32){ p.dx=-120*ease(fly); p.dy=-Math.sin(fly*Math.PI)*170; p.rot=-720*fly; }
+      else if(k<.78){ p.dx=-120; p.dy=m.key==='L'?-6:0; p.rot=-90; p.armF=-20; p.armB=200; p.legF=-10; p.legB=10; }
+      else { p.dx=-120+(toWinX+120)*ease(sink); p.dy=toWinY*ease(sink); p.s=1-.6*sink; p.rot=-90+90*sink; p.clip=sink>.6; p.alpha=1-sink*.5; p.shown=sink<.97; }
+      break; }
+  }
+  return p;
+}
+const SH={G:{F:[34,-178],B:[-30,-178],hip:[0,-98]},L:{F:[30,-176],B:[-26,-176],hip:[0,-98]}};
+function setPose(rig,m,p,still){
+  const P=k=>rig.querySelector('[data-p="'+k+'"]'), sh=SH[m.key];
+  if(!still){ const x=m.home[0]+m.dir*p.dx, y=m.home[1]+p.dy;
+    m.root.style.display=p.shown?'':'none'; m.root.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    rig.setAttribute('transform',`scale(${(m.dir*p.s*p.sx).toFixed(3)} ${(p.s*p.sy).toFixed(3)}) rotate(${p.rot||0} 0 -150)`);
+    m.root.setAttribute('opacity',p.alpha); m.root.classList.toggle('ghost',p.ghost>.15);
+    if(p.clip) m.root.setAttribute('clip-path','url(#clip'+m.key+')'); else m.root.removeAttribute('clip-path'); }
+  P('body').setAttribute('transform',`rotate(${p.lean||0} 0 -98)`);
+  P('armF').setAttribute('transform',`translate(${sh.F[0]} ${sh.F[1]}) rotate(${p.armF})`);
+  P('armB').setAttribute('transform',`translate(${sh.B[0]} ${sh.B[1]}) rotate(${p.armB})`);
+  rig.querySelectorAll('[data-up]').forEach(n=>n.setAttribute('transform',n.dataset.up+` rotate(${-p.armF})`));
+  const lf=P('legF'), lb=P('legB'); if(lf){ lf.setAttribute('transform',`rotate(${p.legF||0} ${sh.hip[0]} ${sh.hip[1]})`); lb.setAttribute('transform',`rotate(${p.legB||0} ${sh.hip[0]} ${sh.hip[1]})`); }
+  rig.querySelectorAll('[data-prop]').forEach(n=>n.style.display=n.dataset.prop===p.prop?'':'none');
+  rig.querySelectorAll('[data-f]').forEach(n=>{ const [g,v]=n.dataset.f.split(':'); n.style.display=(g==='eyes'?p.eyes:g==='mouth'?p.mouth:g==='brows'?(p.brows?'on':'off'):(p.soot?'on':'off'))===v?'':'none'; });
+}
+/* ---------- effects: ivory carriers + ink, updated on the same clock ---------- */
+const FX=[];
+function fx(kind,dur,o){ const f=Object.assign({kind,t0:performance.now()+(o&&o.delay||0),dur,g:el('g',{class:'fx-'+kind})},o); FX.push(f); return f; }
+function ringPath(cx,cy,r,n,jit){ let d=''; for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, rr=r*(1+(Math.sin(i*2.7+cx)*jit)); d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1); } return d+'Z'; }
+function burst(cx,cy,r,n){ let d=''; for(let i=0;i<n*2;i++){ const a=i/(n*2)*Math.PI*2, rr=i%2?r*.55:r; d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr*.85).toFixed(1); } return d+'Z'; }
+function flameD(x,y,h,w,ph){ const t=Math.sin(ph)*.28*w; return `M${x-w} ${y} Q${x-w*1.1} ${y-h*.55} ${x+t} ${y-h} Q${x+w*.5} ${y-h*.6} ${x+w*.5+t*.3} ${y-h*.72} Q${x+w*1.2} ${y-h*.35} ${x+w} ${y} Q${x} ${y+w*.35} ${x-w} ${y}Z`; }
+const DRAW={
+  ripple(f,k){ f.g.innerHTML=`<path class="ink" d="${ringPath(f.x,f.y,f.r*(.2+.9*ease(k)),28,.04)}" opacity="${1-k}"/><path class="ink thin" d="${ringPath(f.x,f.y,f.r*(.1+.6*ease(k)),24,.05)}" opacity="${1-k}"/>`; },
+  puff(f,k){ const g=Math.min(1,k*3), fd=k>.55?(k-.55)/.45:0; let s=''; for(let i=0;i<6;i++){ const a=i/6*Math.PI*2+.4, d=f.size*(.3+.6*g+fd*.6), r=f.size*(.34+.1*Math.sin(i*1.9))*(1-fd*.85)*Math.max(.2,g); if(r>2) s+=`<circle class="carrier ink" cx="${(f.x+Math.cos(a)*d).toFixed(1)}" cy="${(f.y+Math.sin(a)*d*.5).toFixed(1)}" r="${r.toFixed(1)}"/>`; } f.g.innerHTML=s; },
+  orb(f,k){ const e=ease(k), P=b=>[f.x0+(f.x1-f.x0)*b, f.y0+(f.y1-f.y0)*b-Math.sin(b*Math.PI)*70]; const [x,y]=P(e); let s='';
+    for(let i=1;i<6;i++){ const [tx,ty]=P(Math.max(0,e-i*.06)); s+=`<circle class="node" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(12-i*1.8).toFixed(1)}"/>`; }
+    s+=`<circle class="carrier ink" cx="${x}" cy="${y}" r="40"/><circle class="ink thin" cx="${x}" cy="${y}" r="26" fill="none"/><circle class="node" cx="${x}" cy="${y}" r="13"/>`; f.g.innerHTML=s; },
+  slash(f,k){ const L=420, off=L*(1-ease(Math.min(1,k*2.4))), op=k>.55?1-(k-.55)/.45:1; f.g.innerHTML=`<path class="ink heavy" d="M${f.x-f.dir*-70} ${f.y-90} Q${f.x+f.dir*-90} ${f.y} ${f.x-f.dir*-40} ${f.y+100}" stroke-dasharray="${L}" stroke-dashoffset="${off}" opacity="${op}"/>`
+      +(k>.2&&k<.8?[0,1,2,3].map(i=>`<circle class="node" cx="${f.x-f.dir*(10+i*16)}" cy="${f.y+60+i*14+k*50}" r="${7-i}"/>`).join(''):''); },
+  boom(f,k){ const s=f.size*(.5+.7*ease(Math.min(1,k*3)))*(k>.6?1-(k-.6)/.4*.8:1);
+    f.g.innerHTML=`<path class="carrier ink" d="${burst(f.x,f.y,s,9)}"/>`+(k<.72?`<text class="word" x="${f.x}" y="${f.y+12}" font-size="${Math.round(f.size*.42)}">${f.word}</text>`:'')
+      +[0,1,2,3].map(i=>{ const a=i*1.6+.4, d=s*1.15+k*30; return `<circle class="node" cx="${(f.x+Math.cos(a)*d).toFixed(1)}" cy="${(f.y+Math.sin(a)*d).toFixed(1)}" r="${(9*(1-k)).toFixed(1)}"/>`; }).join(''); },
+  dmg(f,k){ const u=ease(Math.min(1,k*2.2)), sc=(.6+.4*u)*(k>.8?1-(k-.8)*3:1); f.g.innerHTML=`<text class="dmg" x="${f.x}" y="${(f.y-40*u-14*k).toFixed(1)}" font-size="${(f.size*sc).toFixed(1)}">${f.t}</text>`; },
+  cloud(f,k){ const g=ease(Math.min(1,k*3)), fd=k>.72?1-(k-.72)/.28:1; let s=''; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2+NOW/1200, d=f.r*.55*g; s+=`<circle class="carrier ink" cx="${(f.x+Math.cos(a)*d*.5).toFixed(1)}" cy="${(f.y+Math.sin(a)*d).toFixed(1)}" r="${(f.r*.36*g).toFixed(1)}"/>`; }
+    s+=`<circle class="carrier" cx="${f.x}" cy="${f.y}" r="${(f.r*.42*g).toFixed(1)}"/>`; for(let i=0;i<5;i++){ const a=i*1.3+NOW/500; s+=`<circle class="node" cx="${(f.x+Math.cos(a)*f.r*.35).toFixed(1)}" cy="${(f.y+Math.sin(a)*f.r*.7).toFixed(1)}" r="${(6*fd).toFixed(1)}"/>`; }
+    f.g.innerHTML=s; f.g.setAttribute('opacity',fd); },
+  flames(f,k){ const m=f.m, p=pose(m), x=m.home[0]+m.dir*p.dx, y=m.home[1]+p.dy, fd=k>.75?1-(k-.75)/.25:1; let s='';
+    for(let i=0;i<5;i++) s+=`<path class="carrier ink" d="${flameD(x+(i-2)*24,y+4,(64+22*Math.sin(NOW/70+i*2))*fd,15*fd,NOW/60+i*1.7)}"/><circle class="node" cx="${x+(i-2)*24}" cy="${y-12*fd}" r="${4*fd}"/>`;
+    if(k>.3) for(let i=0;i<3;i++){ const u=(NOW/900+i/3)%1; s+=`<path class="ink thin" d="M${x+(i-1)*30} ${y-140-u*140} q 16 -20 0 -40 q -16 -20 0 -40" opacity="${(1-u)*.9}" fill="none"/>`; }
+    f.g.innerHTML=s; },
+  orbit(f,k){ const m=f.m, x=m.home[0]-m.dir*120, y=m.home[1]-40; let s=`<ellipse class="ink thin" cx="${x}" cy="${y}" rx="64" ry="18" fill="none"/>`;
+    for(let i=0;i<4;i++){ const a=NOW/240+i*Math.PI/2; s+=`<circle class="node" cx="${(x+Math.cos(a)*64).toFixed(1)}" cy="${(y+Math.sin(a)*18).toFixed(1)}" r="9"/>`; } f.g.innerHTML=s; },
+  sparkle(f,k){ let s=''; for(let i=0;i<6;i++){ const a=i*1.05, d=f.r*(.4+k); s+=`<circle class="node" cx="${(f.x+Math.cos(a)*d).toFixed(1)}" cy="${(f.y+Math.sin(a)*d).toFixed(1)}" r="${(9*(1-k)).toFixed(1)}"/>`; } f.g.innerHTML=s; },
+};
+/* ---------- the clock: ink is redrawn (boils) and things move on twos ---------- */
+let seed=1;
+function tick(t){
+  const step=TWOS?83.333:16.667, q=Math.floor(t/step)*step;
+  if(q!==NOW){ NOW=q;
+    if(TWOS||Math.floor(q/83.333)!==tick.b){ tick.b=Math.floor(q/83.333); seed=seed%5+1; turb.setAttribute('seed',seed); turbS.setAttribute('seed',seed+10); }
+    Object.values(M).forEach(m=>{ setPose(m.rig,m,pose(m)); setPose(m.still,m,Object.assign(idle(m),{}),true); });
+    for(let i=FX.length-1;i>=0;i--){ const f=FX[i], k=(NOW-f.t0)/f.dur; if(k>1){ f.g.remove(); FX.splice(i,1); continue; } if(k<0){ f.g.innerHTML=''; continue; } DRAW[f.kind](f,k); }
+  }
+  requestAnimationFrame(tick);
+}
+/* ---------- card + HP helpers ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function play(m,name,dur,o){ m.act={name,t0:performance.now(),dur,o:o||{}}; return wait(dur); }
+const chest=m=>[m.home[0],m.home[1]-170], winC=m=>[m.win[0]+m.win[2]/2,m.win[1]+m.win[3]/2];
+function setHP(m,v){ m.hp=clamp(v,0,m.max); $(m.card+' .hpv').textContent=m.hp; $(m.card+' .hpfill').setAttribute('x2',(m.hpx0+(m.hpx1-m.hpx0)*m.hp/m.max).toFixed(1)); $(m.card+' .hpnode').setAttribute('cx',(m.hpx0+(m.hpx1-m.hpx0)*m.hp/m.max).toFixed(1)); }
+function cardFx(m,cls,ms){ const c=$(m.card); c.classList.remove(cls); void c.getBBox(); c.classList.add(cls); if(ms) setTimeout(()=>c.classList.remove(cls),ms); }
+function vacant(m,on){ $(m.card).classList.toggle('vacant',on); }
+function say(s){ const e=$('#cap'); e.textContent=s; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
+/* ---------- actions ---------- */
+async function emerge(m){ if(m.out) return; m.ko=false; m.soot=0; $(m.card).classList.remove('koed');
+  const [x,y]=winC(m); cardFx(m,'shake',420); fx('ripple',650,{x,y,r:170}); m.out=true; setTimeout(()=>vacant(m,true),240);
+  fx('puff',650,{x:m.home[0],y:m.home[1]-6,size:46,delay:640}); await play(m,'emerge',950); }
+async function retreat(m){ if(!m.out) return; const [x,y]=winC(m); setTimeout(()=>{ fx('ripple',520,{x,y,r:150}); vacant(m,false); cardFx(m,'pop',400); },600); await play(m,'retreat',820); }
+async function attack(m,o){ o=o||{}; const f=foe(m); if(!m.out) await emerge(m); if(!f.out) await emerge(f);
+  if(m.key==='G'){ say('Jay Gatsby · Green Light Ambition'); const done=play(m,'atkG',1500); await wait(470); const [tx,ty]=chest(f);
+    fx('orb',430,{x0:m.home[0]+50,y0:m.home[1]-300,x1:tx,y1:ty}); if(o.block) defend(f); await wait(430); impact(m,f,o,40,'BAM!'); await done; }
+  else { say('The Undone · “Here’s the smell of the blood still”'); const reach=Math.abs(m.home[0]-f.home[0])-150; const done=play(m,'atkL',1700,{reach});
+    if(o.block) setTimeout(()=>defend(f),420); await wait(760); const [tx,ty]=chest(f); fx('slash',560,{x:tx,y:ty,dir:m.dir}); impact(m,f,o,40,'STAB!'); await done; } }
+function impact(m,f,o,dmg,word){ const [tx,ty]=chest(f);
+  if(o.block){ if(f.key==='G'){ fx('dmg',1100,{t:'NEGATED',x:tx,y:ty-110,size:46}); fx('sparkle',650,{x:tx,y:ty,r:70}); }
+    else { const left=Math.max(0,dmg-30); fx('dmg',1100,{t:'BLOCK 30',x:tx,y:ty-120,size:44}); if(left){ setHP(f,f.hp-left); fx('dmg',1100,{t:'−'+left,x:tx-60,y:ty-40,size:50,delay:150}); } } return; }
+  fx('boom',640,{x:tx,y:ty,size:104,word}); cardFx(f,'hit',380);
+  if(o.ko){ setHP(f,0); ko(f); } else { setHP(f,f.hp-dmg); fx('dmg',1150,{t:'−'+dmg,x:tx,y:ty-130,size:60}); play(f,'hurt',440); } }
+function defend(m){ if(m.key==='G'){ say('Jay Gatsby · Fading Illusions'); play(m,'blockG',1150); }
+  else { say('The Undone · All the Perfumes'); play(m,'blockL',1250); const [x,y]=chest(m); fx('cloud',1200,{x:x-m.dir*-70,y:y+10,r:120}); } }
+async function block(m){ if(!m.out) await emerge(m); const f=foe(m); if(!f.out) await emerge(f); await attack(f,{block:true}); }
+async function burn(m){ if(!m.out) await emerge(m); say(m.name+' is Burned'); cardFx(m,'burnt',1500); fx('flames',1500,{m}); const [x,y]=chest(m);
+  setTimeout(()=>{ setHP(m,m.hp-10); fx('dmg',1150,{t:'BURN −10',x,y:y-150,size:44}); },300); await play(m,'burn',1500); }
+async function ko(m){ say(m.name+' is knocked out!'); m.ko=true; fx('orbit',1100,{m,delay:620}); fx('puff',600,{x:m.home[0]-m.dir*120,y:m.home[1]-4,size:50,delay:560});
+  setTimeout(()=>{ vacant(m,false); $(m.card).classList.add('koed'); },2150); await play(m,'ko',2200); }
+async function koHit(m){ const f=foe(m); if(!f.out) await emerge(f); if(!m.out) await emerge(m); await attack(f,{ko:true}); await wait(2300); }
+let BUSY=0; async function run(fn){ if(BUSY) return; BUSY=1; document.body.classList.add('busy'); try{ await fn(); }catch(e){ console.error(e); } BUSY=0; document.body.classList.remove('busy'); }
+function reset(){ Object.values(M).forEach(m=>{ m.out=false; m.ko=false; m.act=null; m.soot=0; vacant(m,false); $(m.card).classList.remove('koed'); setHP(m,m.max); }); FX.splice(0).forEach(f=>f.g.remove()); say(''); }
+async function scene(){ reset(); await wait(300);
+  await emerge(M.G); await wait(150); await emerge(M.L); await wait(300);
+  await attack(M.G); await wait(250); await attack(M.L,{block:true}); await wait(350);
+  await burn(M.L); await wait(250); await attack(M.G,{block:true}); await wait(350);
+  await attack(M.L,{ko:true}); await wait(2400); await retreat(M.L); say('Curtain.'); }
+/* ---------- boot ---------- */
+Object.values(M).forEach(m=>{ build(m); const l=$(m.card+' .hptrack'); m.hpx0=+l.getAttribute('x1'); m.hpx1=+l.getAttribute('x2'); setHP(m,m.max); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const m=M[b.dataset.m], a=b.dataset.a;
+  if(a==='twos'){ TWOS=!TWOS; b.textContent=TWOS?'On twos · 12 fps':'Smooth · 60 fps'; return; }
+  if(a==='reset'){ if(!BUSY) reset(); return; }
+  run({scene, emerge:()=>emerge(m), attack:()=>attack(m), block:()=>block(m), burn:()=>burn(m), ko:()=>koHit(m), retreat:()=>retreat(m)}[a]); });
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) TWOS=true;
+requestAnimationFrame(tick);
+window.MASCOT={M,scene,reset,run,emerge,attack,block,burn,ko:koHit,retreat};
+}
+
+</script>
+</body></html>
