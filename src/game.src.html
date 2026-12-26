@@ -4004,6 +4004,28 @@ body.ti-on{overflow:hidden}
 .bp-ix-f{margin-top:auto;padding-top:10px;font-weight:700;font-size:19px;color:#6a5a44}
 @media (prefers-reduced-motion:reduce){.bp-float,.bp-card.up .bp-stamp{animation:none}.bp-in{transition:none}}
 body.calm-fx .bp-in{transition:none}body.calm-fx .bp-card.up .bp-stamp{opacity:1}
+/* fix_shop_packs */
+.pk-row+.pk-row{margin-top:8px}
+.pk-pack,.ep-img{width:46px;flex:none;display:block;filter:drop-shadow(0 2px 3px rgba(40,25,12,.45))}
+.ep-box{margin:0 0 14px;padding:10px;border:2px solid #241f1b;border-radius:10px;background:#f3d98a;color:#241f1b;text-align:left}
+.ep-hd{font-family:var(--disp);font-size:16px;margin:0 0 8px}
+.ep-hd small{display:block;font:12px/1.4 Arial,sans-serif;color:#4a3a16;margin-top:2px}
+.ep-row+.ep-row{margin-top:8px}
+.ep-l{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.ep-row .ep-img,.ep-guide .ep-img{width:34px}
+.ep-open{min-height:44px;white-space:nowrap}
+.ep-more{font:12px/1.4 Arial,sans-serif;margin-top:8px}
+.ep-over{margin:12px auto 0;max-width:400px;text-align:left}
+.ep-over>small{display:block;margin-top:6px;font:12px/1.4 Arial,sans-serif;color:#5a4a2a;text-align:center}
+.ep-won{display:flex;align-items:center;gap:12px;padding:8px 12px;border:2px solid #E3A92B;border-radius:10px;background:#2a1d10;color:#f6eedb}
+.ep-won+.ep-won{margin-top:8px}
+.ep-won>div{flex:1;min-width:0;font:13px/1.35 Arial,sans-serif}
+.ep-won b{display:block;font-family:var(--cond);font-size:17px;color:#ffd45e}
+.ep-won .ep-open{background:var(--gold);color:#241f1b;border:2px solid #241f1b;border-radius:8px;padding:6px 12px;font-family:var(--cond);font-size:15px;cursor:pointer}
+.ep-guide{margin-top:12px;padding:10px;border:2px dashed #7a1d10;border-radius:10px;background:#fff3e0;color:#2a1408;font:13px/1.35 Arial,sans-serif;display:grid;gap:8px}
+.ep-guide>span{display:flex;align-items:center;gap:10px}
+.ep-guide i{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
+.chs .ep-box{margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -5712,19 +5734,19 @@ window.ABC_BOSS_IMGPOS={"dyefone":"44% 40%","sandroid":"48% 40%","sinstaram":"50
   D.actGate.romeojuliet = [
     { tag:"climax", q:"How does Romeo's fatalism actively accelerate his tragic outcome?", opts:["He waits passively for the Prince's execution order.", "Believing he is \"fortune's fool,\" he acts recklessly without verifying facts.", "He refuses to duel Tybalt, causing Mercutio to disown him.", "He challenges the Montague family leadership directly."], ans:1 },
     { tag:"climax", q:"How does Juliet’s agency shift over the course of the play?", opts:["From passive obedience to radical self-determination.", "From rebellious independence to relying on the Nurse.", "From romance to seeking refuge in a convent.", "From loving Romeo to agreeing to marry Paris."], ans:0 },
-    { tag:"climax", q:"Why is Tybalt's duel in Act III the turning point of the play?", opts:["It ends the feud between the two houses.", "Tybalt kills Mercutio, Romeo kills Tybalt, and Romeo is banished.", "It convinces Capulet to cancel Juliet's wedding.", "The Prince names Tybalt heir of Verona."], ans:1 }
+    { tag:"climax", q:"Why is Tybalt's duel in Act III the turning point of the play?", opts:["It ends the feud between the two houses.", "The Prince names Tybalt heir of Verona.", "It convinces Capulet to cancel Juliet's wedding.", "Tybalt kills Mercutio, Romeo kills Tybalt, and Romeo is banished."], ans:3 }
   ];
   D.actGate.crucible = [
     {tag:"climax", who:"John Proctor", q:"Why does John Proctor choose execution over signing a false public confession?", opts:["To preserve his personal name, integrity, and moral legacy for his sons.", "He expects the court to pardon him at the last moment.", "To spite Elizabeth and Reverend Hale.", "To lead an armed rebellion against Danforth."], ans:0},
     {tag:"climax", who:"Reverend Hale", q:"How does Reverend Hale's view of court authority shift during the trials?", opts:["From doubt to strict enforcement of church law.", "From dogmatic belief in court authority to valuing human life over false confessions.", "From defending Proctor to becoming chief prosecutor.", "From fear of witchcraft to seeking political office."], ans:1},
-    {tag:"climax", who:"Abigail Williams", q:"What primary motivation drives Abigail's court accusations in Salem?", opts:["Establishing a female religious movement.", "Self-preservation, control, and personal vengeance against Elizabeth Proctor.", "Genuine religious conviction that she sees spirits.", "Financial greed to acquire neighbors' land."], ans:1},
+    {tag:"climax", who:"Abigail Williams", q:"What primary motivation drives Abigail's court accusations in Salem?", opts:["Establishing a female religious movement.", "Genuine religious conviction that she sees spirits.", "Self-preservation, control, and personal vengeance against Elizabeth Proctor.", "Financial greed to acquire neighbors' land."], ans:2},
     {tag:"climax", who:"Mary Warren", q:"How does Mary Warren change during the trials?", opts:["She grows bolder and becomes the girls' new leader against Abigail.", "She refuses to testify and is hanged with Rebecca Nurse.", "She confesses to witchcraft to protect Elizabeth Proctor.", "She tries to tell the truth, then turns on Proctor to save herself."], ans:3}
   ];
   D.actGate.gatsby = [
     { tag:"climax", q:"What primary delusion drives Gatsby's ultimate downfall?", opts:["Inability to repay debts to Meyer Wolfsheim.", "His insistence on repeating the past and recreating his ideal image of Daisy.", "Betrayal by Nick Carraway in court.", "Lack of monetary wealth compared to Tom Buchanan."], ans:1 },
-    { tag:"climax", q:"How does Nick’s stance as an \"objective narrator\" collapse by the end of the novel?", opts:["He publishes a gossip book about West Egg.", "Disgusted by the elite's moral carelessness, he judges them and moves West.", "He is arrested as an accomplice to bootlegging.", "He takes over Gatsby's mansion and fortune."], ans:1 },
-    { tag:"climax", q:"How does social privilege shape Daisy's resolution at the novel's climax?", opts:["Forces her into exile in Europe without money.", "Allows her and Tom to retreat into wealth and avoid all accountability.", "Compels her to confess publicly to the hit-and-run.", "Leads her to divorce Tom and mourn Gatsby publicly."], ans:1 },
-    { tag:"climax", q:"How does George Wilson change after Myrtle's death?", opts:["He sells the garage and moves West with Nick.", "The exhausted, passive husband becomes a vengeful man who acts on Tom's misdirection.", "He forgives Daisy and reconciles with Tom.", "He takes over Wolfsheim's business."], ans:1 },
+    { tag:"climax", q:"How does Nick’s stance as an \"objective narrator\" collapse by the end of the novel?", opts:["He publishes a gossip book about West Egg.", "He takes over Gatsby's mansion and fortune.", "He is arrested as an accomplice to bootlegging.", "Disgusted by the elite's moral carelessness, he judges them and moves West."], ans:3 },
+    { tag:"climax", q:"How does social privilege shape Daisy's resolution at the novel's climax?", opts:["Allows her and Tom to retreat into wealth and avoid all accountability.", "Forces her into exile in Europe without money.", "Compels her to confess publicly to the hit-and-run.", "Leads her to divorce Tom and mourn Gatsby publicly."], ans:0 },
+    { tag:"climax", q:"How does George Wilson change after Myrtle's death?", opts:["He sells the garage and moves West with Nick.", "He takes over Wolfsheim's business.", "He forgives Daisy and reconciles with Tom.", "The exhausted, passive husband becomes a vengeful man who acts on Tom's misdirection."], ans:3 },
     { tag:"climax", q:"What does Myrtle's death reveal about class in the novel?", opts:["That wealth protects no one in West Egg.", "That George is secretly wealthy.", "The rich escape consequences while Myrtle and George pay with their lives.", "That the Valley of Ashes is being rebuilt."], ans:2 }
   ];
 })();
@@ -8757,7 +8779,7 @@ function abcChKO(side,a){
 }
 function abcChEnd(win,boss){
   try{ if(!abcChOk('you')||CH_END===S) return; CH_END=S; abcChMatch();
-    if(win){ abcChEv('you',{t:'win',deck:(S.you&&S.you.setKey)||''}); if(boss) abcChEv('you',{t:'boss'}); }
+    if(win){ abcChEv('you',{t:'win',deck:(S.you&&S.you.setKey)||''}); if(boss) abcChEv('you',{t:'boss'}); abcEpWin(boss); }
     metaSave(); }catch(e){}
 }
 function abcChBanner(d){
@@ -8795,6 +8817,7 @@ function chScreen(){
       <div class="chs-sec">This week<small>Resets Monday · ${dl} day${dl>1?'s':''} left</small></div>
       ${st.weekly.map(function(c,i){ return abcChCard(c,i,false,st); }).join('')}
       <div class="chs-bonus"><span>📦 <b>Clear all three weeklies</b> for a free <b>Silver booster pack</b>.</span>${st.bonusClaimed?'<b>Opened</b>':(allW?'<button class="bigbtn" data-do="ch-bonus">Open pack</button>':'<span>'+st.weekly.filter(function(c){ return c.claimed; }).length+'/3</span>')}</div>
+      ${abcEpRows('ch')}${abcEpGuide(st)}
       <div class="chs-foot">Counts in Quickplay, Literary Scrimmage and PreCon Arena (you vs the AI) on standard rules. “Cards played” means cards that resolve: a charged ABC, a Bookmark, a Lens, a character or an Act card. A wrong answer doesn’t count.</div>
     </div>
     <div class="sub-actions"><button class="toolbtn" data-do="menu">‹ Back to menu</button></div>
@@ -8802,10 +8825,9 @@ function chScreen(){
 }
 function abcChClick(d){
   const st=abcChState();
-  if(d.indexOf('ch-claim:')===0){ const k=d.slice(9), c=(k[0]==='d'?st.daily:st.weekly)[+k.slice(1)]; if(c){ const g=chClaim(st,c); if(g){ META.ip=(META.ip||0)+g; try{ toast('+'+g+' Intellect Points'); }catch(e){} } } metaSave(); render(); return true; }
+  if(d.indexOf('ch-claim:')===0){ const k=d.slice(9), c=(k[0]==='d'?st.daily:st.weekly)[+k.slice(1)]; if(c){ const _was=st.streak||0, g=chClaim(st,c); abcEpStreak(st,_was); if(g){ META.ip=(META.ip||0)+g; try{ toast('+'+g+' Intellect Points'); }catch(e){} } } metaSave(); render(); return true; }
   if(d.indexOf('ch-swap:')===0){ chReroll(st,+d.slice(8)); metaSave(); render(); return true; }
-  if(d==='ch-bonus'){ if(!st.bonusClaimed && st.weekly.every(function(c){ return c.claimed; })){ st.bonusClaimed=true; META.packs=(META.packs||0)+1;
-      const cards=scrimRollPack(CH_WEEK_BONUS); scrimApplyPack(cards); try{ validateLoadout(); }catch(e){} metaSave(); try{ SFX.card('pack_open',0.8); }catch(e){} packOverlayShow(CH_WEEK_BONUS,cards); render(); } return true; }
+  if(d==='ch-bonus'){ if(!st.bonusClaimed && st.weekly.every(function(c){ return c.claimed; })){ st.bonusClaimed=true; const p=abcEpAdd(ABC_EP_TIER.week,'Cleared all three weeklies'); metaSave(); abcEpOpen(p.id); } return true; }
   return false;
 }
 if(typeof window!=='undefined') window.ABC_CH={state:abcChState, ev:abcChEv, end:abcChEnd, claimable:abcChClaimable, scratch:function(){ return CHT; }, fresh:chFresh, dailies:chDailies, weeklies:chWeeklies, byId:chById, claim:chClaim};
@@ -9030,7 +9052,7 @@ function abcMbRow(n,act,title,desc,pg,extra){
 }
 function abcMbMenu(){
   const last=abcMbLast(), first=!last;
-  let claim=0, streak=0, done=0; try{ claim=abcChClaimable(); const st=abcChState(); streak=st.streak||0; done=st.daily.filter(function(c){ return c.done; }).length; }catch(e){}
+  let claim=0, streak=0, done=0; try{ claim=abcChClaimable()+abcEpList().length; const st=abcChState(); streak=st.streak||0; done=st.daily.filter(function(c){ return c.done; }).length; }catch(e){}
   const ip=(typeof META!=='undefined'&&META&&META.ip)||0;
   const badge=claim?`<span class="mb-badge chs-badge">${claim}</span>`:'';
   const feat=function(act,kick,title,desc,cls){ return `<button class="mb-feat${cls?' '+cls:''}" data-do="${act}"><small>${kick}</small><b>${title}</b><i>${desc}</i><span class="mb-go">›</span></button>`; };
@@ -10758,6 +10780,49 @@ function abcBpShow(type,list){
   done.onclick=close; window.addEventListener('resize',fit); el.addEventListener('keydown',key);
   build(); requestAnimationFrame(function(){ el.classList.add('on'); }); pack.focus({preventScroll:true}); return true;
 }
+
+/* fix_shop_packs */
+/* fix_shop_packs: the Bronze pack opening, and packs you earn by playing.
+   Earned packs wait in the save (META.earned) until you open them, so closing the page never loses one.
+     first win with each deck (Quickplay or PreCon Arena) .. Bronze     first time you beat each Scrimmage boss .. Silver
+     every 7 days of daily-challenge streak ............... Gold        all three weeklies ..................... Silver (as before)
+   Only matches that count for Challenges count here: standard rules, you vs the AI, no dev mode or simulations.
+   To change a tier, edit ABC_EP_TIER. */
+ABC_BP.bronze={pack:"data:image/webp;base64,__ABCASSET_1169__",brass:['#d9935f','#6b3518'],torn:'#ffe9d6',bits:['#d9935f','#8a4a26','#fbf3df','#f2594a','#4d6cf2']};
+const ABC_EP_TIER={deck:'bronze',boss:'silver',streak:'gold',week:'silver'}, ABC_EP_DAYS=7;
+function abcEp(){ const e=META.earned=(META.earned&&typeof META.earned==='object'&&!Array.isArray(META.earned))?META.earned:{}; ['packs','decks','bosses'].forEach(function(k){ if(!Array.isArray(e[k])) e[k]=[]; }); e.n=e.n||0; return e; }
+function abcEpList(){ try{ return abcEp().packs.filter(function(p){ return p&&window.PACK_TIERS[p.t]; }); }catch(e){ return []; } }
+function abcEpAdd(tier,why){ const e=abcEp(), p={id:++e.n,t:tier,w:why}; e.packs.push(p); if(S&&S.over) (S._epNew=S._epNew||[]).push(p.id); return p; }
+/* called once per counted win, from abcChEnd */
+function abcEpWin(boss){
+  try{ const e=abcEp();
+    if(boss){ const nd=(S.scrim&&S.scrim.node)||{}, id=nd.superboss?'overlord':nd.boss; if(id&&e.bosses.indexOf(id)<0){ e.bosses.push(id); abcEpAdd(ABC_EP_TIER.boss,'Beat '+(nd.superboss?'the Sensory Over-lord':((SCRIM_BOSSES[id]||{}).name||'a boss')+' for the first time')); } }
+    if(!S.scrim){ const dk=S.you&&S.you.setKey; if(dk&&e.decks.indexOf(dk)<0){ e.decks.push(dk); abcEpAdd(ABC_EP_TIER.deck,'First win with '+setName(dk)); } }
+  }catch(x){}
+}
+/* called after a claim, with the streak as it was before it */
+function abcEpStreak(st,was){ try{ if(st.streak>was&&st.streak%ABC_EP_DAYS===0){ abcEpAdd(ABC_EP_TIER.streak,st.streak+'-day streak'); toast(st.streak+'-day streak! You earned a '+window.PACK_TIERS[ABC_EP_TIER.streak].name+' pack.'); } }catch(e){} }
+/* Quickplay runs as a sandbox where every card counts as owned; packs must look at the real collection */
+function abcEpReal(fn){ const m=APP.mode; APP.mode='scrim'; try{ return fn(); }finally{ APP.mode=m; } }
+/* which set an earned pack opens from: the one picked in the Shop, unless it is locked or complete */
+function abcEpSet(){ return abcEpReal(function(){ collInit(); const L=packSets().filter(function(s){ return !s.deck||deckUnlocked(s.id); }), open=function(s){ const p=setProgress(s.id); return p.got<p.total; };
+  return L.find(function(s){ return s.id===(APP.shopSet||'base')&&open(s); })||L.find(open)||L[0]; }); }
+function abcEpOpen(id){ const e=abcEp(), i=e.packs.findIndex(function(p){ return p.id===+id; }); if(i<0||document.getElementById('abcBooster')||document.getElementById('packOverlay')) return;
+  const p=e.packs[i], set=abcEpSet(); if(!set) return; e.packs.splice(i,1); abcEpReal(function(){ openTierPack(set.id,p.t,true); }); render(); }
+function abcEpImg(t,cls){ const T=ABC_BP[t]; return T?'<img class="'+(cls||'ep-img')+'" src="'+T.pack+'" alt="">':''; }
+function abcEpBtn(p,cls){ return '<button type="button" class="'+cls+'" data-scrim="earned:'+p.id+'">Open free</button>'; }
+/* the waiting list, in the Shop and on the Challenges screen */
+function abcEpRows(where){ const L=abcEpList(), shop=where==='shop'; if(!L.length) return ''; const set=abcEpSet();
+  return '<div class="ep-box">'+'<div class="ep-hd">\ud83c\udf81 Packs you earned <small>'+(set?'Opens from <b>'+set.name+'</b>.'+(shop?' Pick another set below to change it.':' Pick another set in the Shop to change it.'):'')+'</small></div>'
+    +L.slice(0,6).map(function(p){ return '<div class="vault-row ep-row"><div class="ep-l">'+abcEpImg(p.t)+'<div class="vault-nm">'+window.PACK_TIERS[p.t].name+' Pack <small>'+abcPfEsc(p.w)+'</small></div></div>'+abcEpBtn(p,'vault-buy ep-open')+'</div>'; }).join('')
+    +(L.length>6?'<div class="ep-more">+'+(L.length-6)+' more waiting</div>':'')+'</div>'; }
+/* the notice on the match-over screen */
+function abcEpNote(){ try{ const N=(S&&S._epNew)||[], L=abcEpList().filter(function(p){ return N.indexOf(p.id)>=0; }); if(!L.length) return '';
+  return '<div class="ep-over">'+L.map(function(p){ return '<div class="ep-won">'+abcEpImg(p.t)+'<div><b>'+window.PACK_TIERS[p.t].name+' pack earned!</b><span>'+abcPfEsc(p.w)+'</span></div>'+abcEpBtn(p,'ep-open')+'</div>'; }).join('')+'<small>Or save it. It waits in Challenges and in the Shop.</small></div>'; }catch(e){ return ''; } }
+/* the reward guide under the challenges */
+function abcEpGuide(st){ const k=(st.streak||0)%ABC_EP_DAYS, n=function(t){ return window.PACK_TIERS[ABC_EP_TIER[t]].name; };
+  return '<div class="ep-guide"><b>Free packs</b><span>'+abcEpImg(ABC_EP_TIER.deck)+'First win with each deck: '+n('deck')+' <i>'+abcEp().decks.length+' earned</i></span><span>'+abcEpImg(ABC_EP_TIER.boss)+'First time you beat each Scrimmage boss: '+n('boss')+' <i>'+abcEp().bosses.length+' earned</i></span><span>'+abcEpImg(ABC_EP_TIER.streak)+'Every '+ABC_EP_DAYS+'-day streak: '+n('streak')+' <i>'+k+' of '+ABC_EP_DAYS+' days</i></span></div>'; }
+if(typeof window!=='undefined') window.ABC_EP={state:abcEp,list:abcEpList,open:abcEpOpen,set:abcEpSet};
 
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
@@ -13489,7 +13554,7 @@ function devDo(what){
                       if(!el || String(el.value).trim().toUpperCase()!=='WIPE'){ devLog('Type WIPE to confirm.'); break; }
                       META.ip=0; META.decks=[]; META.commanders=[]; META.editionCards=[]; META.packs=0;
                       META.foils=0; META.bossSeen=[]; META.bossKilled=[]; META.perks=[]; META.loadout=[];
-                      META.honorsMax=0; META.honorsCleared=0;
+                      META.honorsMax=0; META.honorsCleared=0; META.earned=null;
                       devLog('All progress wiped.'); break; }
   }
   metaSave(); render();
@@ -13562,6 +13627,7 @@ function overModal(){
     <div class="over-sub">${win?'Your shelf reigns supreme.':'Outclassed at the table — reshuffle and try again.'}</div>
     <div class="over-score">Your KOs ${S.you.kos} · Opponent KOs ${S.opp.kos}</div>
     ${qip?`<div class="over-ip">🧠 +${qip} Intellect Points <small>(Quickplay bonus — Literary Scrimmage pays far more)</small></div>`:''}
+    ${abcEpNote()}
     <div class="set-actions"><button class="bigbtn" data-do="rematch">Rematch</button><button data-do="title" class="vw-close">Change deck</button></div></div></div>`;
 }
 /* Labels that carry their value. One source for both the first paint
@@ -14406,12 +14472,12 @@ function applyTierPack(cards){
     else if(c.t==='foil') META.foils=(META.foils||0)+1;
   });
 }
-function openTierPack(setId,tier){
+function openTierPack(setId,tier,free){   /* fix_shop_packs */
   collInit();
   var T=window.PACK_TIERS[tier]; if(!T) return;
-  if((META.ip||0)<T.cost){ toast('Not enough Intellect Points.'); return; }
+  if(!free && (META.ip||0)<T.cost){ toast('Not enough Intellect Points.'); return; }
   var pr=setProgress(setId);
-  META.ip-=T.cost;
+  if(!free) META.ip-=T.cost;
   var cards=rollTierPack(setId,tier);
   applyTierPack(cards);
   try{validateLoadout();}catch(e){}
@@ -14474,7 +14540,7 @@ function packShop(){
              : t==='silver' ? '2 common + 2 uncommon \u00b7 45% commander'
              : '1 common + 2 uncommon \u00b7 2 commanders guaranteed';
     return '<div class="vault-row pk-row"><div style="display:flex;align-items:center;gap:10px;flex:1">'
-      +'<div class="vault-nm">'+T.ic+' '+T.name+' Pack <small>'+desc+'</small></div></div>'
+      +abcEpImg(t,'pk-pack')+'<div class="vault-nm">'+T.name+' Pack <small>'+desc+'</small></div></div>'
       +'<button class="vault-buy '+(afford?'':'dim')+'" data-scrim="buy:'+cur+'|'+t+'">'+T.cost+' IP</button></div>'; }).join('');
   var pr=setProgress(cur);
   return '<div class="pk-shop"><div class="pk-shelf">'+boxes+'</div>'
@@ -14753,8 +14819,8 @@ function metaSave(){ try{ window.localStorage.setItem('abc_meta',JSON.stringify(
    LUL2 = positional array (no JSON keys) + prefix-factored editionCards.
    TRANSCRIPT_V2_ORDER is FROZEN and append-only: never reorder or remove entries
    (that would invalidate existing codes) — only add new fields to the end. */
-const TRANSCRIPT_FIELDS=['ip','unlocks','perks','loadout','commanders','packs','mhPacks','foils','bossSeen','bossKilled','editionCards','decks','deckCards','crits','bmCopies','honorsMax','honorsCleared','stats','patron','calmFx'];
-const TRANSCRIPT_V2_ORDER=['ip','unlocks','perks','loadout','commanders','packs','mhPacks','foils','bossSeen','bossKilled','editionCards','decks','deckCards','crits','bmCopies','honorsMax','honorsCleared','stats','patron','calmFx'];
+const TRANSCRIPT_FIELDS=['ip','unlocks','perks','loadout','commanders','packs','mhPacks','foils','bossSeen','bossKilled','editionCards','decks','deckCards','crits','bmCopies','honorsMax','honorsCleared','stats','patron','calmFx','earned'];
+const TRANSCRIPT_V2_ORDER=['ip','unlocks','perks','loadout','commanders','packs','mhPacks','foils','bossSeen','bossKilled','editionCards','decks','deckCards','crits','bmCopies','honorsMax','honorsCleared','stats','patron','calmFx','earned'];
 function transcriptChecksum(str){ let h=5381; for(let i=0;i<str.length;i++){ h=((h*33)^str.charCodeAt(i))>>>0; } return ('0000'+h.toString(36)).slice(-4); }
 function edcFactor(arr){ const g={},order=[]; (arr||[]).forEach(x=>{ x=String(x); const i=x.lastIndexOf(':'); const p=i<0?'':x.slice(0,i+1); const leaf=i<0?x:x.slice(i+1); if(!g[p]){g[p]=[];order.push(p);} g[p].push(leaf); }); return order.map(p=>[p,g[p]]); }
 function edcUnfactor(f){ const out=[]; (f||[]).forEach(pair=>{ const p=(pair&&pair[0])||''; ((pair&&pair[1])||[]).forEach(leaf=>out.push(p+leaf)); }); return out; }
@@ -15020,6 +15086,7 @@ function scrimOverModal(){
   return `<div class="modal-bg"><div class="over scrim-over ${cls}">
     <div class="over-title ${cls}">${title}</div>
     <div class="over-sub">${sub}</div>
+    ${won?abcEpNote():''}
     <div class="set-actions"><button class="bigbtn" data-scrim="afterbattle">${won?'Continue \u203a':'End run'}</button></div></div></div>`;
 }
 function scrimArtPool(tiers){ const out=[]; (tiers||['common','uncommon']).forEach(t=>{ (SCRIM_ART_TIERS[t]||[]).forEach(id=>{ if(SCRIM.artifacts.indexOf(id)<0) out.push(id); }); }); return out; }
@@ -15110,6 +15177,7 @@ function handleScrim(cmd){
   if(op==='vault'){ scrimBuyUnlock(a); return; }
   if(op==='pack'){ if(a==='mhamlet') scrimOpenMhPack(); else scrimOpenPack(a||'silver'); return; }
   if(op==='shopset'){ APP.shopSet=a; render(); return; }
+  if(op==='earned'){ abcEpOpen(a); return; }   /* fix_shop_packs */
   if(op==='buy'){ var p=(a||'').split('|'); if(p.length===2) openTierPack(p[0],p[1]); return; }
   if(op==='license'){ licenseDeck(a); return; }
   if(op==='calmfx'){ META.calmFx=!META.calmFx; metaSave(); applyCalmFx(); render(); return; }
@@ -15844,7 +15912,7 @@ function scrimVProfile(){
 function scrimVShop(){
   const PA=(window.PACK_ART||{});
   const info=SCRIM._perkInfo && SCRIM_PERKS[SCRIM._perkInfo];
-  const infoHtml = info?`<div class="vault-perkinfo"><b>${info.ic} ${info.name}</b>${info.tenured?' <small class="ten">HONORS</small>':''} — ${info.text} <em>${(META.perks||[]).indexOf(SCRIM._perkInfo)>=0?(perkOn(SCRIM._perkInfo)?'(equipped)':'(owned — tap the chip to equip)'):'(not yet collected — found in Booster Packs)'}</em></div>`:'';
+  const infoHtml = info?`<div class="vault-perkinfo"><b>${info.ic} ${info.name}</b>${info.tenured?' <small class="ten">HONORS</small>':''} — ${info.text} <em>${(META.perks||[]).indexOf(SCRIM._perkInfo)>=0?(perkOn(SCRIM._perkInfo)?'(equipped)':'(owned — tap the chip to equip)'):'(not yet collected — found in Faculty Lounge packs)'}</em></div>`:'';
   const perkChips=Object.keys(SCRIM_PERKS).map(id=>{
     const p=SCRIM_PERKS[id], have=(META.perks||[]).indexOf(id)>=0, on=perkOn(id);
     const locked=p.tenured && !tenuredUnlocked();
@@ -15854,10 +15922,7 @@ function scrimVShop(){
   }).join('');
   return `<div class="scrim-title sm vault-tabtitle shop-head">\ud83c\udfdb Shop ${scrimCurrencyStrip()}</div>
     <div class="vault-sec"><div class="vault-h">\ud83d\udce6 Booster Packs</div>
-      <div class="vault-row"><div style="display:flex;align-items:center;gap:10px;flex:1">${PA.silver?`<img class="vault-packimg" src="${PA.silver}" alt="">`:''}<div class="vault-nm">First Edition Portfolio <small>5 cards \u00b7 IP bundles, a Standing Order, and a Commander chase (60% + pity every 3rd).</small></div></div>
-        <button class="vault-buy" data-scrim="pack:silver">50 IP</button></div>
-      <div class="vault-row" style="margin-top:8px"><div style="display:flex;align-items:center;gap:10px;flex:1">${PA.gold?`<img class="vault-packimg" src="${PA.gold}" alt="">`:''}<div class="vault-nm">Dean\u2019s List Portfolio <small>5 cards \u00b7 guaranteed Standing Order + Commander, holo finish.</small></div></div>
-        <button class="vault-buy" data-scrim="pack:gold">250 IP</button></div>${packShop()}</div>
+      ${abcEpRows('shop')}${packShop()}</div>
     <div class="vault-sec"><div class="vault-h">\ud83d\udccb Standing Orders <small>tap a chip to equip \u00b7 \u2139 for details</small></div>
       <div class="vault-perks">${perkChips}</div>${infoHtml}</div>`;
 }
@@ -15893,7 +15958,7 @@ function scrimDeadScreen(){
   </div></div>`;
 }
 
-window.ABC_BOOT = ()=>{ APP={screen:'menu',mode:null,difficulty:'honorroll',youDeck:'gatsby',oppDeck:'random',settings:clone(DEFAULTS),customDeck:null,codeMsg:null,drawnMode:false}; render(); };
+window.ABC_BOOT = ()=>{ APP={screen:'menu',mode:null,difficulty:'honorroll',youDeck:'gatsby',oppDeck:'random',settings:clone(DEFAULTS),customDeck:null,codeMsg:null,drawnMode:false}; try{ metaLoad(); }catch(e){} render(); };   /* fix_shop_packs */
 window.ABC_EXPORT = {
   decks:()=>Object.keys(DATA.characters||{}),
   chars:(deck)=>(DATA.characters[deck]||[]).map(c=>({id:c.id,name:c.name})),
