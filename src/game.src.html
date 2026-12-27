@@ -4031,6 +4031,12 @@ body.calm-fx .bp-in{transition:none}body.calm-fx .bp-card.up .bp-stamp{opacity:1
 #abcInkBoss{position:fixed;left:0;top:0;z-index:34;pointer-events:none;transform-origin:0 0}
 #abcInkBoss canvas{display:block;pointer-events:none}
 body.ink-bow .modal-bg{opacity:0!important;pointer-events:none!important}
+/* fix_card_styles */
+.sty-pick{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font:600 14px/1 var(--body,Georgia,serif)}
+.sty-pick select{font:inherit;padding:6px 8px;border:2px solid var(--ink,#1b1714);border-radius:8px;background:var(--cream,#f7efdc);color:var(--ink,#1b1714)}
+.hc.abc.sty-abc .sty-band{flex:0 0 38%;min-height:0;margin:2px 0 0;overflow:hidden;border-top:1.5px solid var(--ink,#1b1714);border-bottom:1.5px solid var(--ink,#1b1714)}
+.hc.abc.sty-abc .sty-band img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
+.hc.abc.sty-abc .hc-foot{display:none}
 </style>
 </head>
 <body>
@@ -11113,6 +11119,129 @@ if(typeof window!=='undefined'){
   window.ABC_INKB={INK:INK,play:abcInkPlay,on:abcInkOn,pref:abcInkPref};
 }
 
+/* fix_card_styles */ /* ---- card styles: alternate art sets that sit over the game's own art ----
+   Only pictures change (img, imgpos, hpos). Names, numbers, rules, saves and deck codes are never touched.
+   A style belongs to one book. Characters, Act cards and 1st Editions swap wherever that book's cards are shown.
+   Bookmarks and Critical Lenses are shared by every book, so they only change in the hands of a deck built on that book.
+   Trivia cards are matched by their question text; a question with no picture stays a plain card.
+   To add a set: one more entry in ABC_STYLES. Off switch: Deck Builder or Tune, or localStorage abc_style_<book> = 'off'. */
+const ABC_STYLES={ late:{ name:'Late Edition', book:'romeojuliet', cards:{"romeo":["data:image/webp;base64,__ABCASSET_1179__","0% 45%"],
+ "juliet":["data:image/webp;base64,__ABCASSET_1180__","0% 12%"],
+ "tybalt":["data:image/webp;base64,__ABCASSET_1181__","35% 45%"],
+ "mercutio":["data:image/webp;base64,__ABCASSET_1182__","55% 45%"],
+ "friar":["data:image/webp;base64,__ABCASSET_1183__","100% 45%"],
+ "nurse":["data:image/webp;base64,__ABCASSET_1184__","14% 45%"],
+ "paris":["data:image/webp;base64,__ABCASSET_1185__","0% 45%"],
+ "capulets":["data:image/webp;base64,__ABCASSET_1186__","0% 45%"],
+ "montagues":["data:image/webp;base64,__ABCASSET_1187__","50% 45%"],
+ "rosaline":["data:image/webp;base64,__ABCASSET_1188__","89% 45%"],
+ "apothecary":["data:image/webp;base64,__ABCASSET_1189__","62% 45%"],
+ "benvolio":["data:image/webp;base64,__ABCASSET_1190__","50% 45%"],
+ "romeo_husband_of_juliet":["data:image/webp;base64,__ABCASSET_1191__","28% 45%"],
+ "romeo_fortunes_fool":["data:image/webp;base64,__ABCASSET_1192__","55% 45%"],
+ "juliet_wife_of_romeo":["data:image/webp;base64,__ABCASSET_1193__","55% 45%"],
+ "juliet_o_happy_dagger":["data:image/webp;base64,__ABCASSET_1194__","23% 45%"],
+ "mercutio_worms_meat":["data:image/webp;base64,__ABCASSET_1195__","14% 45%"],
+ "tybalt_the_prince_of_cats":["data:image/webp;base64,__ABCASSET_1196__","96% 45%"],
+ "capulets_the_reconciled":["data:image/webp;base64,__ABCASSET_1197__","50% 55%"],
+ "romeo_1e":["data:image/webp;base64,__ABCASSET_1198__","63% 12%"],
+ "juliet_1e":["data:image/webp;base64,__ABCASSET_1199__","13% 60%"],
+ "mercutio_1e":["data:image/webp;base64,__ABCASSET_1200__","0% 45%"],
+ "tybalt_1e":["data:image/webp;base64,__ABCASSET_1201__","0% 45%"]}, bm:{"highlightpassage":"data:image/webp;base64,__ABCASSET_1202__",
+ "proofread":"data:image/webp;base64,__ABCASSET_1203__",
+ "packedbackpack":"data:image/webp;base64,__ABCASSET_1204__",
+ "incitingincident":"data:image/webp;base64,__ABCASSET_1205__",
+ "dramatispersonae":"data:image/webp;base64,__ABCASSET_1206__",
+ "plotsummary":"data:image/webp;base64,__ABCASSET_1207__",
+ "characterstudy":"data:image/webp;base64,__ABCASSET_1208__",
+ "theprologue":"data:image/webp;base64,__ABCASSET_1209__",
+ "tornchapter":"data:image/webp;base64,__ABCASSET_1210__",
+ "nurseerrand":"data:image/webp;base64,__ABCASSET_1211__",
+ "bothhouses":"data:image/webp;base64,__ABCASSET_1212__",
+ "bookburn":"data:image/webp;base64,__ABCASSET_1213__",
+ "inmediasres":"data:image/webp;base64,__ABCASSET_1214__",
+ "fortytwohours":"data:image/webp;base64,__ABCASSET_1215__"}, cr:{"adapt":"data:image/webp;base64,__ABCASSET_1216__",
+ "queer":"data:image/webp;base64,__ABCASSET_1217__",
+ "newhist":"data:image/webp;base64,__ABCASSET_1218__",
+ "structuralism":"data:image/webp;base64,__ABCASSET_1219__"}, ab:{"The first 14 lines of the play are called the:":"data:image/webp;base64,__ABCASSET_1220__",
+ "Which \u201cfiery\u201d man wants to fight when the servants brawl?":"data:image/webp;base64,__ABCASSET_1221__",
+ "Who agrees to marry Romeo and Juliet?":"data:image/webp;base64,__ABCASSET_1222__",
+ "Which character kills Mercutio?":"data:image/webp;base64,__ABCASSET_1223__",
+ "Which two Capulet servants begin the brawl in Scene i?":"data:image/webp;base64,__ABCASSET_1224__",
+ "Why does Friar Laurence agree to perform the marriage?":"data:image/webp;base64,__ABCASSET_1225__",
+ "The audience knows Tybalt is dead at the start of Scene ii but Juliet does not. This is:":"data:image/webp;base64,__ABCASSET_1226__",
+ "What test does the servant use to find a \u201ccunning cook\u201d?":"data:image/webp;base64,__ABCASSET_1227__",
+ "How does Romeo die?":"data:image/webp;base64,__ABCASSET_1228__",
+ "What problem does Capulet's servant have with the guest list?":"data:image/webp;base64,__ABCASSET_1229__",
+ "What is Friar Laurence gathering when Romeo first finds him?":"data:image/webp;base64,__ABCASSET_1230__",
+ "The prologue says the feud will end with:":"data:image/webp;base64,__ABCASSET_1231__",
+ "Mercutio's Queen Mab speech mainly argues that dreams are:":"data:image/webp;base64,__ABCASSET_1232__",
+ "\u201cWhat's in a name? That which we call a rose\u2026\u201d argues that:":"data:image/webp;base64,__ABCASSET_1233__",
+ "Where does Romeo flee after the Prince's sentence?":"data:image/webp;base64,__ABCASSET_1234__",
+ "The prologue is written in the form of a:":"data:image/webp;base64,__ABCASSET_1235__",
+ "What are the names of the two feuding families?":"data:image/webp;base64,__ABCASSET_1236__",
+ "Where does Juliet stand during the famous balcony scene?":"data:image/webp;base64,__ABCASSET_1237__",
+ "Who tells Juliet about Romeo's punishment?":"data:image/webp;base64,__ABCASSET_1238__",
+ "The prologue calls Romeo and Juliet:":"data:image/webp;base64,__ABCASSET_1239__",
+ "What punishment does Prince Escalus threaten for anyone who starts a street fight?":"data:image/webp;base64,__ABCASSET_1240__",
+ "\u201cWherefore art thou Romeo?\u201d \u2014 Juliet is asking:":"data:image/webp;base64,__ABCASSET_1241__",
+ "To whom does Juliet turn for help after her parents and the Nurse fail her?":"data:image/webp;base64,__ABCASSET_1242__",
+ "How does Juliet die?":"data:image/webp;base64,__ABCASSET_1243__",
+ "Why does Romeo go to the Capulet feast?":"data:image/webp;base64,__ABCASSET_1244__",
+ "\u201cMy only love sprung from my only hate\u201d is an example of:":"data:image/webp;base64,__ABCASSET_1245__",
+ "Where are Romeo and Juliet married?":"data:image/webp;base64,__ABCASSET_1246__",
+ "How does Lord Capulet react when Juliet refuses to marry Paris?":"data:image/webp;base64,__ABCASSET_1247__",
+ "Why is Friar Laurence reluctant to marry Paris and Juliet?":"data:image/webp;base64,__ABCASSET_1248__",
+ "What insulting gesture starts the fight in Scene i?":"data:image/webp;base64,__ABCASSET_1249__"} } };
+const ABC_STY={ orig:{}, on:{} };
+function abcStyleKey(book){ return Object.keys(ABC_STYLES).find(function(k){ return ABC_STYLES[k].book===book; })||''; }
+function abcStylePref(book){ try{ return ABC_STYLES[localStorage.getItem('abc_style_'+book)]?localStorage.getItem('abc_style_'+book):'off'; }catch(e){ return 'off'; } }
+function abcStyleSame(a,b){ return !!a&&!!b&&(a===b||ABC_BLOB.map.get(a)===b||ABC_BLOB.map.get(b)===a); }   /* the loader turns embedded pictures into short links; both spell the same picture */
+function abcStyleLink(o,v){ o.img=v; abcBlobQueue(v,function(u){ if(o.img===v) o.img=u; }); }
+function abcStyleDefs(book){ return [].concat((DATA.characters&&DATA.characters[book])||[],(DATA.acts||[]).filter(function(a){ return a.deck===book; }),(DATA.firsteds||[]).filter(function(f){ return f.deck===book; })); }
+function abcStyleApply(book,live){
+  const k=abcStylePref(book), st=ABC_STYLES[k]||null, cards=st?st.cards:null; ABC_STY.on[book]=k;
+  abcStyleDefs(book).forEach(function(d){
+    if(!ABC_STY.orig[d.id]){ if(!st) return; ABC_STY.orig[d.id]={has:'img' in d,img:d.img,pos:d.imgpos,hpos:d.hpos}; }
+    const o=ABC_STY.orig[d.id], c=cards&&cards[d.id];
+    if(c){ if(live) abcStyleLink(d,c[0]); else d.img=c[0]; d.imgpos=d.hpos=c[1]; return; }
+    if(o.has){ if(live&&o.img&&o.img.indexOf('data:')===0) abcStyleLink(d,o.img); else d.img=o.img; } else delete d.img;
+    if(o.pos===undefined) delete d.imgpos; else d.imgpos=o.pos; if(o.hpos===undefined) delete d.hpos; else d.hpos=o.hpos; });
+}
+/* a match already on the table: repaint the characters in play from their own card records */
+function abcStyleLive(book){
+  if(typeof S==='undefined'||!S||!S.you) return; const st=Object.keys(ABC_STYLES).filter(function(k){ return ABC_STYLES[k].book===book; }).map(function(k){ return ABC_STYLES[k].cards; }), defs={}; abcStyleDefs(book).forEach(function(d){ defs[d.id]=d; });
+  const known=function(im,id){ const o=ABC_STY.orig[id]; return !!(o&&abcStyleSame(o.img,im))||st.some(function(c){ return c[id]&&abcStyleSame(c[id][0],im); }); };
+  const paint=function(c,id,base){ const d=defs[id]; if(!d) return; if(c.img&&!known(c.img,id)&&!(base&&known(c.img,base))) return;   /* a different edition's picture: leave it */
+    const s=d.img?d:(defs[base]||d); if(s.img){ c.img=s.img; c.imgpos=s.imgpos||'50% 18%'; } };
+  [S.you,S.opp].forEach(function(P){ if(!P) return; [].concat(P.team||[],P.grave||[]).forEach(function(c){ if(!c||c._boss||!c.id) return; const b=c.base&&c.base[1];
+      if(c._actBase) paint(c._actBase,c.id,b); paint(c,c._actId||c.id,c._actId?(b||(defs[c._actId]&&defs[c._actId].base||[])[1]):b); });
+    [].concat(P.hand||[],P.deck||[],P.discard||[]).forEach(function(h){ const d=h&&h._cdef; if(d&&d.id&&defs[d.id]&&d!==defs[d.id]) paint(d,d.id,d.base&&d.base[1]); }); });
+}
+function abcStyleSet(book,k){ try{ localStorage.setItem('abc_style_'+book,ABC_STYLES[k]?k:'off'); }catch(e){} abcStyleApply(book,true); abcStyleLive(book); }
+/* the style in force for one side of the table (or for the Deck Builder's open deck) */
+function abcStyleOf(book){ return ABC_STYLES[ABC_STY.on[book]]||null; }
+function abcStyleSide(c){ if(typeof S==='undefined'||!S) return null; const f=function(P){ return P&&(P.crit===c||(P.hand||[]).indexOf(c)>=0); }; return f(S.you)?abcStyleOf(S.you.setKey):(f(S.opp)?abcStyleOf(S.opp.setKey):null); }
+/* lend a shared card the style's picture for one drawing, then give its own back */
+function abcStyleLend(list,fn){ const back=[]; list.forEach(function(p){ if(p[0]&&p[1]){ back.push([p[0],p[0].img,'img' in p[0]]); p[0].img=ABC_BLOB.map.get(p[1])||p[1]; } });
+  try{ return fn(); } finally{ back.forEach(function(b){ if(b[2]) b[0].img=b[1]; else delete b[0].img; }); } }
+function abcStyleShared(st){ return st?[].concat((DATA.bookmarks||[]).map(function(b){ return [b,st.bm[b.id]]; }),(DATA.crits||[]).map(function(c){ return [c,st.cr[c.id]]; })):[]; }
+function abcStyleBand(c,html){ const st=abcStyleSide(c), v=st&&c.q&&st.ab[c.q]; if(!v) return html; return html.replace('class="hc abc ','class="hc abc sty-abc ').replace('<div class="hc-q">','<div class="sty-band"><img src="'+(ABC_BLOB.map.get(v)||v)+'" alt=""></div><div class="hc-q">'); }
+function abcStyleSelect(book){ const on=abcStylePref(book); return '<select data-abcstyle="'+book+'" aria-label="Card art"><option value="off">Original</option>'+Object.keys(ABC_STYLES).filter(function(k){ return ABC_STYLES[k].book===book; }).map(function(k){ return '<option value="'+k+'"'+(on===k?' selected':'')+'>'+ABC_STYLES[k].name+'</option>'; }).join('')+'</select>'; }
+{ const hand=handCard, lens=abcPcLensFace, chip=critChip, build=builderScreen, clicks=handleBuilder;
+  handCard=function(c){ const a=arguments, self=this; if(!c) return hand.apply(self,a); const st=(c.cat==='bookmark'||c.cat==='crit'||c.cat==='abc')?abcStyleSide(c):null; if(!st) return hand.apply(self,a);
+    if(c.cat==='abc') return abcStyleBand(c,hand.apply(self,a)); return abcStyleLend([[c,(c.cat==='crit'?st.cr:st.bm)[c.id]]],function(){ return hand.apply(self,a); }); };
+  abcPcLensFace=function(c){ const a=arguments, self=this, st=c&&abcStyleSide(c); return st?abcStyleLend([[c,st.cr[c.id]]],function(){ return lens.apply(self,a); }):lens.apply(self,a); };
+  critChip=function(p){ const a=arguments, self=this, c=p&&p.crit, st=c&&abcStyleOf(p.setKey); return st?abcStyleLend([[c,st.cr[c.id]]],function(){ return chip.apply(self,a); }):chip.apply(self,a); };
+  const bk=function(){ try{ return APP.builder.def.d; }catch(e){ return ''; } };
+  builderScreen=function(){ const a=arguments, self=this, b=bk(), h=abcStyleLend(abcStyleShared(abcStyleOf(b)),function(){ return build.apply(self,a); });
+    return abcStyleKey(b)?h.replace('<h1>Deck Builder</h1>','<h1>Deck Builder</h1><label class="sty-pick">Card art '+abcStyleSelect(b)+'</label>'):h; };
+  handleBuilder=function(cmd){ const a=arguments, self=this; return /^prev(bm|cr):/.test(String(cmd))?abcStyleLend(abcStyleShared(abcStyleOf(bk())),function(){ return clicks.apply(self,a); }):clicks.apply(self,a); };
+}
+Object.keys(ABC_STYLES).forEach(function(k){ try{ abcStyleApply(ABC_STYLES[k].book,false); }catch(e){} });
+if(typeof document!=='undefined') document.addEventListener('change',function(e){ const t=e.target; if(t&&t.dataset&&t.dataset.abcstyle){ try{ abcStyleSet(t.dataset.abcstyle,t.value); }catch(_){} try{ render(); }catch(_){} } });
+if(typeof window!=='undefined') window.ABC_STYLE={ styles:ABC_STYLES, state:ABC_STY, set:abcStyleSet, pref:abcStylePref };
+
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
   return `<div class="title-screen menu-landing">
@@ -13954,6 +14083,7 @@ function settingsRows(s){
     ${row('Hand-drawn bosses (Scrimmage)',`<input type="checkbox" data-abcink ${abcInkPref()?'checked':''}>`)}   <!-- fix_ink_bosses -->
     ${row('Reduce motion &amp; flashing',`<input type="checkbox" data-calm ${(META.calmFx?'checked':'')}>`)}
     ${row('Printed card frames',`<input type="checkbox" data-abcpf ${abcPfOn()?'checked':''}>`)}   <!-- fix_print_frames -->
+    ${row('Romeo & Juliet card art',abcStyleSelect('romeojuliet'))}   <!-- fix_card_styles -->
     ${row('Animation speed',`<select data-abcspeed>${['fast','normal','instant'].map(v=>`<option value="${v}" ${abcSpeed()===v?'selected':''}>${v==='fast'?'Fast':(v==='normal'?'Normal':'Instant')}</option>`).join('')}</select>`)}   <!-- fix_gameplay_perf2 -->
     ${row('Performance meter',`<input type="checkbox" data-abcperf ${abcPerfOn()?'checked':''}>`)}   <!-- fix_gameplay_perf2 -->
     ${row('Auto flat board when slow',`<input type="checkbox" data-abcautoflat ${abcSafeOff()?'':'checked'}>`)}   <!-- fix_fullscreen_smooth -->
