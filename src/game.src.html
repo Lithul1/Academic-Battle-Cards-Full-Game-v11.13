@@ -4188,6 +4188,67 @@ body.abc-arena[data-screen="play"] .bench-mini.pf.mc.pf-fe{border-color:#e3b04b!
 .pt-over{max-width:460px;margin:10px auto;text-align:left;font:15px/1.4 Georgia,serif}.pt-over>div{background:#2a1c12;color:#f3e3c0;border:1px solid #b8892c;border-radius:10px;padding:10px 14px;margin-top:8px}.pt-over b{display:block;color:#f6d88c;font-size:17px}.pt-over span{display:flex;justify-content:space-between;gap:12px}.pt-over i{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}.pt-over .d{color:#9fd3ab}
 #ptBan{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9500;width:max-content;max-width:92vw;background:#2a1c12;color:#f3e3c0;border:2px solid #e3b450;border-radius:10px;padding:11px 18px;text-align:center;font:15px/1.35 Georgia,serif;pointer-events:none;animation:ptIn .25s ease-out}#ptBan b{display:block;color:#f6d88c;font-size:18px}#ptBan span{display:block}@keyframes ptIn{from{transform:translate(-50%,-30px);opacity:0}}
 .kit-card.pt-hot{outline:4px solid #e3b450;outline-offset:3px}@media(prefers-reduced-motion:reduce){#ptBan{animation:none}}
+/* fix_save_point */
+@font-face{font-family:'ABC Save';font-display:swap;src:url(data:font/woff2;base64,__ABCASSET_1342__) format('woff2')}
+.msp{--mg-f:'ABC Save','Trebuchet MS',sans-serif;--mg-n:'ABC Save','Trebuchet MS',sans-serif;--mg-i:#e6eaf6;--mg-p:#1b2888;--sw:linear-gradient(155deg,#3a56d8 0%,#1f2fa0 30%,#121a66 68%,#090c36 100%);--sr:linear-gradient(155deg,#f0604a,#a81f1c 50%,#4e0a12);--sb:linear-gradient(155deg,#54a8f0,#1f62b8 50%,#0a2658);--sf:url(data:image/webp;base64,__ABCASSET_1337__)}
+.msp.mg-bm{--sf:url(data:image/webp;base64,__ABCASSET_1338__)}.msp.mg-lens{--sf:url(data:image/webp;base64,__ABCASSET_1339__)}.msp.mg-fe,.msp.pf-fe,.msp.mc-fe{--sf:url(data:image/webp;base64,__ABCASSET_1340__)}.msp.mg-q:has(.mg-qh.a),.msp.mag-t.attack,.msp.mc-a{--sf:url(data:image/webp;base64,__ABCASSET_1341__)}
+/* large card */
+.msp .magc{background:var(--sf) center/100% 100%;color:#fff;box-shadow:inset 0 0 0 calc(5*var(--u)) rgba(255,255,255,.35);text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #05061c;-webkit-font-smoothing:antialiased}
+.msp .magc .mg-art,.msp.mg-fe .magc .mg-art{margin:calc(24*var(--u)) calc(24*var(--u)) 0;width:auto;border-radius:calc(8*var(--u));overflow:hidden;box-shadow:0 0 0 calc(3*var(--u)) #d3d8e6,0 0 0 calc(6*var(--u)) #3a3f52}.msp.mg-fe .magc{padding:0}
+.msp .magc .mg-art img{-webkit-mask-image:none!important;mask-image:none!important}
+.msp .magc .mg-nm,.msp .magc .mg-sb,.msp .magc .mg-hp,.msp .magc .mg-tp,.msp .magc .mg-mv,.msp .magc .mg-ps,.msp .magc .mg-ft,.msp .magc .mg-big,.msp .magc .mg-ask,.msp .magc .mg-row,.msp .mg-bdg,.msp .mg-qh>*{background:var(--sw);border:max(1.2px,calc(3*var(--u))) solid #dde2ee;border-radius:calc(9*var(--u));box-shadow:0 0 0 calc(2*var(--u)) #4c5268,inset 0 0 0 calc(2*var(--u)) #7d86a4;color:#fff}
+.msp .magc .mg-nm,.msp.mg-fe .magc .mg-nm{left:calc(36*var(--u));top:calc(36*var(--u));padding:calc(1*var(--u)) calc(18*var(--u)) calc(6*var(--u));font-size:calc(min(56,var(--nf)*1.12)*var(--u));letter-spacing:0;line-height:1.05;font-weight:400;-webkit-text-stroke:calc(1.1*var(--u)) #fff;paint-order:stroke;color:#fff}
+.msp .magc .mg-sb,.msp.mg-fe .magc .mg-sb{left:calc(36*var(--u));top:calc(112*var(--u));font-style:normal;font-size:calc(28*var(--u));padding:calc(4*var(--u)) calc(14*var(--u)) calc(7*var(--u));color:#8ce4ff}.msp.mg-bm .magc .mg-sb,.msp.mg-lens .magc .mg-sb{display:none}
+.msp .magc .mg-rib{all:unset}
+.msp .magc .mg-hp,.msp.mg-fe .magc .mg-hp{right:calc(36*var(--u));top:calc(36*var(--u));display:flex;flex-direction:row-reverse;align-items:baseline;gap:calc(10*var(--u));padding:calc(2*var(--u)) calc(14*var(--u)) calc(7*var(--u));font-weight:400;font-size:calc(56*var(--u))}.msp .magc .mg-hp small{font:400 calc(29*var(--u))/1 var(--mg-f);color:#8ce4ff;margin:0;letter-spacing:0}
+.msp .magc .mg-gold{display:none}
+.msp .magc .mg-pn,.msp.mg-fe .magc .mg-pn{margin:calc(14*var(--u)) calc(21*var(--u)) calc(18*var(--u));padding:0;border:0;border-image:none;font-size:max(13.5px,calc(28*var(--u)));line-height:1.06;gap:max(5px,calc(9*var(--u)))}
+.msp .magc .mg-pn h3{font-weight:400;font-size:1.08em;color:#8ce4ff}.msp .magc .mg-pn p b{font-weight:400;color:#ffe45c}
+.msp .magc .mg-tp{padding:calc(3*var(--u)) calc(16*var(--u)) calc(6*var(--u));border-bottom-width:max(1.2px,calc(3*var(--u)));color:#fff}.msp .magc .mg-tp b{font-weight:400;color:#ffe45c;font-size:1.04em}.msp .magc .mg-tp em{font-style:normal;color:#8ce4ff}.msp.mg-bm .magc .mg-tp b{color:#fff}
+.msp .magc .mg-bar{margin:0;border-color:#a8b0c8;background:#0b0d24}.msp .magc .mg-bar i{background:linear-gradient(#c8ffe0,#3fd08a 45%,#1c7a5a)}.msp .magc .mg-bar b{font-weight:400;padding:0;font-size:max(12px,calc(30*var(--u)));text-shadow:0 0 2px #05061c,1px 1px 0 #05061c,-1px -1px 0 #05061c,1px -1px 0 #05061c,-1px 1px 0 #05061c}
+.msp .magc .mg-mv{margin:0;gap:0;overflow:hidden;min-height:calc(66*var(--u))}.msp .magc .mg-lb{width:max(58px,calc(140*var(--u)));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(7*var(--u));padding:calc(5*var(--u)) calc(8*var(--u));border-right:max(1.2px,calc(3*var(--u))) solid #dde2ee;background:var(--sb)}.msp .magc .mg-lb:has(.a){background:var(--sr)}
+.msp .magc .mg-tag,.msp .magc .mg-tag.a{background:none;border:0;height:auto;width:100%;color:#fff}.msp .magc .mg-tag span{font-weight:400;font-size:1.18em;padding:0}.msp .magc .mg-tag svg{width:1.15em;height:1.3em}.msp .magc .mg-pips{margin:0;width:100%;justify-content:center}.msp .magc .mg-pips i{border-color:#a8b0c8;background:#0b0d24}.msp .magc .mg-pips i.on{background:linear-gradient(#fff2b0,#ffc23a 45%,#c0701a)}.msp .magc .mg-rd{color:#ffe45c;margin:0;font-weight:400}
+.msp .magc .mg-tx{padding:calc(6*var(--u)) calc(14*var(--u)) calc(9*var(--u));align-self:center}
+.msp .magc .mg-ps{margin:0;padding:calc(6*var(--u)) calc(16*var(--u)) calc(10*var(--u));background:linear-gradient(155deg,#6a4cc0,#34207e 45%,#160c40)}.msp .magc .mg-ps h3{color:#8ce4ff}
+.msp .magc .mg-ft{padding:calc(1*var(--u)) calc(14*var(--u)) calc(4*var(--u));font-size:max(9px,calc(21*var(--u)));color:#fff;border-width:max(1px,calc(2*var(--u)))}
+.msp .magc .mg-st span{background:linear-gradient(155deg,#f0604a,#a81f1c);border-color:#dde2ee;font-weight:400;font-size:max(12px,calc(31*var(--u)))}.msp .magc .mg-st .pos{background:linear-gradient(155deg,#5ad08a,#1a6a3a)}
+.msp.mg-bm .magc .mg-art{margin-top:calc(24*var(--u))}
+.msp .magc .mg-pn .mg-big{flex:1;margin:0!important;display:grid;place-content:center;text-align:center;font-size:max(17px,calc(42*var(--u)))!important;line-height:1.14!important;padding:calc(18*var(--u)) calc(30*var(--u)) calc(22*var(--u));text-wrap:balance}.msp .magc .mg-pn .mg-big b{display:inline}
+.msp .mg-bdg{position:absolute;right:calc(36*var(--u));top:calc(36*var(--u));width:calc(84*var(--u));height:calc(84*var(--u));display:grid;place-items:center;background:linear-gradient(155deg,#6ad07a,#1f7a3a 50%,#0a3a1c)}.msp .mg-bdg.tl{background:linear-gradient(155deg,#5ad0c8,#1a7a7c 50%,#083a3e)}.msp .mg-bdg svg{width:74%;height:74%}
+.msp .magc .mg-row{display:flex;overflow:hidden;flex:1;min-height:calc(84*var(--u))}.msp .magc .mg-row h4{flex:none;width:max(62px,calc(142*var(--u)));margin:0!important;padding:0;display:grid;place-items:center;border:0;border-right:max(1.2px,calc(3*var(--u))) solid #dde2ee;border-radius:0;font-weight:400;font-size:1.05em;background:linear-gradient(160deg,#3fa59a,#0f4a4e)}.msp .magc .mg-row h4.p2{background:linear-gradient(160deg,#b0487a,#4e1238)}.msp .magc .mg-row h4.p3{background:linear-gradient(160deg,#d08a2c,#63360a);color:#fff}.msp .magc .mg-pn .mg-row .mg-ln{align-self:center;padding:calc(6*var(--u)) calc(14*var(--u)) calc(9*var(--u));font-size:1em!important}
+.msp .magc .mg-pn .mg-ask{flex:1;margin:0!important;display:grid;place-content:center;font-weight:400;font-size:max(20px,calc(54*var(--u)))!important;line-height:1.08!important;padding:calc(14*var(--u)) calc(24*var(--u)) calc(20*var(--u))}
+/* a face of fixed size (pack, Library): long text takes room from the picture instead of running off the card */
+.bp-face .msp .magc{height:100%;min-height:0}.bp-face .msp .magc .mg-art{flex:0 1 auto;min-height:calc(380*var(--u))}.bp-face .msp .magc .mg-art img{height:100%!important;object-fit:cover;object-position:50% 25%}.bp-face .msp .magc .mg-pn{flex:1 0 auto}
+/* trivia header */
+.msp .magc .mg-qh{left:calc(36*var(--u));right:calc(36*var(--u));top:calc(36*var(--u));margin:0;height:calc(108*var(--u))}.msp .mg-qh{gap:calc(8*var(--u))}
+.msp .mg-qh>svg{width:calc(90*var(--u));background:var(--sb)}.msp .mg-qh.a>svg{background:var(--sr)}.msp .mg-qh .mg-pw,.msp .mg-qh.a .mg-pw{background:var(--sw);width:calc(176*var(--u))}.msp .mg-qh .mg-pw>b{font-weight:400;font-size:calc(34*var(--u));color:#8ce4ff}.msp .mg-qh .mg-pw strong{font-weight:400;font-size:calc(74*var(--u));line-height:.8;color:#fff}.msp .mg-qh .mg-pw i{background:#0b0d24;border-color:#a8b0c8}.msp .mg-qh .mg-pw i.on{background:linear-gradient(#fff2b0,#ffc23a 45%,#c0701a)}
+.msp .mg-qh>div:not(.mg-pw){width:calc(268*var(--u));overflow:hidden;background:var(--sw)}.msp .mg-qh>div:not(.mg-pw) b,.msp .mg-qh.a>div:not(.mg-pw) b{font-weight:400;font-size:calc(56*var(--u));line-height:calc(58*var(--u));color:#fff;border-color:#dde2ee}.msp .mg-qh>div:not(.mg-pw) span{font-weight:400;font-size:calc(25*var(--u));line-height:calc(38*var(--u));color:#8ce4ff}
+/* question window */
+.trivia.msp.mag-t{background:var(--sf) center/100% 100%;color:#fff;text-shadow:1px 1px 0 #05061c}.msp.mag-t .mt-art img{margin-top:8px;border-block:2px solid #d3d8e6}.msp.mag-t .mg-qh{margin:12px 12px 0}
+.msp.mag-t .tri-sub{font:400 17px/1.15 var(--mg-f);color:#fff;background:#0b0f3e;margin:0;padding:6px 14px 7px}.msp.mag-t .tri-sub.tri-retry{color:#ffe45c;font-weight:400}
+.msp.mag-t .tri-q{margin:9px 12px 0;background:var(--sw);border:2px solid #dde2ee;border-radius:6px;box-shadow:0 0 0 1px #4c5268;color:#fff;font:400 23px/1.1 var(--mg-f);padding:10px 14px 13px}
+.msp.mag-t .tri-opts{background:none;border:0;padding:8px 0 0;gap:7px}.msp.mag-t .tri-opt{padding:0 12px 0 0;gap:12px;background:var(--sw);border:2px solid #dde2ee;border-radius:6px;box-shadow:0 0 0 1px #4c5268;color:#fff;font:400 19.5px/1.08 var(--mg-f);overflow:hidden;text-shadow:inherit}.msp.mag-t .tri-opt:hover{background:linear-gradient(155deg,#5a78f4,#2f44c4 40%,#1a2790)}.msp.mag-t .tri-opt.tri-wrong{background:var(--sr)}
+.msp.mag-t .tri-opt>b:first-child{align-self:stretch;width:42px;height:auto;min-height:42px;border:0;border-right:2px solid #dde2ee;border-radius:0;background:var(--sb);color:#fff;font:400 21px/1 var(--mg-f)}.msp.mag-t.attack .tri-opt>b:first-child{background:var(--sr)}
+/* small cards */
+body.abc-arena[data-screen="play"] .side .char.pf.mc.msp,body.abc-arena[data-screen="play"] .bench-mini.pf.mc.msp,.hand .hc.mc-h.msp,.abc-fly-hand.mc-h.msp,.hc.mc-h.msp{background:var(--sf) center/100% 100%!important;border-color:#8ea2e8!important}
+body.abc-arena[data-screen="play"] .side .char.pf.mc.pf-fe.msp,body.abc-arena[data-screen="play"] .bench-mini.pf.mc.pf-fe.msp,.hand .hc.mc-fe.msp,.hc.mc-h.mc-fe.msp{border-color:#ffc83a!important}
+.mc.msp .mast{font-size:calc(var(--mf)*1.24);font-weight:400;letter-spacing:0;text-shadow:1px 1px 0 #05061c;top:1.6cqw;color:#fff}.mc.msp .mast.two{font-size:calc(var(--mf)*1.12);top:.8cqw;line-height:.9}.mc.msp .mhp{font-weight:400;font-size:13.4cqw;top:.8cqw;text-shadow:1px 1px 0 #05061c}
+body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-art,.hc.mc-h.msp .mart{outline:1.5px solid #d3d8e6}
+body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-plate{background:var(--sw)!important;border-radius:4px!important;box-shadow:0 0 0 1px #4c5268!important}
+body.abc-arena[data-screen="play"] .bench-mini.pf.mc.msp .bm-name{background:#141d70!important;font:400 12px/1.4 var(--mg-f)!important;letter-spacing:0!important}
+.hc.mc-h.msp{color:#fff}.hc.mc-h.msp .mfoot{background:var(--sw);text-shadow:1px 1px 0 #05061c}.hc.mc-h.msp .mfoot p{font-size:max(9.4px,9.2cqw);line-height:1.04;color:#fff}.hc.mc-h.msp .mfoot p b{display:inline;font-size:1em;font-weight:400;color:#ffe45c}.hc.mc-h.msp .mfoot>b{font-weight:400;font-size:max(9.6px,9.8cqw);color:#8ce4ff!important;line-height:1.05}.hc.mc-h.msp .mfoot em{font-style:normal}
+.hc.mc-h.msp .mfoot .mcond{color:#8ce4ff!important;font-weight:400!important}.hc.mc-h.msp .mfoot .mcond.met{color:#8cf0a8!important}.hc.mc-h.msp .mfoot .mcond.unmet{color:#ffb0a0!important}
+.hc.mc-abc.msp .mhd{background:var(--sw);border-radius:4px}.hc.mc-abc.msp .mhd svg{background:var(--sb)}.hc.mc-a.msp .mhd svg{background:var(--sr)}.hc.mc-abc.msp .mhd b,.hc.mc-a.msp .mhd b{color:#fff;font-weight:400;font-size:13.4cqw;text-shadow:1px 1px 0 #05061c}.hc.mc-abc.msp .mhd i{color:#ffe45c;font-weight:400;font-size:14cqw;text-shadow:1px 1px 0 #05061c}.hc.mc-abc.msp .mfoot{border-radius:4px}.hc.mc-abc.msp .mfoot .mq{font-weight:400;font-size:max(9.6px,10cqw);line-height:1.02}
+/* Library tile */
+.lb-fc.msp.l{background:var(--sf) center/100% 100%;border-color:#8ea2e8}.lb-fc.msp.l.fe{--sf:url(data:image/webp;base64,__ABCASSET_1340__);border-color:#ffc83a}.lb-fc.msp.l b{font:400 12.6cqw/1 var(--mg-f);letter-spacing:0;color:#fff!important;text-shadow:1px 1px 0 #05061c;top:4cqw}.lb-fc.msp.l b.s{font-size:10.4cqw}.lb-fc.msp.m{background:#2b211a!important}
+/* pack */
+.bp-save{background:#0b1146;--halo:#ffc83a;--ink:#0a1050}.bp-save canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}.bp-save canvas.bp-front{z-index:60}
+.bp-save.bp-fx .bp-hud{font:400 24px/1.1 'ABC Save','Trebuchet MS',sans-serif}.bp-save.bp-fx .bp-hint,.bp-save .bp-hud button{font:400 24px/1.1 'ABC Save','Trebuchet MS',sans-serif;color:#fff;text-shadow:2px 2px 0 #05061c;text-transform:none;letter-spacing:0;background:linear-gradient(155deg,#3a56d8,#1f2fa0 32%,#121a66 70%,#090c36);border:3px solid #dde2ee;border-radius:9px;box-shadow:0 0 0 2px #4c5268,inset 0 0 0 2px #7d86a4;padding:8px 20px 12px;min-height:48px}
+.bp-save .bp-in{transition:transform .56s steps(11)}@media(prefers-reduced-motion:reduce){.bp-save .bp-in{transition:none}}
+.msp.mag-t .mg-qh{height:calc(108*var(--u))}
+.hc.mc-bm.msp,.lb-fc.msp.g-bm{--sf:url(data:image/webp;base64,__ABCASSET_1338__)}.hc.mc-lens.msp,.lb-fc.msp.g-cr{--sf:url(data:image/webp;base64,__ABCASSET_1339__)}.lb-fc.msp.g-atk{--sf:url(data:image/webp;base64,__ABCASSET_1341__)}
+.hand .hc.mc-bm.msp,.hc.mc-h.mc-bm.msp{border-color:#8ad89a!important}.hand .hc.mc-lens.msp,.hc.mc-h.mc-lens.msp{border-color:#8adcd8!important}.hand .hc.mc-a.msp,.hc.mc-h.mc-a.msp{border-color:#f0a094!important}
+body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-hp{border-color:#a8b0c8!important;background:#0b0d24!important}body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-hp i{background:linear-gradient(#7af0b4,#2faa6c 50%,#1c7a5a)!important}body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-hp b{color:#fff!important;font-family:var(--mg-f);font-weight:400;font-size:max(12px,9.5cqw);text-shadow:1px 1px 0 #05061c,-1px -1px 0 #05061c,1px -1px 0 #05061c,-1px 1px 0 #05061c}
 </style>
 </head>
 <body>
@@ -10942,7 +11003,7 @@ function abcBpShow(type,list){
   function close(){ if(phase==='done') return; phase='done'; window.removeEventListener('resize',fit); el.classList.remove('on'); setTimeout(function(){ el.remove(); try{ if(before&&before.isConnected) before.focus({preventScroll:true}); }catch(e){} },260); packClose(); }
   all.onclick=function(){ all.hidden=true; let k=0; els.forEach(function(c,i){ if(!c.classList.contains('up')) setTimeout(function(){ if(!c.classList.contains('up')) flip(i); },170*k++); }); };
   done.onclick=close; window.addEventListener('resize',fit); el.addEventListener('keydown',key);
-  build(); requestAnimationFrame(function(){ el.classList.add('on'); }); pack.focus({preventScroll:true}); return true;
+  build(); if(X&&X.start) try{ X.start(xc()); }catch(e){} requestAnimationFrame(function(){ el.classList.add('on'); }); pack.focus({preventScroll:true}); return true;
 }
 
 /* fix_shop_packs */
@@ -11975,6 +12036,166 @@ function ptDo(cmd){ const a=cmd.split(':'), X=PT_X[a[1]], s=X&&X.s[+a[2]]; if(a[
   if(s.go==='arena'){ const c=arenaCfg(), L=arenaPrecons(), me=L.find(function(p){ return p.d===X.book; }); if(!me) return; c.a=me.id; if(c.b===me.id) c.b=(L.find(function(p){ return p.id!==me.id; })||me).id; c.ctrlA='human'; c.ctrlB='ai'; APP.mode='arena'; APP.drawnMode=false; APP.screen='arena'; render(); try{ window.scrollTo(0,0); }catch(e){} return; }
   const kit=X.s.map(function(q){ return q.kit; }).find(Boolean); if(scrimHasSave()){ SCRIM.vaultTab='profile'; render(); toast('You have a run in progress. Finish it, or start a new one as the '+SCRIM_KITS[kit].name+'.'); return; } PT.kit=kit; handleScrim('new'); }
 if(typeof window!=='undefined') window.ABC_PT={ X:PT_X, state:ptS, open:ptOpen, n:ptN, set:function(id,i,v){ ptSet(id,i,v); }, shop:ptShop, list:function(){ return abcEpList(); }, epSet:function(){ return abcEpSet(); }, end:function(w,b){ return abcChEnd(w,b); }, ko:function(s,a){ return abcChKO(s,a); }, evolve:function(s,i,c){ return actEvolve(s,i,c); }, note:function(){ return abcEpNote(); }, show:function(t,l){ return packOverlayShow(t,l); } };
+/* fix_save_point */ /* ---- Save Point: a second art style, for The Great Gatsby ----
+   73 cards: 15 characters, 8 Act cards, 2 First Editions, 14 Bookmarks, 4 Lenses, 30 trivia cards. Pictures only: names, numbers and rules
+   always come from the live card. The page layout is the magazine page of fix_magazine_cards with its own frame, windows and lettering.
+   The set, its pack, its Library page and its rewards all follow from the two entries below. */
+ABC_STYLES.save={ name:'Save Point', book:'gatsby', cards:{"gatsby":["data:image/webp;base64,__ABCASSET_1261__", "46% 40%"],
+ "gatsby_the_host_of_west_egg":["data:image/webp;base64,__ABCASSET_1262__", "50% 30%"],
+ "gatsby_doomed_dreamer":["data:image/webp;base64,__ABCASSET_1263__", "45% 60%"],
+ "gatsby_1e":["data:image/webp;base64,__ABCASSET_1264__", "50% 40%"],
+ "daisy":["data:image/webp;base64,__ABCASSET_1265__", "30% 52%"],
+ "daisy_the_golden_girl":["data:image/webp;base64,__ABCASSET_1266__", "50% 30%"],
+ "daisy_careless_fool":["data:image/webp;base64,__ABCASSET_1267__", "35% 55%"],
+ "daisy_1e":["data:image/webp;base64,__ABCASSET_1268__", "52% 45%"],
+ "nick":["data:image/webp;base64,__ABCASSET_1269__", "50% 45%"],
+ "nick_the_reluctant_confidant":["data:image/webp;base64,__ABCASSET_1270__", "42% 25%"],
+ "nick_westward_traveler":["data:image/webp;base64,__ABCASSET_1271__", "56% 30%"],
+ "tom":["data:image/webp;base64,__ABCASSET_1272__", "55% 40%"],
+ "jordan":["data:image/webp;base64,__ABCASSET_1273__", "50% 45%"],
+ "myrtle":["data:image/webp;base64,__ABCASSET_1274__", "55% 40%"],
+ "myrtle_fallen_ashes":["data:image/webp;base64,__ABCASSET_1275__", "50% 40%"],
+ "george":["data:image/webp;base64,__ABCASSET_1276__", "48% 42%"],
+ "george_tragic_avenger":["data:image/webp;base64,__ABCASSET_1277__", "50% 20%"],
+ "james_gatz":["data:image/webp;base64,__ABCASSET_1278__", "48% 55%"],
+ "meyer_wolfsheim":["data:image/webp;base64,__ABCASSET_1279__", "50% 50%"],
+ "owl_eyes":["data:image/webp;base64,__ABCASSET_1280__", "56% 38%"],
+ "klipspringer":["data:image/webp;base64,__ABCASSET_1281__", "35% 45%"],
+ "dan_cody":["data:image/webp;base64,__ABCASSET_1282__", "42% 45%"],
+ "catherine":["data:image/webp;base64,__ABCASSET_1283__", "58% 42%"],
+ "henry_gatz":["data:image/webp;base64,__ABCASSET_1284__", "48% 45%"],
+ "pammy_buchanan":["data:image/webp;base64,__ABCASSET_1285__", "50% 40%"]}, bm:{"highlightpassage":"data:image/webp;base64,__ABCASSET_1286__",
+ "proofread":"data:image/webp;base64,__ABCASSET_1287__",
+ "packedbackpack":"data:image/webp;base64,__ABCASSET_1288__",
+ "incitingincident":"data:image/webp;base64,__ABCASSET_1289__",
+ "dramatispersonae":"data:image/webp;base64,__ABCASSET_1290__",
+ "plotsummary":"data:image/webp;base64,__ABCASSET_1291__",
+ "characterstudy":"data:image/webp;base64,__ABCASSET_1292__",
+ "boatsagainst":"data:image/webp;base64,__ABCASSET_1293__",
+ "valleyofashes":"data:image/webp;base64,__ABCASSET_1294__",
+ "greenlight":"data:image/webp;base64,__ABCASSET_1295__",
+ "bibliography":"data:image/webp;base64,__ABCASSET_1296__",
+ "revisededition":"data:image/webp;base64,__ABCASSET_1297__",
+ "inmediasres":"data:image/webp;base64,__ABCASSET_1298__",
+ "repeatthepast":"data:image/webp;base64,__ABCASSET_1299__"}, cr:{"marxist":"data:image/webp;base64,__ABCASSET_1300__",
+ "newhist":"data:image/webp;base64,__ABCASSET_1301__",
+ "reader":"data:image/webp;base64,__ABCASSET_1302__",
+ "postcolonial":"data:image/webp;base64,__ABCASSET_1303__"}, ab:{"Who is striving for the green light?":"data:image/webp;base64,__ABCASSET_1304__",
+ "Who wants to buy Tom's car?":"data:image/webp;base64,__ABCASSET_1305__",
+ "Who grew up poor in North Dakota?":"data:image/webp;base64,__ABCASSET_1306__",
+ "Whose voice is described as \u201cfull of money\u201d?":"data:image/webp;base64,__ABCASSET_1307__",
+ "Who is rumored to have cheated at golf?":"data:image/webp;base64,__ABCASSET_1308__",
+ "Who fixed the 1919 World Series?":"data:image/webp;base64,__ABCASSET_1309__",
+ "Who cries over the dog biscuits after Myrtle's death?":"data:image/webp;base64,__ABCASSET_1310__",
+ "Which character commits suicide?":"data:image/webp;base64,__ABCASSET_1311__",
+ "Who is Daisy's cousin?":"data:image/webp;base64,__ABCASSET_1312__",
+ "Who moves back West at the end of the novel?":"data:image/webp;base64,__ABCASSET_1313__",
+ "In which decade does The Great Gatsby take place?":"data:image/webp;base64,__ABCASSET_1314__",
+ "The eyes of Dr. T.J. Eckleburg most symbolize:":"data:image/webp;base64,__ABCASSET_1315__",
+ "Why does Gatsby throw his enormous parties?":"data:image/webp;base64,__ABCASSET_1316__",
+ "Where is Daisy's hometown?":"data:image/webp;base64,__ABCASSET_1317__",
+ "Who lives in the valley of ashes?":"data:image/webp;base64,__ABCASSET_1318__",
+ "The \u201cvery sad\u201d event Gatsby refers to was:":"data:image/webp;base64,__ABCASSET_1319__",
+ "Who alone knows the whole truth about the accident?":"data:image/webp;base64,__ABCASSET_1320__",
+ "How did George learn who owned the \u201cdeath car\u201d?":"data:image/webp;base64,__ABCASSET_1321__",
+ "George shot Gatsby because he believed:":"data:image/webp;base64,__ABCASSET_1322__",
+ "What word does Nick use for Tom and Daisy at the end?":"data:image/webp;base64,__ABCASSET_1323__",
+ "Why does Nick return to the Midwest?":"data:image/webp;base64,__ABCASSET_1324__",
+ "Why is Gatsby's love for Daisy doomed?":"data:image/webp;base64,__ABCASSET_1325__",
+ "Which is NOT one of Gatsby's ways to impress Daisy?":"data:image/webp;base64,__ABCASSET_1326__",
+ "Who says it \u201ctakes two to make an accident\u201d?":"data:image/webp;base64,__ABCASSET_1327__",
+ "Why did Gatsby buy the West Egg mansion?":"data:image/webp;base64,__ABCASSET_1328__",
+ "What surprises \u201cOwl Eyes\u201d about Gatsby's library?":"data:image/webp;base64,__ABCASSET_1329__",
+ "Why does almost no one attend Gatsby's funeral?":"data:image/webp;base64,__ABCASSET_1330__",
+ "What does Daisy ultimately represent to Gatsby?":"data:image/webp;base64,__ABCASSET_1331__",
+ "Who is Tom Buchanan's mistress?":"data:image/webp;base64,__ABCASSET_1332__",
+ "Who narrates The Great Gatsby?":"data:image/webp;base64,__ABCASSET_1333__"} };
+const SVP_ART={ pack:"data:image/webp;base64,__ABCASSET_1334__", back:"data:image/webp;base64,__ABCASSET_1335__", prize:"data:image/webp;base64,__ABCASSET_1336__" };
+const SVP_IC={ a:'<g transform="scale(.86)"><path d="M0 -19 L-5 -12 L-5 6 L0 6 Z" fill="#fff"/><path d="M0 -19 L5 -12 L5 6 L0 6 Z" fill="#AFC0D4"/><path d="M-11 6 L11 6 L9 11 L-9 11 Z" fill="#F4C64E"/><path d="M-2.6 11 h5.2 v8 h-5.2 Z" fill="#C98E2B"/></g>',
+  b:'<g transform="scale(.86)"><path d="M0 -18 L-15 -12 L-13 6 L0 19 Z" fill="#fff"/><path d="M0 -18 L15 -12 L13 6 L0 19 Z" fill="#AFC0D4"/><path d="M0 -10 L-8 -7 L-7 4 L0 11 Z" fill="#7FA0D8"/><path d="M0 -10 L8 -7 L7 4 L0 11 Z" fill="#4A6EB4"/></g>' };
+const SVP_K={ BOOST:'<path d="M0 -19 L15 -2 L6 -2 L6 18 L-6 18 L-6 -2 L-15 -2 Z" fill="#fff"/>', ITEM:'<path d="M-6 -9 v-6 h12 v6" fill="none" stroke="#fff" stroke-width="5"/><path d="M-16 -9 h32 v25 h-32 Z" fill="#fff"/>', SUPPORT:'<path d="M-6 -17 h12 v11 h11 v12 h-11 v11 h-12 v-11 h-11 v-12 h11 Z" fill="#fff"/>',
+  UTILITY:'<path d="M-3 -16 L6 -14 L10 -5 L7 4 L-3 7 L-12 3 L-14 -6 Z" fill="none" stroke="#fff" stroke-width="5"/><path d="M5 5 L15 16" stroke="#fff" stroke-width="7"/>', RESET:'<path d="M12 -9 A15 15 0 1 0 14 6" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M4 -8 L20 -19 L20 -1 Z" fill="#fff"/>', STATUS:'<path d="M0 -18 L10 -2 L8 10 L0 16 L-8 10 L-10 -2 Z" fill="#fff"/>' };
+/* the page layer wants one entry per picture; every Save Point card shares one set of colours */
+const SVP_V=['#23348f',1,0,'#2f8a8c','#1a5a5c']; SVP_V.sp=1; ABC_MAG.save={}; ['cards','bm','cr','ab'].forEach(function(g){ const o=ABC_MAG.save[g]={}; Object.keys(ABC_STYLES.save[g]).forEach(function(k){ o[k]=SVP_V; }); });
+const SVP={ on:false, prize:false, qs:null };
+function svpBook(q){ if(!SVP.qs){ SVP.qs={}; (DATA.abcs.gatsby||[]).forEach(function(a){ SVP.qs[a.q]=1; }); } return SVP.qs[q]?'gatsby':'romeojuliet'; }
+function svpIcons(h){ return h.split(MAG_IC.a).join(SVP_IC.a).split(MAG_IC.b).join(SVP_IC.b); }
+{
+  const vars=abcMagVars, page=abcMagPage, head=abcMagHead, foot=abcMagFoot, qpage=abcMagQPage, bmp=abcMagBmPage, lens=abcMagLensPage, hand=abcMagHand, cls=abcPfCls, tile=abcLibTile, quiz=triviaModal, ctile=charTile, dlg=abcLibDlg, master=abcLibMaster, book=abcLibBook, act=abcLibDo, back=abcLibBack, load=metaLoad;
+  const as=function(v,fn){ const w=SVP.on; SVP.on=!!(v&&v.sp); try{ return fn(); } finally{ SVP.on=w; } };
+  abcMagVars=function(v,fe){ if(!v||!v.sp) return vars.apply(this,arguments); SVP.on=true; return '--mc:'+(fe?'#8a5a12':v[0])+';--mt:#fff;--mh:#fff;--ms:#8ce4ff'; };
+  abcMagPage=function(c,s){ const h=page.apply(this,arguments); return SVP.on?svpIcons(h.replace('<div class="magw ','<div class="magw msp ')):h; };
+  abcMagHead=function(c){ const b=svpBook(c.q), h=head.apply(this,arguments); return b==='romeojuliet'?h:h.replace(/<span>[^<]*Trivia<\/span>/,function(){ return '<span>'+abcPfEsc(setName(b))+' Trivia</span>'; }); };
+  abcMagQPage=function(c,v){ const a=arguments, me=this, k=abcMagFoot; abcMagFoot=function(b){ return foot(b?svpBook(c.q):b); }; try{ return as(v,function(){ return qpage.apply(me,a); }); } finally{ abcMagFoot=k; } };
+  const cpage=abcMagCharPage; abcMagCharPage=function(ch,v){ const a=arguments, me=this; return as(v,function(){ return cpage.apply(me,a); }); };
+  abcMagBmPage=function(c,v){ const a=arguments, me=this; return as(v,function(){ const h=bmp.apply(me,a), k=String(c.kind||'').toUpperCase(); return !(v&&v.sp)?h:h.replace(/<svg class="mg-rbn"[^]*?<\/svg>/,function(){ return '<span class="mg-bdg"><svg viewBox="-22 -22 44 44" aria-hidden="true">'+(SVP_K[k]||SVP_K.SUPPORT)+'</svg></span>'; }).replace(/(<div class="mg-tp"><b>)[^<]*</,function(m,x){ return x+abcPfEsc(k.charAt(0)+k.slice(1).toLowerCase())+'<'; }).replace('msp mg-bm','msp mg-bm k-'+k.toLowerCase()); }); };
+  abcMagLensPage=function(c,v){ const a=arguments, me=this; return as(v,function(){ const h=lens.apply(me,a); return !(v&&v.sp)?h:h.replace(/<svg class="mg-gls"[^]*?<\/svg>/,function(){ return '<span class="mg-bdg tl"><svg viewBox="-22 -22 44 44" aria-hidden="true">'+SVP_K.UTILITY+'</svg></span>'; }).replace(/<h4 class="(p\d)">([^<]*)<\/h4><p class="mg-ln">([^]*?)<\/p>/g,'<div class="mg-row"><h4 class="$1">$2</h4><p class="mg-ln">$3</p></div>'); }); };
+  abcMagHand=function(html,v){ const h=hand.apply(this,arguments); return v&&v.sp&&h!==html?svpIcons(h.replace('<div class="','<div class="msp ')):h; };
+  abcPfCls=function(c){ const k=cls.apply(this,arguments); if(!k||!/ mc$/.test(k)) return k; const v=abcMagChar(c); return v&&v.sp?k+' msp':k; };
+  triviaModal=function(){ const h=quiz.apply(this,arguments); if(!h||h.indexOf('mag-t magw')<0) return h; const c=(S.pending||{}).card; return c&&svpBook(c.q)==='gatsby'&&h.indexOf('--ms:#8ce4ff')>=0?svpIcons(h.replace('mag-t magw','mag-t magw msp')):h; };
+  abcLibTile=function(i){ const h=tile.apply(this,arguments); return i.o&&i.o.sty==='save'?h.replace('class="lb-fc l','class="lb-fc msp g-'+i.g+' l'):h; };
+  /* rewards: the card back of the set, and the Ultra to look at once the whole book is done */
+  abcLibBack=function(){ back.apply(this,arguments); if(abcLib().back==='save') window.CARD_BACK=SVP_ART.back; };
+  abcLibBook=function(id){ let h=book.apply(this,arguments); if(id!=='gatsby') return h; return h.replace(/aria-checked="(?:true|false)"( data-scrim="lb:back")/,function(m,x){ return 'aria-checked="'+(abcLib().back==='save')+'"'+x; }).replace(/Gold seal and the title \u201c[^\u201d]*\u201d/,'Gold seal, profile title and Jason Gadsbury'); };
+  abcLibDo=function(cmd){ const c=String(cmd), mine=LB.book==='gatsby'&&(c==='claim:3'||c==='back'), L=abcLib(), was=L.back; if(mine&&c==='back'){ if(abcLibSty('save').claim.indexOf(3)<0) return; L.back=was==='save'?'':'save'; metaSave(); abcLibBack(); render(); return; }
+    if(mine) L.back=''; const r=act.apply(this,arguments); if(mine){ L.back=L.back==='ink'?'save':was; abcLibBack(); metaSave(); render(); } return r; };
+  abcLibDlg=function(html,label){ if(SVP.prize) html=html.replace(/<div class="lb-bs( off)?">[^]*?<\/svg><\/div>/,function(m,off){ return '<div class="lb-big'+(off?' m':'')+'">'+abcLibPic('gadsbury',SVP_ART.prize)+'</div>'; }).replace('<ul><li>','<ul><li>Jason Gadsbury, a Save Point Ultra to keep in your Library</li><li>'); return dlg.call(this,html,label); };
+  abcLibMaster=function(){ SVP.prize=LB.book==='gatsby'; try{ return master.apply(this,arguments); } finally{ SVP.prize=false; } };
+  /* one free Save Point pack for a save that already had its Late Edition gift */
+  metaLoad=function(){ const r=load.apply(this,arguments); try{ const l=abcLib(), e=abcEp(); if(!l.gs){ l.gs=1; if(!e.packs.some(function(p){ return p&&p.s==='sty_save'; })&&!abcLibSty('save').own.length) e.packs.push({id:++e.n,t:'sty_save',w:'Welcome gift. Opens from Save Point.',s:'sty_save'}); metaSave(); } }catch(x){} return r; };
+}
+/* ---- its pack: a low-poly stage drawn on two small canvases, 24 frames a second, that stops when the pack closes ---- */
+function svpStage(el,calm){
+  const rnd=function(a,b){ return a+Math.random()*(b-a); };
+  const mk=c=>{const k=document.createElement('canvas');k.className=c;k.setAttribute('aria-hidden','true');el.append(k);return k;};
+  const B=mk('bp-back'),F=mk('bp-front'),b=B.getContext('2d'),f=F.getContext('2d'); el.prepend(B);
+  let W=1,H=1,q=3,cx=0,cy=0,turn=0,spin=1,kick=0,sink=0,flash=0,live=true,last=0,t=0; const shards=[],rings=[],pillars=[],motes=[],hot={on:0,x:0,y:0};
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)), shade=(c,k)=>`rgb(${c.map(v=>Math.max(0,Math.min(255,v*k|0))).join()})`;
+  const OCT={v:[[0,1.5,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,-1.5,0]],f:[[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]]};
+  const gems=[[-.36,-.3,.05],[.37,-.34,.045],[-.42,.05,.034],[.43,.02,.036],[-.25,-.43,.028],[.24,-.45,.03],[-.45,-.14,.024],[.46,-.18,.026]].map((g,i)=>({x:g[0],y:g[1],r:g[2],p:i*1.3,c:rgb(i%4==3?'#ffc83a':'#5ad8f4')}));
+  const rot=(p,a,c)=>{let[x,y,z]=p,X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a);return[X,y*Math.cos(c)-Z*Math.sin(c),y*Math.sin(c)+Z*Math.cos(c)];};
+  const tri=(g,p,c)=>{g.fillStyle=c;g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]|0,v[1]|0):g.moveTo(v[0]|0,v[1]|0));g.closePath();g.fill();};
+  function solid(g,m,x,y,r,a,c,col){const v=m.v.map(p=>rot(p,a,c));m.f.map(k=>{const[A,D,E]=k.map(i=>v[i]),u=D.map((n,i)=>n-A[i]),w=E.map((n,i)=>n-A[i]),N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],L=Math.hypot(...N)||1;return{p:[A,D,E],z:A[2]+D[2]+E[2],k:.72+.55*Math.abs((-N[0]*.5+N[1]*.7+N[2]*.5)/L)};}).sort((i,j)=>i.z-j.z).forEach(o=>tri(g,o.p.map(p=>[x+p[0]*r,y-p[1]*r]),shade(col,o.k)));}
+  /* a hexagon lying on the ground, seen from above */
+  const hex=(g,x,y,R,r2,a,c,al=1)=>{g.globalAlpha=al;g.fillStyle=c;g.beginPath();for(const[k,d]of r2?[[R,1],[r2,-1]]:[[R,1]])for(let i=0;i<=6;i++){const n=a+d*i*Math.PI/3,X=x+Math.cos(n)*k,Y=y+Math.sin(n)*k*.36;i?g.lineTo(X|0,Y|0):g.moveTo(X|0,Y|0);}g.fill('evenodd');g.globalAlpha=1;};
+  function size(){W=Math.max(60,Math.ceil(el.clientWidth/q));H=Math.max(60,Math.ceil(el.clientHeight/q));for(const k of[B,F]){k.width=W;k.height=H;}cx=W/2;cy=H*.46;if(calm)draw(0);}
+  const RC=['#141c6a','#0f1658','#1a2580','#111a62'];
+  function draw(d){
+    t+=d; turn+=d*(.05+kick*2.6); kick=Math.max(0,kick-d*1.1); flash=Math.max(0,flash-d*1.9); hot.on=Math.max(0,hot.on-d*.9);
+    b.fillStyle='#0b1146';b.fillRect(0,0,W,H); const R=Math.hypot(W,H);
+    for(let i=0;i<20;i++){const a=turn+i*Math.PI/10,z=a+Math.PI/10,w=kick*.9;tri(b,[[cx,cy],[cx+Math.cos(a)*R,cy+Math.sin(a)*R],[cx+Math.cos(z)*R,cy+Math.sin(z)*R]],RC[i%4]);if(i%2)tri(b,[[cx+Math.cos(a+w)*R*.2,cy+Math.sin(a+w)*R*.2],[cx+Math.cos(a)*R*.62,cy+Math.sin(a)*R*.62],[cx+Math.cos(z)*R*.46,cy+Math.sin(z)*R*.46]],kick>.05?'#3a56d8':'#1c2a8c');}
+    /* the platform: it sits under the pack, then sinks away once the cards are out */
+    const S=Math.min(W*.46,H*.4),py=H*(.84+sink*.5),g=b.createLinearGradient(0,py,0,py-H*.62);
+    if(sink<.98){g.addColorStop(0,'rgba(138,244,255,.5)');g.addColorStop(1,'rgba(138,244,255,0)');b.fillStyle=g;b.beginPath();b.moveTo(cx-S*.34,py);b.lineTo(cx-S*.62,py-H*.62);b.lineTo(cx+S*.62,py-H*.62);b.lineTo(cx+S*.34,py);b.fill();
+      hex(b,cx,py+S*.09,S,0,turn*.0+.0,'#1b2870');hex(b,cx,py,S,0,0,'#2c3e96');hex(b,cx,py,S*.94,S*.86,t*.25,'#8af4ff');hex(b,cx,py,S*.66,S*.6,-t*.4,'#8af4ff');hex(b,cx,py,S*.36,0,t*.6,'#e8ffff');}
+    for(const o of pillars){const k=o.t/o.d,w=o.w*(k<.18?k/.18:1-(k-.18)/.82);for(const[m,c]of[[1,'rgba(255,200,58,.3)'],[.66,'rgba(255,232,150,.5)'],[.3,'#fffbe0']]){b.fillStyle=c;b.fillRect((o.x-w*m)|0,0,Math.ceil(w*m*2),H);}hex(b,o.x,o.y,o.w*2.1*Math.min(1,k*3),o.w*1.75*Math.min(1,k*3),t*2,'#fff3b8',1-k);o.t+=d;}
+    for(const o of rings){const k=o.t/o.d,r=o.r*(1-(1-k)**2);hex(b,o.x,o.y,r,r*.86,o.a+t,o.c,1-k);o.t+=d;}
+    for(const m of gems)solid(b,OCT,cx+m.x*W+Math.cos(turn*2+m.p)*kick*W*.1,H*(.5+m.y)+Math.sin(t*1.3+m.p)*H*.012,m.r*Math.min(W*1.5,H),t*.9+m.p,.25,m.c);
+    if(!calm&&motes.length<34&&sink<.9&&Math.random()<d*16)motes.push({x:cx+rnd(-S*.75,S*.75),y:py,v:rnd(H*.12,H*.3),s:rnd(1,3.4),t:0});
+    for(const m of motes){m.y-=m.v*d;m.t+=d;b.fillStyle=m.t>1.6?'#4a8ad8':'#c8fbff';b.fillRect(m.x|0,m.y|0,Math.ceil(m.s),Math.ceil(m.s));}
+    if(flash>0){const n=11,r=R*.62*(1.15-flash*.5);for(let i=0;i<n;i++){const a=i*2*Math.PI/n-t*1.5,m=a+Math.PI/n,z=a+2*Math.PI/n,p=k=>[cx+Math.cos(k)*r,cy+Math.sin(k)*r],o=[cx+Math.cos(m)*r*.52,cy+Math.sin(m)*r*.52];b.globalAlpha=Math.min(1,flash*1.6);tri(b,[[cx,cy],p(a),o],'#ffffff');tri(b,[[cx,cy],o,p(z)],'#8af4ff');}b.globalAlpha=1;}
+    f.clearRect(0,0,W,H);
+    for(const o of shards){o.t+=d;o.vy+=H*1.5*d;o.x+=o.vx*d;o.y+=o.vy*d;const a=o.a+o.w*o.t,v=[[-1,-.7,0],[1,-.4,.3],[-.1,1,-.3]].map(p=>rot(p,a,a*.7)),k=.6+.6*Math.abs(Math.sin(a*1.3));tri(f,v.map(p=>[o.x+p[0]*o.r,o.y+p[1]*o.r]),shade(o.c,k));}
+    const keep=(a,c)=>{for(let i=a.length;i--;)if(!c(a[i]))a.splice(i,1);};keep(shards,o=>o.y<H+30);keep(rings,o=>o.t<o.d);keep(pillars,o=>o.t<o.d);keep(motes,m=>m.t<2.4&&m.y>-4);
+  }
+  function loop(n){if(!live||!el.isConnected){removeEventListener("resize",size);return;}requestAnimationFrame(loop);if(n-last<41)return;const d=Math.min(.09,(n-last)/1000);last=n;if(sink>0&&sink<1)sink=Math.min(1,sink+d*2.2);draw(d);}
+  const px=x=>cx+x/q, py=y=>H*.46+y/q;
+  el.appendChild(F); el.prepend(B); addEventListener("resize",size); size(); if(!calm)requestAnimationFrame(loop);
+  return{size,stop(){live=false;},
+    tear(y){if(calm)return;kick=1;flash=1;const c=['#8af4ff','#ffffff','#5a86f0','#c6d0e8','#ffc83a'].map(rgb);for(let i=0;i<46;i++){const a=rnd(-Math.PI,0),v=rnd(.35,1.25)*H;shards.push({x:cx+rnd(-W*.12,W*.12),y:py(y),vx:Math.cos(a)*v*.6,vy:Math.sin(a)*v,a:rnd(0,6),w:rnd(-9,9),r:rnd(3,11)*Math.min(1.5,H/250),c:c[i%5],t:0});}for(let i=0;i<3;i++)rings.push({x:cx,y:H*.6,r:R0()*(.6+i*.25),a:i,t:-i*.12,d:.9,c:i%2?'#ffffff':'#8af4ff'});rings.forEach(o=>o.t=Math.max(0,o.t));},
+    drop(){sink=calm?1:.01;if(calm)draw(0);},
+    spark(x,y,n,big){if(calm)return;const c=(big?['#ffe070','#ffffff','#f09a24','#8af4ff']:['#8af4ff','#ffffff','#5a86f0']).map(rgb);for(let i=0;i<n;i++){const a=rnd(-Math.PI,0),v=rnd(.2,big?1.05:.55)*H;shards.push({x:px(x)+rnd(-8,8),y:py(y),vx:Math.cos(a)*v*.55,vy:Math.sin(a)*v,a:rnd(0,6),w:rnd(-10,10),r:rnd(2,big?8:5)*Math.min(1.4,H/250),c:c[i%c.length],t:0});}rings.push({x:px(x),y:py(y),r:(big?.42:.16)*Math.max(W,H),a:0,t:0,d:big?1:.5,c:big?'#ffe070':'#8af4ff'});},
+    pillar(x,y,w){if(calm)return;kick=.55;pillars.push({x:px(x),y:py(y),w:w/q*.62,t:0,d:1.7});}};
+  function R0(){return Math.max(W,H);}
+}
+ABC_PACK_FX.save={ cls:'save', hint:'Tap the pack to open it', ink:'#0a1050', torn:'#8af4ff', bits:['#8af4ff','#ffffff','#ffc83a','#5a86f0','#ff6a5a'], chip:'clip-path:polygon(50% 0,100% 85%,0 100%);border:0', stamp:0,
+  jag:function(){ return ABC_PACK_FX.late.jag(); }, bg:function(){ return ''; }, start:function(x){ x.el._svp=svpStage(x.el,x.calm); },
+  open:function(x){ const t=x.tf; return x.anim(x.pack,[{transform:t(0,0,0)},{transform:t(-7,0,-2.5)},{transform:t(8,0,2.5)},{transform:t(-6,0,-1.6)},{transform:t(0,0,0,1.03)}],340,'steps(8)'); },
+  lid:function(x,l){ const w=x.G.pw,h=x.G.ph; x.anim(l,[{transform:'none',opacity:1},{transform:'translate('+w*.02+'px,'+(-h*.03)+'px) rotate(9deg)',opacity:1,offset:.35},{transform:'translate('+w*.75+'px,'+(-h*.42)+'px) rotate(74deg)',opacity:0}],620,'steps(14)'); },
+  burst:function(x){ const f=x.el._svp; if(f){ f.tear(-x.G.ph*.42); setTimeout(f.drop,1150); } }, hot:function(x,p){ const f=x.el._svp; if(f){ f.pillar(p.x,p.y+x.G.ch*.5,x.G.cw); setTimeout(function(){ f.spark(p.x,p.y,40,true); },260); } } };
+ptPack('sty_save','Save Point',SVP_ART.pack,'save',SVP_ART.back);
+try{ abcLibSync('gatsby'); }catch(e){}
+if(typeof window!=='undefined') window.ABC_SVP={ art:SVP_ART, page:function(o){ return abcLibLate(o); } };
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
   return `<div class="title-screen menu-landing">
@@ -14816,6 +15037,7 @@ function settingsRows(s){
     ${row('Hand-drawn bosses (Scrimmage)',`<input type="checkbox" data-abcink ${abcInkPref()?'checked':''}>`)}   <!-- fix_ink_bosses -->
     ${row('Reduce motion &amp; flashing',`<input type="checkbox" data-calm ${(META.calmFx?'checked':'')}>`)}
     ${row('Printed card frames',`<input type="checkbox" data-abcpf ${abcPfOn()?'checked':''}>`)}   <!-- fix_print_frames -->
+    ${row('The Great Gatsby card art',abcStyleSelect('gatsby'))}
     ${row('Romeo & Juliet card art',abcStyleSelect('romeojuliet'))}   <!-- fix_card_styles -->
     ${row('Animation speed',`<select data-abcspeed>${['fast','normal','instant'].map(v=>`<option value="${v}" ${abcSpeed()===v?'selected':''}>${v==='fast'?'Fast':(v==='normal'?'Normal':'Instant')}</option>`).join('')}</select>`)}   <!-- fix_gameplay_perf2 -->
     ${row('Performance meter',`<input type="checkbox" data-abcperf ${abcPerfOn()?'checked':''}>`)}   <!-- fix_gameplay_perf2 -->
