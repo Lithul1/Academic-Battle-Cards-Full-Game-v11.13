@@ -4249,6 +4249,64 @@ body.abc-arena[data-screen="play"] .bench-mini.pf.mc.msp .bm-name{background:#14
 .hc.mc-bm.msp,.lb-fc.msp.g-bm{--sf:url(data:image/webp;base64,__ABCASSET_1338__)}.hc.mc-lens.msp,.lb-fc.msp.g-cr{--sf:url(data:image/webp;base64,__ABCASSET_1339__)}.lb-fc.msp.g-atk{--sf:url(data:image/webp;base64,__ABCASSET_1341__)}
 .hand .hc.mc-bm.msp,.hc.mc-h.mc-bm.msp{border-color:#8ad89a!important}.hand .hc.mc-lens.msp,.hc.mc-h.mc-lens.msp{border-color:#8adcd8!important}.hand .hc.mc-a.msp,.hc.mc-h.mc-a.msp{border-color:#f0a094!important}
 body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-hp{border-color:#a8b0c8!important;background:#0b0d24!important}body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-hp i{background:linear-gradient(#7af0b4,#2faa6c 50%,#1c7a5a)!important}body.abc-arena[data-screen="play"] .side .char.pf.mc.msp .pc-hp b{color:#fff!important;font-family:var(--mg-f);font-weight:400;font-size:max(12px,9.5cqw);text-shadow:1px 1px 0 #05061c,-1px -1px 0 #05061c,1px -1px 0 #05061c,-1px 1px 0 #05061c}
+/* fix_midnight_showdown */
+@font-face{font-family:'ABC Slab';font-display:swap;src:url(data:font/woff2;base64,__ABCASSET_1423__) format('woff2')}
+@font-face{font-family:'ABC Hand';font-display:swap;src:url(data:font/woff2;base64,__ABCASSET_1424__) format('woff2')}
+@font-face{font-family:'ABC Anton';font-display:swap;src:url(data:font/woff2;base64,__ABCASSET_1425__) format('woff2')}
+.mns{--mg-f:'ABC Hand','Comic Sans MS',cursive;--mg-n:'ABC Anton',Anton,Impact,sans-serif;--mg-s:'ABC Slab',Georgia,serif;--mg-i:#14110e;--mg-p:#f5ead0;--tx:url(data:image/webp;base64,__ABCASSET_1422__);--rd:#c8322b;--bu:#2a62a8}
+/* large card */
+.mns .magc{background:var(--tx) center/cover,var(--mc);color:#f0e4c8;border:calc(20*var(--u)) solid var(--mg-i);padding:0 calc(20*var(--u)) calc(8*var(--u))}
+.mns .magc .mg-art,.mns.mg-fe .magc .mg-art,.mns.mg-bm .magc .mg-art{margin:calc(106*var(--u)) 0 0;width:auto;border:calc(12*var(--u)) solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='670' height='570' viewBox='0 0 670 570'%3E%3Cpath d='M9 26Q6 7 24 8Q41 9 57 9Q73 10 92 11Q111 12 130 13Q149 13 166 11Q183 10 200 12Q217 13 233 12Q248 11 266 12Q284 13 300 11Q316 9 334 10Q353 11 368 11Q383 11 401 10Q420 9 437 10Q454 10 470 12Q485 13 503 9Q521 5 539 9Q557 13 574 13Q590 13 610 11Q629 8 642 8Q655 7 659 25Q663 43 660 59Q657 76 658 94Q660 113 661 131Q662 150 660 166Q658 182 658 199Q658 216 657 232Q657 248 661 267Q665 285 663 305Q661 325 662 339Q662 353 661 370Q660 386 661 404Q662 422 663 439Q664 456 662 473Q659 490 660 508Q661 526 662 542Q663 559 645 562Q626 564 609 563Q591 561 576 561Q561 561 541 558Q522 555 508 558Q494 561 476 560Q458 559 441 560Q425 561 405 560Q386 558 370 558Q353 559 335 558Q317 556 300 558Q283 560 265 560Q247 560 232 560Q217 559 198 559Q180 559 164 558Q149 557 130 558Q112 559 95 559Q79 560 60 562Q42 564 26 561Q10 557 9 541Q8 526 10 507Q11 488 11 471Q12 454 10 439Q8 424 11 406Q14 388 12 372Q9 357 8 338Q8 320 9 304Q11 287 11 269Q11 250 11 232Q11 214 12 197Q12 180 10 164Q8 147 9 131Q10 115 10 98Q10 80 11 62Q12 44 9 26Z' fill='none' stroke='%2314110e' stroke-width='17'/%3E%3C/svg%3E") 26 / calc(18*var(--u)) stretch;position:relative}
+.mns .magc .mg-art img{-webkit-mask-image:none!important;mask-image:none!important}
+.mns .magc .mg-nm,.mns.mg-fe .magc .mg-nm{left:calc(24*var(--u));top:calc((24 + (56 - var(--nf))*.45)*var(--u));font:400 calc(var(--nf)*.93*var(--u))/1.1 var(--mg-s);letter-spacing:0;color:var(--ac);text-shadow:calc(2*var(--u)) calc(3*var(--u)) 0 #14110e,0 0 calc(3*var(--u)) #14110e}
+.mns .magc:has(.mg-sb) .mg-nm{top:calc((8 + (56 - var(--nf))*.45)*var(--u))}
+.mns .magc .mg-sb,.mns.mg-fe .magc .mg-sb{left:calc(26*var(--u));top:calc(74*var(--u));font-style:normal;font-size:calc(29*var(--u));color:#fff6df;text-shadow:0 0 calc(4*var(--u)) #14110e}.mns.mg-bm .magc .mg-sb{display:none}.mns.mg-bm .magc .mg-nm{top:calc((24 + (56 - var(--nf))*.45)*var(--u))}
+.mns .magc .mg-rib{all:unset;color:#ffd24a}
+.mns .magc .mg-hp,.mns.mg-fe .magc .mg-hp{right:calc(6*var(--u));top:calc(4*var(--u));z-index:4;width:calc(112*var(--u));height:calc(112*var(--u));display:grid;place-content:center;text-align:center;background:var(--ac);border:calc(8*var(--u)) solid var(--mg-i);border-radius:48% 52% 50% 50%/52% 48% 52% 48%;font:400 calc(44*var(--u))/1 var(--mg-n);color:#14110e;box-shadow:inset calc(5*var(--u)) calc(5*var(--u)) 0 rgba(255,255,255,.35)}.mns .magc .mg-hp small{font:400 calc(19*var(--u))/1.1 var(--mg-n);letter-spacing:0;margin:0;white-space:nowrap}
+.mns .magc .mg-pn,.mns.mg-fe .magc .mg-pn{margin:calc(6*var(--u)) 0 0;padding:0 calc(4*var(--u));border:0;border-image:none;font-size:max(15px,calc(31*var(--u)));line-height:1.04}
+.mns .magc .mg-pn h3{font:400 .84em/1.12 var(--mg-s);color:#fff6df}.mns .magc .mg-pn p b{font-weight:400;color:#ffd24a}
+.mns .magc .mg-tp{border:0;padding:0 0 calc(4*var(--u));color:#f0e4c8}.mns .magc .mg-tp b{font-weight:400;font-size:1em;color:var(--ac)}.mns.mg-bm .magc .mg-tp b{color:var(--ac)}.mns .magc .mg-tp em{font-style:normal;color:var(--ac)}.mns.mg-bm .magc .mg-tp em{color:#f0e4c8}.mns.mg-fe .magc .mg-tp b{font:400 .92em/1.2 var(--mg-s);color:#ffd24a}
+.mns .magc .mg-bar{margin-top:calc(4*var(--u));background:#2a2224}.mns .magc .mg-bar i{background:linear-gradient(#e2574a,#b22f28)}.mns .magc .mg-bar b{font-weight:400;padding:0}
+.mns .magc .mg-mv{margin-top:max(6px,calc(12*var(--u)))}.mns .magc .mg-lb{width:max(56px,calc(134*var(--u)))}
+.mns .magc .mg-tag,.mns .magc .mg-tag.a{height:max(30px,calc(74*var(--u)));background:var(--bu);border:max(1.8px,calc(6*var(--u))) solid var(--mg-i);border-radius:5% 9% 6% 10%/9% 14% 8% 12%;color:#fff6df}.mns .magc .mg-tag.a{background:var(--rd)}.mns .magc .mg-tag svg{width:1.5em;height:1.7em}.mns .magc .mg-tag span{font-weight:400;font-size:.95em;padding:0}
+.mns .magc .mg-pips i{background:#2a2224}.mns .magc .mg-pips i.on{background:#ffd24a}.mns .magc .mg-rd{font-weight:400;color:#ffd24a}
+.mns .magc .mg-ps{border:0;margin-top:max(5px,calc(10*var(--u)));padding:0}.mns .magc .mg-ps h3{color:#ffd24a}
+.mns .magc .mg-ft{font-size:max(9px,calc(21*var(--u)));color:#cfc0a0;padding-top:calc(10*var(--u))}
+.mns .magc .mg-st span{font-weight:400;font-size:max(12px,calc(31*var(--u)));background:var(--rd);color:#fff6df}.mns .magc .mg-st .pos{background:#2e8a5c}
+/* 1st Edition: ink, gold, ink */
+.mns.mg-fe .magc{border-width:calc(26*var(--u));padding:0 calc(14*var(--u)) calc(4*var(--u))}.mns.mg-fe .magc .mg-gold{display:block;inset:calc(-26*var(--u));border:0;border-radius:calc(34*var(--u));box-shadow:inset 0 0 0 calc(8*var(--u)) #14110e,inset 0 0 0 calc(20*var(--u)) #e3a92b}.mns.mg-fe .magc .mg-gold::before,.mns.mg-fe .magc .mg-gold i{display:none}.mns.mg-fe .magc{overflow:visible}
+/* Bookmark: ribbon and a paper plate */
+.mns .magc .mg-rbn{right:calc(16*var(--u));top:calc(-12*var(--u));width:calc(102*var(--u));height:calc(166*var(--u));z-index:4}
+.mns .magc .mg-pn .mg-big{flex:1;display:grid;place-content:center;background:#f5ead0;color:#14110e;border:calc(11*var(--u)) solid var(--mg-i);border-radius:2% 1% 1.6% .8%/5% 3% 6% 4%;margin:calc(2*var(--u)) calc(-6*var(--u)) 0!important;padding:calc(20*var(--u)) calc(30*var(--u));font-size:max(17px,calc(43*var(--u)))!important;line-height:1.1!important;text-wrap:balance;min-height:calc(210*var(--u))}.mns .magc .mg-pn .mg-big b{color:#b3221a}
+/* Lens: dark boxes with a coloured edge */
+.mns .mg-blb{position:absolute;right:calc(6*var(--u));top:calc(4*var(--u));z-index:4;width:calc(112*var(--u));height:calc(112*var(--u));background:var(--k);border:calc(8*var(--u)) solid var(--mg-i);border-radius:48% 52% 50% 50%/52% 48% 52% 48%}.mns .mg-blb svg{width:100%;height:100%}
+.mns .magc .mg-row{background:#14110e;border:max(1.6px,calc(6*var(--u))) solid var(--k);border-radius:1% 2% 1% 2%/6% 4% 7% 3%;padding:calc(6*var(--u)) calc(20*var(--u)) calc(10*var(--u));margin-top:max(5px,calc(12*var(--u)))}.mns .magc .mg-pn .mg-row h4{all:unset;display:block;font:400 .82em/1.2 var(--mg-s);color:var(--ac)}.mns .magc .mg-pn .mg-row .mg-ln{font-size:1.04em!important;color:#fff6df}
+/* trivia */
+.mns .magc .mg-pn .mg-ask{flex:1;display:grid;place-content:center;font-weight:400;font-size:max(21px,calc(56*var(--u)))!important;line-height:1.06!important;background:#f5ead0;color:#14110e;border:calc(9*var(--u)) solid var(--mg-i);border-radius:2% 1% 1.6% .8%/4% 3% 5% 3%;margin:calc(6*var(--u)) calc(-6*var(--u)) 0!important;padding:calc(16*var(--u)) calc(24*var(--u))}
+.mns .magc .mg-qh{margin:calc(12*var(--u)) 0 0;left:calc(20*var(--u));right:calc(20*var(--u))}.mns .mg-qh{height:calc(88*var(--u))}.mns .mg-qh>*{border:calc(8*var(--u)) solid var(--mg-i)}.mns .mg-qh>svg{background:var(--bu);width:calc(90*var(--u))}.mns .mg-qh.a>svg{background:var(--rd)}
+.mns .mg-qh .mg-pw,.mns .mg-qh.a .mg-pw{background:var(--bu);color:#fff6df;width:calc(150*var(--u))}.mns .mg-qh.a .mg-pw{background:var(--rd)}.mns .mg-qh .mg-pw>b{font:400 calc(23*var(--u))/1 var(--mg-n)}.mns .mg-qh .mg-pw strong{font:400 calc(50*var(--u))/.95 var(--mg-n)}.mns .mg-qh .mg-pw i{background:#1a1016;height:calc(17*var(--u))}.mns .mg-qh .mg-pw i.on{background:#ffd24a}
+.mns .mg-qh>div:not(.mg-pw){background:#14110e;border:calc(5*var(--u)) solid var(--ac);width:calc(236*var(--u))}.mns .mg-qh>div:not(.mg-pw) b,.mns .mg-qh.a>div:not(.mg-pw) b{font:400 calc(42*var(--u))/calc(48*var(--u)) var(--mg-s);color:var(--ac);border-color:var(--ac)}.mns .mg-qh>div:not(.mg-pw) span{font-weight:400;font-size:calc(27*var(--u));line-height:calc(27*var(--u));color:#fff6df}
+/* question window */
+.trivia.mns.mag-t{background:var(--tx) center/cover,var(--mc);border:7px solid #14110e;color:#fff6df}.mns.mag-t .mg-qh{margin:9px 10px 0}.mns.mag-t .mt-art{margin:8px 10px 0;border:5px solid #14110e;border-radius:3px 6px 4px 7px;overflow:hidden}.mns.mag-t .mt-art img{margin:0}
+.mns.mag-t .tri-sub{font:400 16.5px/1.15 var(--mg-f);color:#fff6df}.mns.mag-t .tri-sub.tri-retry{color:#ffd24a}
+.mns.mag-t .tri-q{margin:8px 10px 0;background:#f5ead0;border:4px solid #14110e;border-radius:4px 7px 5px 8px;font:400 23px/1.08 var(--mg-f);color:#14110e;padding:10px 12px 11px}
+.mns.mag-t .tri-opts{margin:0 10px 11px;background:none;border:0;padding:8px 0 0;gap:7px}.mns.mag-t .tri-opt{background:#fff8e6;border:3px solid #14110e;border-radius:4px 7px 5px 8px;font:400 19px/1.06 var(--mg-f);color:#14110e;padding:5px 10px}.mns.mag-t .tri-opt:hover{background:#ffe9a8}.mns.mag-t .tri-opt.tri-wrong{background:#e8a08e}.mns.mag-t .tri-opt>b:first-child{width:29px;height:29px;border:3px solid #14110e;background:var(--bu);color:#fff6df;font:400 14px/1 var(--mg-n)}.mns.mag-t.attack .tri-opt>b:first-child{background:var(--rd)}
+/* small cards */
+body.abc-arena[data-screen="play"] .side .char.pf.mc.mns,body.abc-arena[data-screen="play"] .bench-mini.pf.mc.mns,.hand .hc.mc-h.mns,.abc-fly-hand.mc-h.mns,.hc.mc-h.mns{background:var(--tx) center/cover,var(--mc)!important;border-color:#14110e!important}
+body.abc-arena[data-screen="play"] .side .char.pf.mc.pf-fe.mns,body.abc-arena[data-screen="play"] .bench-mini.pf.mc.pf-fe.mns,.hand .hc.mc-fe.mns,.hc.mc-h.mc-fe.mns{border-color:#e3a92b!important}
+.mc.mns .mast{font:400 calc(var(--mf)*.94)/1.05 var(--mg-s);letter-spacing:-.02em;color:var(--ac);text-shadow:1px 1px 0 #14110e,0 0 2px #14110e;top:3cqw}.mc.mns .mast.two{top:1.2cqw;line-height:.98}.mc.mns .mhp{font:400 11.4cqw/1 var(--mg-n);color:var(--ac);text-shadow:1px 1px 0 #14110e,0 0 2px #14110e;top:2.2cqw}
+body.abc-arena[data-screen="play"] .side .char.pf.mc.mns .pc-art,.hc.mc-h.mns .mart{box-shadow:0 0 0 2px #14110e}
+body.abc-arena[data-screen="play"] .bench-mini.pf.mc.mns .bm-name{font:400 12.5px/1.35 var(--mg-f)!important;letter-spacing:0!important}
+.hc.mc-h.mns .mfoot p{font-size:max(9.2px,9cqw);line-height:1.02}.hc.mc-h.mns .mfoot p b{display:inline;font-size:1em;font-weight:400;color:#b3221a}.hc.mc-h.mns .mfoot>b{font-weight:400;font-size:max(9.4px,9.4cqw);line-height:1.04}.hc.mc-h.mns .mfoot em{font-style:normal}.hc.mc-h.mns .mfoot .mcond{font-weight:400!important}
+.hc.mc-abc.mns .mhd{background:#14110e;border-color:#14110e}.hc.mc-abc.mns .mhd svg{background:var(--bu)}.hc.mc-a.mns .mhd svg{background:var(--rd)}.hc.mc-abc.mns .mhd b,.hc.mc-a.mns .mhd b{font:400 10cqw/1 var(--mg-s);color:var(--ac)}.hc.mc-abc.mns .mhd i{font:400 12cqw/1 var(--mg-n);color:#fff6df}.hc.mc-abc.mns .mfoot .mq{font-weight:400;font-size:max(9.6px,10cqw);line-height:1}
+/* a face of fixed size: long text takes room from the picture */
+.bp-face .mns .magc{height:100%;min-height:0}.bp-face .mns .magc .mg-art{flex:0 1 auto;min-height:calc(350*var(--u));overflow:hidden}.bp-face .mns .magc .mg-art img{height:100%!important;object-fit:cover;object-position:50% 25%}.bp-face .mns .magc .mg-pn{flex:1 0 auto}
+/* Library tile */
+.lb-fc.mns.l{background:var(--tx) center/cover,var(--mc);border-color:#14110e}.lb-fc.mns.l.fe{border-color:#e3a92b}.lb-fc.mns.l b{font:400 9.8cqw/1.04 var(--mg-s);letter-spacing:-.02em;text-shadow:1px 1px 0 #14110e;top:4.4cqw}.lb-fc.mns.l b.s{font-size:8cqw}.lb-fc.mns.m{background:#2b211a!important}
+/* pack */
+.bp-mid{background:#1c1038;--halo:#ffb13b;--ink:#120e10}.mns-rays{transform-origin:500px 460px;animation:mnsTurn 120s linear infinite}@keyframes mnsTurn{to{transform:rotate(360deg)}}
+.bp-mid.bp-fx .bp-hint,.bp-mid .bp-hud button{font:400 22px/1.1 'ABC Hand','Comic Sans MS',cursive;text-transform:none;letter-spacing:0;min-height:48px}.bp-mid.bp-fx .bp-hint{background:#120e10;color:#fff6df;border-radius:12px 9px 14px 8px;box-shadow:none;padding:12px 18px}.bp-mid .bp-hud button{font:400 20px/1 'ABC Slab',Georgia,serif;background:#ffd24a;color:#120e10;border:4px solid #120e10;border-radius:14px 10px 16px 9px;box-shadow:none;padding:10px 22px}
+@media(prefers-reduced-motion:reduce){.mns-rays{animation:none}}body.calm-fx .mns-rays{animation:none}
 </style>
 </head>
 <body>
@@ -12196,6 +12254,141 @@ ABC_PACK_FX.save={ cls:'save', hint:'Tap the pack to open it', ink:'#0a1050', to
 ptPack('sty_save','Save Point',SVP_ART.pack,'save',SVP_ART.back);
 try{ abcLibSync('gatsby'); }catch(e){}
 if(typeof window!=='undefined') window.ABC_SVP={ art:SVP_ART, page:function(o){ return abcLibLate(o); } };
+/* fix_midnight_showdown */ /* ---- Midnight Showdown: a third art style, for Macbeth ----
+   76 cards: 15 characters, 9 Act cards, 2 First Editions, 14 Bookmarks, 5 Lenses, 31 trivia cards. Pictures only: names, numbers and rules
+   always come from the live card. A trivia card with no picture in the set keeps its plain look.
+   Each card has its own two colours: [frame, title]. The page layout is the magazine page of fix_magazine_cards, dressed by .mns in the CSS. */
+ABC_STYLES.mid={ name:'Midnight Showdown', book:'macbeth', cards:{"macbeth":["data:image/webp;base64,__ABCASSET_1343__", "50% 40%"],
+ "macbeth_thane_of_cawdor":["data:image/webp;base64,__ABCASSET_1344__", "48% 20%"],
+ "macbeth_tyrant_of_dunsinane":["data:image/webp;base64,__ABCASSET_1345__", "50% 20%"],
+ "macbeth_1e":["data:image/webp;base64,__ABCASSET_1346__", "50% 20%"],
+ "lady_macbeth":["data:image/webp;base64,__ABCASSET_1347__", "62% 25%"],
+ "lady_macbeth_the_haunted_que":["data:image/webp;base64,__ABCASSET_1348__", "50% 30%"],
+ "lady_macbeth_the_undone":["data:image/webp;base64,__ABCASSET_1349__", "45% 30%"],
+ "macduff":["data:image/webp;base64,__ABCASSET_1350__", "45% 25%"],
+ "macduff_the_truth_seeker":["data:image/webp;base64,__ABCASSET_1351__", "48% 30%"],
+ "macduff_agent_of_justice":["data:image/webp;base64,__ABCASSET_1352__", "45% 30%"],
+ "banquo":["data:image/webp;base64,__ABCASSET_1353__", "50% 40%"],
+ "banquo_spectral_conscience":["data:image/webp;base64,__ABCASSET_1354__", "50% 35%"],
+ "malcolm":["data:image/webp;base64,__ABCASSET_1355__", "52% 30%"],
+ "malcolm_king_of_scotland":["data:image/webp;base64,__ABCASSET_1356__", "50% 30%"],
+ "fleance":["data:image/webp;base64,__ABCASSET_1357__", "42% 35%"],
+ "fleance_fates_royal_ward":["data:image/webp;base64,__ABCASSET_1358__", "50% 30%"],
+ "duncan":["data:image/webp;base64,__ABCASSET_1359__", "30% 50%"],
+ "donalbain":["data:image/webp;base64,__ABCASSET_1360__", "48% 30%"],
+ "witches":["data:image/webp;base64,__ABCASSET_1361__", "50% 30%"],
+ "hecate":["data:image/webp;base64,__ABCASSET_1362__", "55% 30%"],
+ "hecate_1e":["data:image/webp;base64,__ABCASSET_1363__", "50% 35%"],
+ "ross":["data:image/webp;base64,__ABCASSET_1364__", "50% 40%"],
+ "murderers":["data:image/webp;base64,__ABCASSET_1365__", "55% 35%"],
+ "apparitions":["data:image/webp;base64,__ABCASSET_1366__", "50% 25%"],
+ "siward":["data:image/webp;base64,__ABCASSET_1367__", "45% 30%"],
+ "porter":["data:image/webp;base64,__ABCASSET_1368__", "52% 30%"]}, bm:{"highlightpassage":"data:image/webp;base64,__ABCASSET_1369__",
+ "proofread":"data:image/webp;base64,__ABCASSET_1370__",
+ "packedbackpack":"data:image/webp;base64,__ABCASSET_1371__",
+ "incitingincident":"data:image/webp;base64,__ABCASSET_1372__",
+ "dramatispersonae":"data:image/webp;base64,__ABCASSET_1373__",
+ "plotsummary":"data:image/webp;base64,__ABCASSET_1374__",
+ "characterstudy":"data:image/webp;base64,__ABCASSET_1375__",
+ "allhailmacbeth":"data:image/webp;base64,__ABCASSET_1376__",
+ "knockknock":"data:image/webp;base64,__ABCASSET_1377__",
+ "outdamnedspot":"data:image/webp;base64,__ABCASSET_1378__",
+ "toilandtrouble":"data:image/webp;base64,__ABCASSET_1379__",
+ "vaultingambition":"data:image/webp;base64,__ABCASSET_1380__",
+ "birnamwood":"data:image/webp;base64,__ABCASSET_1381__",
+ "tomorrowtomorrow":"data:image/webp;base64,__ABCASSET_1382__"}, cr:{"newhist":"data:image/webp;base64,__ABCASSET_1383__",
+ "formalism":"data:image/webp;base64,__ABCASSET_1384__",
+ "adapt":"data:image/webp;base64,__ABCASSET_1385__",
+ "structuralism":"data:image/webp;base64,__ABCASSET_1386__",
+ "psycho":"data:image/webp;base64,__ABCASSET_1387__"}, ab:{"Lady Macbeth first learns about the witches' prophecy through":"data:image/webp;base64,__ABCASSET_1388__",
+ "Malcolm escapes to":"data:image/webp;base64,__ABCASSET_1389__",
+ "Hecate is":"data:image/webp;base64,__ABCASSET_1390__",
+ "Banquo is told that he":"data:image/webp;base64,__ABCASSET_1391__",
+ "Blood throughout the play symbolizes":"data:image/webp;base64,__ABCASSET_1392__",
+ "The play ends with":"data:image/webp;base64,__ABCASSET_1393__",
+ "The Weird Sisters are known for":"data:image/webp;base64,__ABCASSET_1394__",
+ "Macbeth kills Duncan because":"data:image/webp;base64,__ABCASSET_1395__",
+ "Macduff's absence from the banquet makes Macbeth":"data:image/webp;base64,__ABCASSET_1396__",
+ "The third apparition says Macbeth is safe until":"data:image/webp;base64,__ABCASSET_1397__",
+ "The doctor believes Lady Macbeth needs":"data:image/webp;base64,__ABCASSET_1398__",
+ "The floating dagger symbolizes Macbeth's":"data:image/webp;base64,__ABCASSET_1399__",
+ "Duncan comes to Macbeth's castle because he wants to":"data:image/webp;base64,__ABCASSET_1400__",
+ "Macduff travels to England to":"data:image/webp;base64,__ABCASSET_1401__",
+ "Macbeth realizes the witches":"data:image/webp;base64,__ABCASSET_1402__",
+ "King Duncan names __________ as his heir.":"data:image/webp;base64,__ABCASSET_1403__",
+ "Macbeth cannot say":"data:image/webp;base64,__ABCASSET_1404__",
+ "Ross tells Macduff that":"data:image/webp;base64,__ABCASSET_1405__",
+ "The witches first predict that Macbeth will become":"data:image/webp;base64,__ABCASSET_1406__",
+ "Macbeth fears Banquo because":"data:image/webp;base64,__ABCASSET_1407__",
+ "Macbeth decides to visit":"data:image/webp;base64,__ABCASSET_1408__",
+ "The second apparition says Macbeth cannot be harmed by":"data:image/webp;base64,__ABCASSET_1409__",
+ "The line of kings shown to Macbeth descend from":"data:image/webp;base64,__ABCASSET_1410__",
+ "Malcolm's soldiers disguise themselves with":"data:image/webp;base64,__ABCASSET_1411__",
+ "A central theme of the play is":"data:image/webp;base64,__ABCASSET_1412__",
+ "The witches' prophecies are dangerous because they":"data:image/webp;base64,__ABCASSET_1413__",
+ "Duncan's murder symbolizes":"data:image/webp;base64,__ABCASSET_1414__",
+ "\"Blood will have blood\" means":"data:image/webp;base64,__ABCASSET_1415__",
+ "Young Siward dies fighting":"data:image/webp;base64,__ABCASSET_1416__",
+ "Malcolm pretends to be unfit to rule in order to":"data:image/webp;base64,__ABCASSET_1417__",
+ "Who returns the bloody daggers to Duncan's chamber?":"data:image/webp;base64,__ABCASSET_1418__"} };
+const MNS_ART={ pack:"data:image/webp;base64,__ABCASSET_1419__", back:"data:image/webp;base64,__ABCASSET_1420__", prize:"data:image/webp;base64,__ABCASSET_1421__" };
+const MNS_C={"cards":{"macbeth": ["#3a1016", "#ffd24a"], "macbeth_thane_of_cawdor": ["#2a1438", "#ff9a8a"], "macbeth_tyrant_of_dunsinane": ["#1e1216", "#ff7a5a"], "macbeth_1e": ["#1a0e14", "#ffc23d"], "lady_macbeth": ["#2a1240", "#ddb0ff"], "lady_macbeth_the_haunted_que": ["#2e1450", "#ffa8dc"], "lady_macbeth_the_undone": ["#16224a", "#ffe28a"], "macduff": ["#122448", "#9ccbff"], "macduff_the_truth_seeker": ["#3a1a0c", "#ffb13b"], "macduff_agent_of_justice": ["#14304e", "#bfe9ff"], "banquo": ["#0f302e", "#a6f0de"], "banquo_spectral_conscience": ["#221440", "#ffd24a"], "malcolm": ["#12341e", "#d6f26a"], "malcolm_king_of_scotland": ["#143a5e", "#ffe08a"], "fleance": ["#10281c", "#b8f0c0"], "fleance_fates_royal_ward": ["#0f3a2a", "#ffe28a"], "duncan": ["#1a1e48", "#cfe0ff"], "donalbain": ["#0f2e38", "#9bebe2"], "witches": ["#1e1238", "#c6f58a"], "hecate": ["#1a1430", "#d9c8ff"], "hecate_1e": ["#1c0e2a", "#ffd24a"], "ross": ["#33220f", "#ffd9a0"], "murderers": ["#340a0e", "#ff9a7a"], "apparitions": ["#0e2a32", "#c6fff0"], "siward": ["#3a0e12", "#ffd98a"], "porter": ["#2e1a10", "#ffc58a"]},
+ "bm":{"highlightpassage": ["#3a1e10", "#d6f26a"], "proofread": ["#12303a", "#ffb6a0"], "packedbackpack": ["#17204a", "#ffd24a"], "incitingincident": ["#3a0e1c", "#ff9a7a"], "dramatispersonae": ["#4a0e14", "#ffd24a"], "plotsummary": ["#121e48", "#a9e2ff"], "characterstudy": ["#2a1648", "#ffc58a"], "allhailmacbeth": ["#241448", "#ffd98a"], "knockknock": ["#3a2024", "#ffc58a"], "outdamnedspot": ["#241c4a", "#ffb6c0"], "toilandtrouble": ["#1e1440", "#c4f58a"], "vaultingambition": ["#3e1410", "#ffd24a"], "birnamwood": ["#123420", "#d6f29a"], "tomorrowtomorrow": ["#141c48", "#ffe9a0"]},
+ "cr":{"newhist": ["#123a40", "#b8f4e6", "#5cb4a8"], "formalism": ["#142450", "#d4e6ff", "#8fb0dc"], "adapt": ["#38241a", "#ffe09a", "#d0a050"], "structuralism": ["#1c2450", "#d0d8ff", "#8a98e0"], "psycho": ["#2a1648", "#e8d0ff", "#a884dc"]},
+ "atk":{"Lady Macbeth first learns about the witches' prophecy through": 1, "Malcolm escapes to": 1, "Hecate is": 1, "Banquo is told that he": 1, "Blood throughout the play symbolizes": 1, "The play ends with": 1, "The Weird Sisters are known for": 1, "Macbeth kills Duncan because": 1, "Macduff's absence from the banquet makes Macbeth": 1, "The third apparition says Macbeth is safe until": 1, "The doctor believes Lady Macbeth needs": 1, "The floating dagger symbolizes Macbeth's": 1, "Duncan comes to Macbeth's castle because he wants to": 1, "Macduff travels to England to": 1, "Macbeth realizes the witches": 1, "Who returns the bloody daggers to Duncan's chamber?": 1}};
+const MNS_SW='<path transform="rotate(35)" d="M-5 26 L-5 6 L-16 6 L-16 -2 L-6 -2 L-6 -34 L0 -44 L6 -34 L6 -2 L16 -2 L16 6 L5 6 L5 26 Z" fill="#fff6df" stroke="#14110e" stroke-width="5" stroke-linejoin="round"/>', MNS_SH='<path d="M0 -32 Q16 -22 28 -24 Q30 14 0 34 Q-30 14 -28 -24 Q-16 -22 0 -32 Z" fill="#fff6df" stroke="#14110e" stroke-width="6" stroke-linejoin="round"/><path d="M0 -18 L0 18 M-14 -4 L14 -4" fill="none" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>';
+const MNS_IC={ a:'<g transform="translate(-4 3) scale(.42)">'+MNS_SW+'</g>', b:'<g transform="scale(.46)">'+MNS_SH+'</g>' };
+const MNS_L='fill="none" stroke="#fff6df" stroke-linecap="round" stroke-linejoin="round" stroke-width=', MNS_K={ RESET:['#d8342a','<path d="M20 -14 A24 24 0 1 0 24 8 M22 -30 L22 -12 L4 -12" '+MNS_L+'"9"/>'], BOOST:['#2e8a5c','<path d="M0 26 L0 -26 M-20 -6 L0 -28 L20 -6" '+MNS_L+'"10"/>'], STATUS:['#2e8a5c','<path d="M0 -24 L24 20 L-24 20 Z" '+MNS_L+'"10"/>'],
+  ITEM:['#2f68c4','<path d="M-22 -10 L22 -10 L22 24 L-22 24 Z M-10 -10 L-10 -26 L10 -26 L10 -10" '+MNS_L+'"9"/>'], UTILITY:['#c08a4e','<circle cx="-5" cy="-6" r="17" '+MNS_L+'"9"/><path d="M8 8 L24 25" '+MNS_L+'"11"/>'], SUPPORT:['#8a5430','<path d="M0 -24 L0 24 M-24 0 L24 0" '+MNS_L+'"11"/>'] };
+ABC_MAG.mid={}; ['cards','bm','cr','ab'].forEach(function(g){ const o=ABC_MAG.mid[g]={}; Object.keys(ABC_STYLES.mid[g]).forEach(function(k){ const a=g==='ab'?!!MNS_C.atk[k]:0, c=g==='ab'?(a?['#4a1412','#ff9a6a']:['#12294a','#8fc4ff']):MNS_C[g][k], v=[c[0],1,1,c[2]||c[1],c[2]||c[1]]; v.mid=c[1]; o[k]=v; }); });
+const MNS={ on:false, prize:false, qs:null, ids:null };
+function mnsIcons(h){ return h.split(MAG_IC.a).join(MNS_IC.a).split(MAG_IC.b).join(MNS_IC.b); }
+{
+  const bookOf=svpBook; svpBook=function(q){ if(!MNS.qs){ MNS.qs={}; (DATA.abcs.macbeth||[]).forEach(function(a){ MNS.qs[a.q]=1; }); } return MNS.qs[q]?'macbeth':bookOf.apply(this,arguments); };
+  /* Macbeth has no printed frames of its own, so the frame layer needs telling which book these characters are from, and only while their art is on */
+  const deck=abcPfDeck, key=abcPfKey, ch0=abcMagChar, next=abcMagNext;
+  abcPfDeck=function(c){ const d=deck.apply(this,arguments); if(d||!c||c.cid||c._boss) return d; if(!MNS.ids){ MNS.ids={}; DATA.characters.macbeth.forEach(function(x){ MNS.ids[x.id]=1; }); } return MNS.ids[c.id]?'macbeth':d; };
+  /* a character from an expansion keeps its own look: it shares its id with the base card */
+  abcMagChar=function(c){ return c&&c.cid&&!c._actId?null:ch0.apply(this,arguments); };
+  abcPfKey=function(c){ const k=key.apply(this,arguments); if(k||!c||c._boss||!abcPfOn()) return k; const v=abcMagChar(c); return v&&v.mid?'macbeth-'+(c.act||1):k; };
+  abcMagNext=function(c){ const n=next.apply(this,arguments); if((c.act||1)>1) return n; const id=c.fe&&c.base?c.base[1]:c.id, a=(DATA.acts||[]).find(function(x){ return x.act===2&&x.from===id&&/^coin/.test(x.plot||''); }); return a?'Evolves on a '+String(a.plot).split(':')[1]+' flip':n; };
+  const vars=abcMagVars, page=abcMagPage, qpage=abcMagQPage, cpage=abcMagCharPage, bmp=abcMagBmPage, lens=abcMagLensPage, hand=abcMagHand, cls=abcPfCls, tile=abcLibTile, quiz=triviaModal, dlg=abcLibDlg, master=abcLibMaster, book=abcLibBook, act=abcLibDo, back=abcLibBack, load=metaLoad;
+  const as=function(v,fn){ const w=MNS.on; MNS.on=!!(v&&v.mid); try{ return fn(); } finally{ MNS.on=w; } };
+  abcMagVars=function(v){ return v&&v.mid?'--mc:'+v[0]+';--ac:'+v.mid+';--mt:'+v.mid+';--mh:#14110e;--ms:#fff6df':vars.apply(this,arguments); };
+  abcMagPage=function(){ const h=page.apply(this,arguments); return MNS.on?mnsIcons(h.replace('<div class="magw ','<div class="magw mns ')):h; };
+  abcMagCharPage=function(c,v){ const a=arguments, me=this; return as(v,function(){ return cpage.apply(me,a); }); };
+  abcMagQPage=function(c,v){ const a=arguments, me=this; return as(v,function(){ return qpage.apply(me,a); }); };
+  abcMagBmPage=function(c,v){ const a=arguments, me=this; return as(v,function(){ const h=bmp.apply(me,a), k=String(c.kind||'').toUpperCase(), K=MNS_K[k]||MNS_K.SUPPORT; return !(v&&v.mid)?h:h.replace(/<svg class="mg-rbn"[^]*?<\/svg>/,function(){ return '<svg class="mg-rbn" viewBox="0 0 102 166" aria-hidden="true"><path d="M6 -8 L96 -8 L96 154 L51 118 L6 154 Z" fill="'+K[0]+'" stroke="#14110e" stroke-width="11" stroke-linejoin="round"/><g transform="translate(51 58)">'+K[1]+'</g></svg>'; }).replace(/(<div class="mg-tp"><b>)[^<]*</,function(m,x){ return x+'Bookmark<'; }).replace(/--nf:([\d.]+)/,function(m,n){ return '--nf:'+Math.min(+n,860/Math.max(1,String(c.name||'').length)).toFixed(1); }).replace('<em class="r">',function(m){ return m+abcPfEsc(k.charAt(0)+k.slice(1).toLowerCase())+', '; }); }); };
+  abcMagLensPage=function(c,v){ const a=arguments, me=this; return as(v,function(){ const h=lens.apply(me,a); return !(v&&v.mid)?h:h.replace(/<svg class="mg-gls"[^]*?<\/svg>/,function(){ return '<span class="mg-blb"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="-7" cy="-9" r="20" stroke="#14110e" stroke-width="17"/><path d="M9 9 L27 29" stroke="#14110e" stroke-width="19"/><circle cx="-7" cy="-9" r="20" stroke="#fff6df" stroke-width="8"/><path d="M9 9 L27 29" stroke="#fff6df" stroke-width="9"/></g></svg></span>'; }).replace(/<h4 class="(p\d)">([^<]*)<\/h4><p class="mg-ln">([^]*?)<\/p>/g,'<div class="mg-row"><h4>$2</h4><p class="mg-ln">$3</p></div>'); }); };
+  abcMagHand=function(html,v){ const h=hand.apply(this,arguments); return v&&v.mid&&h!==html?mnsIcons(h.replace('<div class="','<div class="mns ')):h; };
+  abcPfCls=function(c){ const k=cls.apply(this,arguments); if(!k||!/ mc$/.test(k)) return k; const v=abcMagChar(c); return v&&v.mid?k+' mns':k; };
+  triviaModal=function(){ const h=quiz.apply(this,arguments); if(!h||h.indexOf('mag-t magw')<0) return h; const c=(S.pending||{}).card; return c&&svpBook(c.q)==='macbeth'&&h.indexOf('--ac:')>=0?mnsIcons(h.replace('mag-t magw','mag-t magw mns')):h; };
+  abcLibTile=function(i){ const h=tile.apply(this,arguments); if(!i.o||i.o.sty!=='mid') return h; const v=ABC_MAG.mid[abcLibSlot(i.g)][i.o.mid]; return h.replace('class="lb-fc l','class="lb-fc mns l').replace('--mt:#f0e9d7','--mt:'+v.mid).replace('--mt:#f6d88c','--mt:'+v.mid); };
+  /* rewards */
+  abcLibBack=function(){ back.apply(this,arguments); if(abcLib().back==='mid') window.CARD_BACK=MNS_ART.back; };
+  abcLibBook=function(id){ const h=book.apply(this,arguments); return id!=='macbeth'?h:h.replace(/aria-checked="(?:true|false)"( data-scrim="lb:back")/,function(m,x){ return 'aria-checked="'+(abcLib().back==='mid')+'"'+x; }).replace(/Gold seal and the title \u201c[^\u201d]*\u201d/,'Gold seal, profile title and Trihexikus'); };
+  abcLibDo=function(cmd){ const c=String(cmd), mine=LB.book==='macbeth'&&(c==='claim:3'||c==='back'), L=abcLib(), was=L.back; if(mine&&c==='back'){ if(abcLibSty('mid').claim.indexOf(3)<0) return; L.back=was==='mid'?'':'mid'; metaSave(); abcLibBack(); render(); return; }
+    if(mine) L.back=''; const r=act.apply(this,arguments); if(mine){ L.back=L.back==='ink'?'mid':was; abcLibBack(); metaSave(); render(); } return r; };
+  abcLibDlg=function(html,label){ if(MNS.prize) html=html.replace(/<div class="lb-bs( off)?">[^]*?<\/svg><\/div>/,function(m,off){ return '<div class="lb-big'+(off?' m':'')+'">'+abcLibPic('trihexikus',MNS_ART.prize)+'</div>'; }).replace('<ul><li>','<ul><li>Trihexikus, a Midnight Showdown Ultra to keep in your Library</li><li>'); return dlg.call(this,html,label); };
+  abcLibMaster=function(){ MNS.prize=LB.book==='macbeth'; try{ return master.apply(this,arguments); } finally{ MNS.prize=false; } };
+  /* one free pack for a save that already had its other gifts */
+  metaLoad=function(){ const r=load.apply(this,arguments); try{ const l=abcLib(), e=abcEp(); if(!l.gm){ l.gm=1; if(!e.packs.some(function(p){ return p&&p.s==='sty_mid'; })&&!abcLibSty('mid').own.length) e.packs.push({id:++e.n,t:'sty_mid',w:'Welcome gift. Opens from Midnight Showdown.',s:'sty_mid'}); metaSave(); } }catch(x){} return r; };
+}
+/* ---- its pack: turning rays, a comic-book burst, and a sword clash for the best card ---- */
+ABC_PACK_FX.mid={ cls:'mid', hint:'Tap the pack to tear it open', ink:'#120e10', torn:'#f6ecd6', bits:['#ffd24a','#d8342a','#7a3fa8','#2f68c4','#fff6df'], chip:'', stamp:0,
+  star:function(r,n,k){ let d=''; for(let i=0;i<2*n;i++){ const q=(i%2?r*k:r)*(1+((i*37)%7-3)*.03),a=i*Math.PI/n+.1; d+=(i?'L':'M')+(q*Math.cos(a)).toFixed(1)+' '+(q*Math.sin(a)).toFixed(1); } return d+'Z'; },
+  boom:function(r){ const s=ABC_PACK_FX.mid.star; return '<path d="'+s(r*1.12,13,.62)+'" fill="#120e10"/><path d="'+s(r*1.04,13,.62)+'" fill="#ffb13b"/><path d="'+s(r*.8,13,.66)+'" fill="#ffe9a8"/>'; },
+  jag:function(){ return ABC_PACK_FX.late.jag(); },
+  bg:function(){ let s='<rect width="1000" height="1000" fill="#1c1038"/><g class="mns-rays">'; for(let i=0;i<22;i++){ const a=i*Math.PI/11,b=a+.13+((i*5)%4)*.012; s+='<path d="M500 460L'+(500+1500*Math.cos(a)).toFixed(0)+' '+(460+1500*Math.sin(a)).toFixed(0)+'L'+(500+1500*Math.cos(b)).toFixed(0)+' '+(460+1500*Math.sin(b)).toFixed(0)+'Z" fill="#331c5e"/>'; } s+='</g>'; [[90,140,14],[880,90,18],[330,60,8],[650,120,10],[40,520,9],[760,190,7],[320,860,12],[705,800,9]].forEach(function(q){ const x=q[0],y=q[1],r=q[2]; s+='<path d="M'+x+' '+(y-r)+'l'+r*.22+' '+r*.78+'l'+r*.78+' '+r*.22+'l'+(-r*.78)+' '+r*.22+'l'+(-r*.22)+' '+r*.78+'l'+(-r*.22)+' '+(-r*.78)+'l'+(-r*.78)+' '+(-r*.22)+'l'+r*.78+' '+(-r*.22)+'Z" fill="#fff3c4"/>'; }); return '<svg class="bp-bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+'</svg>'; },
+  open:function(x){ return ABC_PACK_FX.late.open(x); }, lid:function(x,l){ ABC_PACK_FX.late.lid(x,l); },
+  burst:function(x){ const r=Math.min(Math.max(x.G.w,x.G.h)*1.05,x.G.h*1.25)*.5; x.light.innerHTML='<svg width="1" height="1" aria-hidden="true">'+ABC_PACK_FX.mid.boom(r)+'</svg>'; x.anim(x.light,[{transform:'scale(.05) rotate(-14deg)'},{transform:'scale(1.12) rotate(4deg)',offset:.7},{transform:'scale(1) rotate(0deg)'}],520); },
+  /* two swords cross behind the card, then a burst */
+  hot:function(x,p){ const k=x.G.cw/100, at='translate('+p.x+'px,'+p.y+'px)', mk=function(h,z){ const d=document.createElement('div'); d.className='pf-l'; d.style.zIndex=z; d.innerHTML='<svg width="1" height="1" aria-hidden="true">'+h+'</svg>'; x.stage.appendChild(d); return d; }, sw='<g transform="scale('+(k*2.5).toFixed(2)+') translate(0 8)">'+MNS_SW.replace(' transform="rotate(35)"','')+'</g>', a=mk(sw,8), b=mk(sw,8), s=mk(ABC_PACK_FX.mid.boom(x.G.cw*1.02),9), rm=function(e){ return function(){ e.remove(); }; };
+    [[a,-1],[b,1]].forEach(function(q){ x.anim(q[0],[{transform:at+' translateX('+q[1]*x.G.cw*2+'px) rotate('+q[1]*100+'deg)',opacity:1},{transform:at+' rotate('+q[1]*42+'deg)',opacity:1,offset:.3},{transform:at+' rotate('+q[1]*48+'deg)',opacity:1,offset:.82},{transform:at+' rotate('+q[1]*48+'deg) scale(.6)',opacity:0}],1300,'cubic-bezier(.3,0,.3,1)').then(rm(q[0])); });
+    x.anim(s,[{transform:at+' scale(0)',opacity:1},{transform:at+' scale(0)',opacity:1,offset:.28},{transform:at+' scale(1.12) rotate(6deg)',opacity:1,offset:.42},{transform:at+' scale(1) rotate(8deg)',opacity:1,offset:.75},{transform:at+' scale(.4) rotate(20deg)',opacity:0}],1300,'linear').then(rm(s)); } };
+ptPack('sty_mid','Midnight Showdown',MNS_ART.pack,'mid',MNS_ART.back);
+try{ abcLibSync('macbeth'); }catch(e){}
+if(typeof window!=='undefined') window.ABC_MNS={ art:MNS_ART, has:function(q){ return !!ABC_MAG.mid.ab[q]; }, page:function(o){ return abcLibLate(o); }, find:function(c){ return abcMagChar(c); }, next:function(c){ return abcMagNext(c); } };
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
   return `<div class="title-screen menu-landing">
@@ -15037,6 +15230,7 @@ function settingsRows(s){
     ${row('Hand-drawn bosses (Scrimmage)',`<input type="checkbox" data-abcink ${abcInkPref()?'checked':''}>`)}   <!-- fix_ink_bosses -->
     ${row('Reduce motion &amp; flashing',`<input type="checkbox" data-calm ${(META.calmFx?'checked':'')}>`)}
     ${row('Printed card frames',`<input type="checkbox" data-abcpf ${abcPfOn()?'checked':''}>`)}   <!-- fix_print_frames -->
+    ${row('Macbeth card art',abcStyleSelect('macbeth'))}
     ${row('The Great Gatsby card art',abcStyleSelect('gatsby'))}
     ${row('Romeo & Juliet card art',abcStyleSelect('romeojuliet'))}   <!-- fix_card_styles -->
     ${row('Animation speed',`<select data-abcspeed>${['fast','normal','instant'].map(v=>`<option value="${v}" ${abcSpeed()===v?'selected':''}>${v==='fast'?'Fast':(v==='normal'?'Normal':'Instant')}</option>`).join('')}</select>`)}   <!-- fix_gameplay_perf2 -->
