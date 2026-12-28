@@ -4706,6 +4706,12 @@ body:has(.jb) #audioCtl{bottom:auto;top:10px;left:auto;right:10px}
 .jb-s{padding:7px 11px calc(9px + env(safe-area-inset-bottom))}body[data-screen="scrim"] .jb .jb-say{font-size:17px;min-height:2.6em}.jb-tk{gap:6px 10px;padding:7px 9px}.jb-tk>img{width:36px}.jb-tx b{font-size:18px}.jb-tx small{font-size:15px}.jb-bk{grid-template-columns:1fr 1fr;gap:5px}.jb .jb-bk button{font-size:15px;padding:2px 3px}
 .jb.tk .jb-s>b,.jb.tk:not(.talk) .jb-say{display:none}.jb.tk .jb-tk{margin-bottom:0}.jb.tk.talk .jb-tk{margin-bottom:6px}body[data-screen="scrim"] .jb.tk .jb-say{min-height:0}}
 @media(prefers-reduced-motion:reduce){.jb .jb-i{transition:none}.jb-chip.bump{animation:none}}body.calm-fx .jb-chip.bump{animation:none}
+/* fix_1e_passives */
+#abcCurse{position:fixed;left:50%;top:50%;z-index:58;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 28px));box-sizing:border-box;margin:0;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation;animation:fpIn .42s cubic-bezier(.2,.9,.3,1.25)}
+#abcCurse span{display:block;padding:11px 20px 14px;text-align:center;color:#f4e2c4;background:#2a1510;border:4px solid #1d130c;border-radius:5px 10px 6px 11px/9px 6px 10px 5px;box-shadow:0 0 0 3px #c79a3c,0 12px 26px #0009;font:400 18px/1.32 'IM Fell English',Georgia,serif}
+#abcCurse :is(small,b,i){display:block}#abcCurse small{font:400 16px/1.2 'IM Fell English SC','IM Fell English',Georgia,serif;color:#e0b75c}#abcCurse b{font-weight:400;font-size:clamp(25px,6vw,33px);line-height:1.1;color:#ff9d8c;margin:1px 0 4px}#abcCurse i{font-style:normal}
+#abcCurse.go{opacity:0;transition:opacity .3s}#abcCurse:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes fpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.86)}}@media(prefers-reduced-motion:reduce){#abcCurse{animation:none}#abcCurse.go{transition:none}}body.calm-fx #abcCurse{animation:none}
 </style>
 </head>
 <body>
@@ -7443,7 +7449,7 @@ function fulfillThesis(side){
     case 'feminist': case 'psycho': { if(opp.hand.length){ opp.discard.push(opp.hand.splice(rnd(opp.hand.length),1)[0]); pushLog(`${who(opp)} discards a card.`);} break; }
     case 'postcolonial': case 'deconstruct': { if(oa){ applyDmg(oa,20); pushLog(`${oa.name} takes 20 damage. (${oa.hp}/${oa.maxHp})`); flash(oppKey); fxAttack(oppKey,20); checkKO(opp,oppKey);} break; }
     case 'newhist': { const bi=P.deck.findIndex(c=>c.cat==='bookmark'); if(bi>=0){ P.hand.push(P.deck.splice(bi,1)[0]); pushLog(`${who(P)} tutors a Bookmark to hand.`);} else pushLog('No Bookmark left in deck.'); break; }
-    case 'queer': if(act){ const b0=act.hp; act.hp=act.maxHp; fxHeal(sideOfChar(act),act.hp-b0); pushLog(`${act.name} fully healed.`);} break;
+    case 'queer': if(act){ const b0=act.hp; fpMend(act,act.maxHp-act.hp); fxHeal(sideOfChar(act),act.hp-b0); if(act.hp>b0) pushLog(`${act.name} fully healed.`);} break;
     case 'structuralism': opp.flags.noBookmarks=true; pushLog(`${who(opp)} cannot use Bookmarks next turn.`); break;
     case 'reader': if(act){ act.atkCharge.push({type:'ATTACK',power:0,_wild:true}); pushLog(`${act.name} gains a permanent wildcard charge.`);} break;
     case 'russian': { const bench=P.team.map((c,i)=>({c,i})).filter(o=>o.i!==P.activeIdx&&o.c.hp>0); if(bench.length){ doSwitch(P,bench[0].i); pushLog(`${P.team[P.activeIdx].name} steps up (free swap).`);} break; }
@@ -7560,7 +7566,7 @@ function timeOutQuestion(){
 }
 function tickTurnTimer(){
   if(!S || S.over || S.turn!=='you'){ stopTurnTimer(); return; }
-  if(!questionOpen() && (busy || S._settings || S.viewPile || S._bossReveal)){ paintTimer(); return; }   // pause during pickers / menus / boss reveal -- never during a question
+  if(!questionOpen() && (busy || S._settings || S.viewPile || S._bossReveal || S._curseUp)){ paintTimer(); return; }   // pause during pickers / menus / boss reveal -- never during a question
   S._timeLeft--;
   paintTimer();
   if(S._timeLeft<=0){ stopTurnTimer();
@@ -7644,6 +7650,7 @@ function startTurn(){
     ['you','opp'].forEach(k=>{ const a=active(S[k]); if(a&&a.hp>0){ const _pz=applyDmg(a,20); if(_pz>0) pushLog(`Poison: ${a.name} loses ${_pz} HP.`);} });
     S.poison--; ['you','opp'].forEach(k=>checkKO(S[k],k));
   }
+  fpTurn(p);   /* fix_1e_passives */
   // Burn / Spill tick (lose 10 HP, once per round); expire this player's timed statuses (Hardcover, Laminate, Glue, Tear cost-up)
   // ticks once per round: only the player whose turn is starting
   { const _tk=S.turn; S[_tk].team.forEach(c=>{
@@ -7693,7 +7700,7 @@ function startTurn(){
   }
   p.team.forEach(c=>{ ['hardcover','laminate','glue','costUp','plotarmor','antiq'].forEach(s=>{ if(c.status[s]) delete c.status[s]; }); });
   p.team.forEach(c=>{ if(c.hp>0) c.turnsInPlay++; });
-  cmTurnPassives(p); cmCoinTriggers(p);
+  fpDawn(p); cmTurnPassives(p); cmCoinTriggers(p);
   p.team.forEach(c=>{ if(c.hp>0&&c.act>1&&c.passive&&c.passive.healTurn){ const _h=healChar(c,c.passive.healTurn); if(_h>0) pushLog(`${c.passive.name}: ${c.name} heals ${_h} HP.`); } });
   feOnField(p).forEach(c=>{ if(c.passive&&c.passive.profileToggle && !c.status.highlight && !c.status.laminate){ grant(c,'highlight'); pushLog(`${c.name} shifts profile — Highlighted this turn.`); } });
   // crit per-turn tracking
@@ -7823,7 +7830,7 @@ function tryPlayHandCard(idx,targetUid){
   const tgt=(targetUid && p.team.find(c=>c.uid===targetUid)) || active(p);
   if(!tgt || tgt.hp<=0){ toast('Choose a living character to charge.'); return; }
   if(S.arena && ARENA_RULES.firstAttachFree && p._arenaFirstFree && card.cat==='abc'){ p._arenaFirstFree=false; p.attachesLeft++; p.flags._freeNow=true; pushLog('Your first attach of the game is free \u2014 no question.'); attach('you',idx,true,tgt.uid); p.flags._freeNow=false; return; }
-  if((p.flags.feFree||0)>0 && card.cat==='abc' && p.flags.feFreeTo && tgt.uid===p.flags.feFreeTo){ p.flags.feFree--; p.flags.feFreeTo=null; p.attachesLeft++; p.flags._freeNow=true; pushLog('The Colossal Illusion \u2014 free attach.'); attach('you',idx,true,tgt.uid); p.flags._freeNow=false; return; }
+  if((p.flags.feFree||0)>0 && card.cat==='abc' && p.flags.feFreeTo && tgt.uid===p.flags.feFreeTo){ p.flags.feFree--; p.flags.feFreeTo=null; p.attachesLeft++; p.flags._freeNow=true; pushLog(((tgt.passive&&tgt.passive.name)||'First Edition')+' \u2014 free attach.'); attach('you',idx,true,tgt.uid); p.flags._freeNow=false; return; }
   if((p.flags.feFree||0)>0 && card.cat==='abc' && !p.flags.feFreeTo){ p.flags.feFree--; pushLog('1st Edition auto-attach — no trivia needed.'); attach('you',idx,true,tgt.uid); return; }
   if(S.settings.triviaOn && !p.flags.skipTrivia){ openTrivia(card,idx,tgt.uid); }
   else { if(p.flags.skipTrivia){ p.flags.skipTrivia=false; pushLog('Cliffnotes: trivia skipped.'); } attach('you',idx,true,tgt.uid); }
@@ -7853,7 +7860,7 @@ function attach(side,handIdx,correct,targetUid){
   if(correct){
     if(act.status.smudge){
       if(!act.status._smudgeHalf){ act.status._smudgeHalf=true; p.attachesLeft--; p.hand.splice(handIdx,1); p.discard.push(card); pushLog(`${act.name} is Smudged — one more correct answer is needed before an ABC will attach.`); render(); return; }
-      delete act.status.smudge; delete act.status._smudgeHalf; pushLog(`${act.name} clears the Smudge — the card attaches.`);
+      const _fpS=fpStaysSmudged(act); if(!_fpS) delete act.status.smudge; delete act.status._smudgeHalf; pushLog(_fpS?`${act.name} answers twice \u2014 the card attaches, but the Smudge stays.`:`${act.name} clears the Smudge — the card attaches.`);
     }
     p.hand.splice(handIdx,1);
     let pile=(card.type==='ATTACK'?act.atkCharge:act.blkCharge);
@@ -7992,7 +7999,7 @@ function playBookmark(side,idx){
   feOnField(P).forEach(c=>{ if(c.passive&&c.passive.bookmarkCap!=null) _bmCap=Math.min(_bmCap,c.passive.bookmarkCap); });
   { const _a=active(P); if(_a&&_a.fe&&_a.passive&&_a.passive.bookmarkCapActive!=null) _bmCap=Math.min(_bmCap,_a.passive.bookmarkCapActive); }
   { const _a2=active(P); if(_a2&&_a2.act>1&&_a2.passive&&_a2.passive.noBmWhileActive) _bmCap=0; }
-  if(_bmCap<=0){ if((P.flags.bmCount||0)>=0 && side==='you') toast('No Bookmarks while she holds the circle.'); return; }
+  if(_bmCap<=0){ if((P.flags.bmCount||0)>=0 && side==='you') toast('No Bookmarks while '+((active(P)||{}).name||'this character')+' is your Active.'); return; }
   if((P.flags.bmCount||0)>=_bmCap){ if(side==='you') toast('Up to '+_bmCap+' bookmark'+(_bmCap>1?'s':'')+' per turn.'); return; }
   const card=P.hand[idx], isYou=side==='you', act=active(P);
   /* the opponent's bookmark resolves at once and is invisible otherwise */
@@ -8007,11 +8014,11 @@ function playBookmark(side,idx){
     // ---- Deconstruction: a Bookmark that tries to skip a turn or stop damage ----
     { const _eff=String((card&&card.effect)||'').toLowerCase();
       if(['truce','ironcurtain','supercharge','deadline','finaldraft'].includes(_eff)){
-        const _foe=foeOf(side); if(_foe){ _foe.critEver=_foe.critEver||{}; _foe.critEver.oppBmBlocked=true; } } } const _eat=feOnField(P).find(c=>c.passive&&c.passive.onBookmarkHealTeam); if(_eat){ const amt=_eat.passive.onBookmarkHealTeam; let any=false; P.team.forEach(c=>{ if(c.hp>0&&c.hp<c.maxHp){ const b0=c.hp; c.hp=Math.min(c.maxHp,c.hp+amt); if(c.hp>b0){ fxHeal(sideOfChar(c),c.hp-b0); any=true; } } }); if(any) pushLog('Strength in Community — every ally heals '+amt+'.'); } };
+        const _foe=foeOf(side); if(_foe){ _foe.critEver=_foe.critEver||{}; _foe.critEver.oppBmBlocked=true; } } } const _eat=feOnField(P).find(c=>c.passive&&c.passive.onBookmarkHealTeam); if(_eat){ const amt=_eat.passive.onBookmarkHealTeam; let any=false; P.team.forEach(c=>{ if(c.hp>0&&c.hp<c.maxHp){ const b0=c.hp; fpMend(c,amt); if(c.hp>b0){ fxHeal(sideOfChar(c),c.hp-b0); any=true; } } }); if(any) pushLog('Strength in Community — every ally heals '+amt+'.'); } };
   switch(card.effect){
     case 'heal':{
       const living=P.team.filter(c=>c.hp>0);
-      const go=t=>{ if(t&&t.fe&&t.passive&&t.passive.immuneSelfBuff){ sideToast(side,`${t.name} cannot be healed.`); pushLog(`${t.name} refuses aid — Total Isolation.`); remove(); commit(); render(); return; } const before=t.hp; t.hp=t.maxHp; pushLog(`${who(P)} used First Aid Kit — ${t.name} restored to full.`); fxHeal(sideOfChar(t),t.hp-before); remove(); commit(); render(); };
+      const go=t=>{ if(t&&((t.fe&&t.passive&&t.passive.immuneSelfBuff)||fpNoHeal(t))){ sideToast(side,`${t.name} cannot be healed.`); pushLog(`${t.name} refuses aid — ${t.passive.name}.`); remove(); commit(); render(); return; } const before=t.hp; t.hp=t.maxHp; pushLog(`${who(P)} used First Aid Kit — ${t.name} restored to full.`); fxHeal(sideOfChar(t),t.hp-before); remove(); commit(); render(); };
       if(isYou && living.length>1) askPick('Heal which character?', living.map(c=>({label:`${c.name}  ${c.hp}/${c.maxHp}`,val:c.uid})), uid=>go(living.find(c=>c.uid===uid)));
       else { const t=living.sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; t?go(t):remove(); }
       return;
@@ -8361,7 +8368,7 @@ function playBookmark(side,idx){
     case 'loststacks':{ const F=foeOf(side); const bench=F.team.filter((c,ix)=>ix!==F.activeIdx&&c.hp>0); if(bench.length){ const b=bench[0]; const n=b.atkCharge.length+b.blkCharge.length; F.discard.push(...b.atkCharge.splice(0),...b.blkCharge.splice(0)); pushLog(`Lost in the Stacks: ${b.name} loses ${n} charged ABC.`); } else pushLog('Lost in the Stacks: no benched enemy character.'); remove(); break; }
     case 'deadline':{ ['you','opp'].forEach(k=>{ const pl=S[k]; pl.team.forEach(c=>{ if(c.atkCharge.length) pl.discard.push(...c.atkCharge.splice(0)); }); }); pushLog('Editorial Deadline: every charged Attack ABC is discarded; Block ABC remain.'); remove(); break; }
     case 'restoration':{ const m=active(P); let a=0,b=0; for(let i=P.discard.length-1;i>=0&&(a<2||b<2);i--){ const c=P.discard[i]; if(c.cat!=='abc') continue; if(c.type==='ATTACK'&&a<2){ m.atkCharge.push(P.discard.splice(i,1)[0]); a++; } else if(c.type==='BLOCK'&&b<2){ m.blkCharge.push(P.discard.splice(i,1)[0]); b++; } } pushLog(`Library Restoration: ${m.name} regains ${a} Attack and ${b} Block ABC.`); remove(); break; }
-    case 'completerewrite':{ const m=active(P); clearAllStatus(m); if(m.atkCharge.length||m.blkCharge.length) P.discard.push(...m.atkCharge.splice(0),...m.blkCharge.splice(0)); const b0=m.hp; m.hp=Math.min(m.maxHp,m.hp+30); fxHeal(sideOfChar(m),m.hp-b0); for(let d=0;d<2;d++){ if(!P.deck.length&&P.discard.length)P.deck=shuffle(P.discard.splice(0)); if(P.deck.length)P.hand.push(P.deck.shift()); } pushLog(`Complete Rewrite: ${m.name} is fully reset, heals 30 (${m.hp}/${m.maxHp}), and you draw 2.`); remove(); break; }
+    case 'completerewrite':{ const m=active(P); clearAllStatus(m); if(m.atkCharge.length||m.blkCharge.length) P.discard.push(...m.atkCharge.splice(0),...m.blkCharge.splice(0)); const b0=m.hp; fpMend(m,30); fxHeal(sideOfChar(m),m.hp-b0); for(let d=0;d<2;d++){ if(!P.deck.length&&P.discard.length)P.deck=shuffle(P.discard.splice(0)); if(P.deck.length)P.hand.push(P.deck.shift()); } pushLog(`Complete Rewrite: ${m.name} is fully reset, heals 30 (${m.hp}/${m.maxHp}), and you draw 2.`); remove(); break; }
     case 'maskingtape':{ let n=0; P.team.forEach(c=>{ if(c.hp>0){ if(c.status.tear){ delete c.status.tear; n++; } if(c.status.rip){ delete c.status.rip; n++; } } }); pushLog(n?`Masking Tape: cleared ${n} Tear/Rip effect${n>1?'s':''} from your team.`:`Masking Tape: no Tear or Rip on your team.`); remove(); break; }
     case 'roundrobin':{ const done=[]; ['you','opp'].forEach(k=>{ const pl=S[k]; const bi=pl.team.findIndex((c,ix)=>ix!==pl.activeIdx && c.hp>0); if(bi>=0){ doSwitch(pl,bi); done.push(`${who(pl)} \u2192 ${pl.team[pl.activeIdx].name}`); } }); pushLog(done.length?`Round Robin: front lines rotate \u2014 ${done.join('; ')}.`:`Round Robin: no benched characters to rotate in.`); remove(); break; }
     case 'porchstories':{
@@ -8380,7 +8387,7 @@ function playBookmark(side,idx){
     }
     case 'mucksurvival':{
       const living=P.team.filter(c=>c.hp>0);
-      const go=t=>{ ['burn','spill','tear'].forEach(k=>{ delete t.status[k]; }); delete t.status._spillLock; delete t.status.spillAmt; const b0=t.hp; t.hp=Math.min(t.maxHp,t.hp+30); fxHeal(sideOfChar(t),t.hp-b0); pushLog(`${who(P)} survives the muck — ${t.name} sheds Burn/Spill/Tear and heals 30 (${t.hp}/${t.maxHp}).`); remove(); commit(); render(); };
+      const go=t=>{ ['burn','spill','tear'].forEach(k=>{ delete t.status[k]; }); delete t.status._spillLock; delete t.status.spillAmt; const b0=t.hp; fpMend(t,30); fxHeal(sideOfChar(t),t.hp-b0); pushLog(`${who(P)} survives the muck — ${t.name} sheds Burn/Spill/Tear and heals 30 (${t.hp}/${t.maxHp}).`); remove(); commit(); render(); };
       if(isYou && living.length>1) askPick('Restore which character?', living.map(c=>({label:`${c.name}  ${c.hp}/${c.maxHp}`,val:c.uid})), uid=>go(living.find(c=>c.uid===uid)||act));
       else go(living.slice().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]||act);
       return;
@@ -8665,6 +8672,7 @@ function performAttack(side,abilKey){           // == beginAttack
   let condPierce=false, condInflict=null, condFoeDiscard=0;
   if(ab.koScale){ const n=(S[side].grave||[]).length; if(n){ dmg+=ab.koScale*n; pushLog(`${att.name}: +${ab.koScale*n} damage from ${n} fallen.`); } }
   if(ab.cond){ ab.cond.forEach(r=>{ if(condMatch(r,A,D,def)){ const t=r.then||{}; if(t.dmgSet!=null)dmg=t.dmgSet; if(t.dmgAdd)dmg+=t.dmgAdd; if(t.dmgMult)dmg=Math.round(dmg*t.dmgMult); if(t.pierce||(t.flags&&String(t.flags).toLowerCase().includes('pierce')))condPierce=true; if(t.inflict)condInflict=t.inflict; if(t.grant){ grant(att,t.grant); pushLog(`${att.name} gains ${statusName(t.grant)}.`); } if(t.foeDiscard)condFoeDiscard+=t.foeDiscard; if(r.log)pushLog(r.log); } }); }
+  dmg+=fpAtk(A,att,ab,def);   /* fix_1e_passives */
   // 1E passive & ability damage
   if(att.act>1&&att.passive){ const _P=att.passive;   /* Act passives (fix_act_passives) */
     if(_P.entryAtkAdd && (att.turnsInPlay||0)===0){ dmg+=_P.entryAtkAdd; pushLog(`${_P.name}: +${_P.entryAtkAdd} on the turn it evolves.`); }
@@ -8860,7 +8868,7 @@ function finishAttack(blocked,negated,forceNet){
   if(def.fe&&def.passive&&def.passive.nakedVuln&&def.blkCharge.length===0&&net>0){ net+=def.passive.nakedVuln; pushLog(`${def.name} is exposed (no Block ABC) — +${def.passive.nakedVuln} damage.`); }
   if(ab.sacrifice && hasCrit(dKey,'feminist') && !symbolsOff(side) && net>30){ net=30; pushLog('Feminist Lens caps the Sacrifice attack at 30.'); }
   if(D._teamShield && net>0){ const _r=Math.min(net,D._teamShield); net-=_r; pushLog(`${who(D)}'s allies stand together — ${_r} damage reduced.`); }
-  if(S.scrim && scrimHas('gradecurve') && S.opp && S.opp.team.indexOf(def)>=0 && net>def.hp && att.hp>0){ const over=net-def.hp, heal=Math.round(over/2); if(heal>0){ att.hp=Math.min(att.maxHp,att.hp+heal); pushLog('Grade Curve \u2014 overkill heals '+att.name+' +'+heal+'.'); } }
+  if(S.scrim && scrimHas('gradecurve') && S.opp && S.opp.team.indexOf(def)>=0 && net>def.hp && att.hp>0){ const over=net-def.hp, heal=Math.round(over/2); if(heal>0&&fpMend(att,heal)>0){ pushLog('Grade Curve \u2014 overkill heals '+att.name+' +'+heal+'.'); } }
   if(net>0 && blocked>0 && def.blk && def.blk.collateral){ const bench=D.team.filter((c,i)=>i!==D.activeIdx && c.hp>0); if(bench.length){ const bc=bench[rnd(bench.length)]; applyDmg(bc,net); pushLog(`Collateral Damage \u2014 ${net} overflow spills onto ${bc.name} backstage.`); net=0; if(bc.hp<=0) checkKO(D,dKey); } }
   if(att.act>1&&att.passive&&att.passive.dmgCap&&net>att.passive.dmgCap){ net=att.passive.dmgCap; pushLog(`${att.passive.name}: ${att.name} can deal at most ${net} in one attack.`); }
   S.lastAtk={ side:side, name:ab.n, dmg:dmg, inflict:[].concat(ab.inflict||[]).filter(Boolean) };   /* Plagiarism source */
@@ -11090,7 +11098,7 @@ scrimEventScreen=function(){
 function qdBossPage(){
   const R=ABC_QD.reveal, node=SCRIM.map.cols[R.c][R.r], B=SCRIM_BOSSES[node.boss]; if(!B) return '';
   const img=(window.ABC_BOSS_IMG||{})[node.boss], pos=(window.ABC_BOSS_IMGPOS||{})[node.boss]||'50% 30%';
-  let hp=B.hp; try{ hp=Math.round(B.hp*scrimActMul()); }catch(e){}
+  let hp=B.hp; try{ hp=fpBossHp(B); }catch(e){}
   /* the battle picks its curse when it starts (half the time the alternate; always the alternate in the Doctoral Program) */
   const curses=SCRIM.doctoral&&B.altName?[[B.altName,B.altText]]:[[B.shiftName,B.shiftText]].concat(B.altName?[[B.altName,B.altText]]:[]);
   const mv=function(m,ic){ return m?'<div class="qd-mv"><b>'+ic+' '+stEsc(m.n)+'</b> '+stEsc(m.t||'')+'</div>':''; };
@@ -13277,6 +13285,58 @@ function jbEdgar(c,t){ const hx=1112, hy=443, fx=JB.from[0], fy=JB.from[1]-92, d
   document.addEventListener('keydown',function(e){ const w=JB.win&&!jbOver()&&document.getElementById('jbWin'); if(e.key==='Escape'){ if(w) jbWinEnd(); else if(JB.on&&JB.sel&&!jbOver()&&!JB.then){ JB.sel=null; JB.talk=false; jbPaint(); } }
     else if(e.key==='Tab'&&w){ const L=[].slice.call(w.querySelectorAll('button,select')), i=L.indexOf(document.activeElement); if(e.shiftKey?i<=0:i===L.length-1){ e.preventDefault(); L[e.shiftKey?L.length-1:0].focus(); } } }); }
 if(typeof window!=='undefined') window.ABC_SHOP={ state:function(){ return { on:JB.on, view:JB.v, sel:JB.sel, act:BK.act, raf:!!BK.raf, wait:!!JB.then, win:JB.win, line:JB.line, seen:JB.seen }; }, play:function(k){ bkPlay(k); }, at:function(a,t,k){ if(BK.raf) cancelAnimationFrame(BK.raf); BK.raf=0; JB.pack=document.querySelector('.jb-i[data-pt="'+(k||'silver')+'"] img'); JB.from=[500,360]; BK.act=a; BK.t=t; bkDraw(16); }, left:jbLeft, room:jbRoom };
+/* fix_1e_passives */ /* ---- eight First Editions get the rules printed on them; the boss popup becomes a curse banner ----
+   Their passives were text only. Each now carries the engine's own flags where one existed (spillLock, noHeal, soloBonus and so on);
+   the four new flags (absentAtkAdd, noGrant, bareHighlight, freeAttachSelf) are read by the small functions below.
+   FP_ALL: false keeps two loose caveats as they were on every OTHER card that prints them. True holds those cards to their text too:
+   a "perpetually Smudged" card stays Smudged after an ABC attaches, and First Aid Kit and the like cannot heal a "never healed" card. */
+const FP_ALL=false;
+const FP_RULES={
+  romeo_1e:     { absentAtkAdd:{id:'juliet',dmg:20}, immuneSelfBuff:true, noHeal:true },
+  juliet_1e:    { bareHighlight:true, smudgeLock:true },
+  mercutio_1e:  { costMod:-1, spillLock:true },
+  tybalt_1e:    { statusDmgBonus:20, immuneSelfBuff:true, noHeal:true },
+  odysseus_1e:  { freeAttachSelf:true, bookmarkCapActive:0 },
+  athena_1e:    { benchStatusAura:'laminate', costMod:1 },
+  polyphemus_1e:{ soloBonus:20, takeAdd:10, noGrant:'highlight' },
+  scylla_1e:    { inflictAtkAdd:10, spillLock:true, noHeal:true } };
+(DATA.firsteds||[]).forEach(function(f){ if(f&&FP_RULES[f.id]&&f.passive) Object.assign(f.passive,FP_RULES[f.id]); });
+const fpMine=function(c){ return !!(c&&c.fe&&c.passive&&FP_RULES[c.id]); };
+function fpNoHeal(c){ return !!(c&&c.passive&&c.passive.noHeal&&(FP_ALL||fpMine(c))); }
+function fpStaysSmudged(c){ return !!(c&&c.status&&c.status._smudgeLock&&(FP_ALL||fpMine(c))); }
+/* a heal that does not go through healChar() */
+function fpMend(c,n){ return fpNoHeal(c)?healChar(c,n):(function(){ const b=c.hp; c.hp=Math.max(c.hp,Math.min(c.maxHp,c.hp+n)); return c.hp-b; })(); }
+/* start of a side's turn, before Burn and Spill are counted: permanent statuses come back if something lifted them */
+function fpTurn(P){
+  P.team.forEach(function(c){ if(!fpMine(c)||c.hp<=0) return; const r=c.passive, s=c.status=c.status||{};
+    if(r.spillLock){ s.spill=true; s._spillLock=true; } if(r.smudgeLock){ s.smudge=true; s._smudgeLock=true; }
+    if(r.noGrant) delete s[r.noGrant];
+    if(r.freeAttachSelf){ P.flags.feFree=(P.flags.feFree||0)+1; P.flags.feFreeTo=c.uid; pushLog(r.name+': one ABC may attach to '+c.name+' this turn, free of trivia.'); } }); }
+/* after the turn's own timed statuses (Hardcover, Laminate) have run out */
+function fpDawn(P){ P.team.forEach(function(c){ if(!fpMine(c)||c.hp<=0||!c.passive.bareHighlight) return; if(['highlight','laminate','hardcover','marginNotes'].some(function(k){ return c.status[k]; })) return; if(grant(c,'highlight')) pushLog(c.passive.name+': '+c.name+' is Highlighted.'); }); }
+/* damage these passives add to one attack */
+function fpAtk(A,att,ab,def){ let n=0; const r=att&&att.passive;
+  if(fpMine(att)){
+    if(r.noGrant) delete att.status[r.noGrant];
+    if(r.absentAtkAdd&&!A.team.some(function(t){ return t!==att&&t.hp>0&&(t.id===r.absentAtkAdd.id||(t.base&&t.base[1]===r.absentAtkAdd.id)); })){ n+=r.absentAtkAdd.dmg; pushLog(r.name+': +'+r.absentAtkAdd.dmg+' without Juliet.'); }
+    if(r.inflictAtkAdd&&(ab.inflict||ab.inflictChoice||ab.siphon||ab.inflictIfHas)){ n+=r.inflictAtkAdd; pushLog(r.name+': +'+r.inflictAtkAdd+' on an attack that afflicts.'); } }
+  if(fpMine(def)&&def.passive.takeAdd){ n+=def.passive.takeAdd; pushLog(def.passive.name+': '+def.name+' takes +'+def.passive.takeAdd+'.'); }
+  return n; }
+{ const g=grant; grant=function(t,k){ if(fpMine(t)&&t.passive.noGrant===k){ pushLog(t.name+' cannot be Highlighted.'); return false; } return g.apply(this,arguments); }; }
+
+/* ---- the curse banner: which of the boss's two curses was rolled ----
+   Sits over the middle of the table while the boss breaks out of its card. A tap or a few seconds sends it away; the turn clock waits for it. */
+const FPB={ el:null, tm:0, S:null };
+function fpCurseOff(){ clearTimeout(FPB.tm); if(FPB.el) FPB.el.remove(); FPB.el=null; if(FPB.S) FPB.S._curseUp=false; FPB.S=null; }
+function fpCurse(){ fpCurseOff(); const s=S&&S.scrim, b=s&&s.node&&SCRIM_BOSSES[s.node.boss]; if(!b||!s.shiftName) return;
+  const e=document.createElement('button'), quick=(function(){ try{ return abcSpeed()==='instant'; }catch(x){ return false; } })(); e.type='button'; e.id='abcCurse'; e.setAttribute('aria-live','polite');
+  e.innerHTML='<span><small></small><b></b><i></i></span>'; e.querySelector('small').textContent=b.name+'\u2019s curse'; e.querySelector('b').textContent=s.shiftName; e.querySelector('i').textContent=s.shiftText||'';
+  e.onclick=function(x){ x.stopPropagation(); fpCurseOff(); }; document.body.appendChild(e); FPB.el=e; FPB.S=S; S._curseUp=true;
+  FPB.tm=setTimeout(function(){ if(!FPB.el) return; FPB.el.classList.add('go'); FPB.tm=setTimeout(fpCurseOff,quick?0:320); },3200+Math.min(3600,String(s.shiftText||'').length*32)); }
+{ const draw=render; render=function(){ const r=draw.apply(this,arguments); if(FPB.el&&(FPB.S!==S||APP.screen!=='play'||S.over)) fpCurseOff(); return r; }; }
+/* the health the boss will really have, for the page before the fight */
+function fpBossHp(b){ let h=Math.max(10,Math.round(Math.round(b.hp*scrimActMul()*(SCRIM.doctoral?1.2:1.15))/10)*10); if(scrimHas('honorary')) h+=20; if(scrimHas('corneroffice')) h-=Math.round(h*0.25); return h; }
+if(typeof window!=='undefined') window.ABC_FP={ rules:FP_RULES, all:FP_ALL, banner:function(){ return FPB.el?FPB.el.textContent:''; }, bossHp:fpBossHp };
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
   return `<div class="title-screen menu-landing">
@@ -15824,7 +15884,7 @@ function afAnswer(choice){
   if(correct){
     if(act){
       const before=act.hp;
-      act.hp=Math.min(act.maxHp, act.hp+20);
+      fpMend(act,20);
       const healed=act.hp-before;
       if(!S.you.deck.length && S.you.discard.length) S.you.deck=shuffle(S.you.discard.splice(0));
       if(S.you.deck.length) S.you.hand.push(S.you.deck.shift());
@@ -17530,8 +17590,8 @@ function scrimStartBattle(node){
   APP.screen='play';
   pushLog(node.corrupted?('\ud83d\udc94 CORRUPTED ADAPTATION \u2014 O.T. & Desi block your path! Defeat them to claim the card.'):(node.superboss?('\u26a0 COMMENCEMENT \u2014 THE SENSORY OVER-LORD RISES!'):(node.boss?('\u26a0 ALGORITHM CORE \u2014 '+SCRIM_BOSSES[node.boss].name+'!'):(node.type==='elite'?('\ud83c\udf93 Thesis Defense \u2014 '+(S.scrim.shiftName||'an elite fight')+'!'):'\u2694 A Scrimmage begins.'))));
   if(S.scrim.ruleShift){ pushLog((node.boss?'Global Rule Shift \u2014 ':'Elite Rule \u2014 ')+S.scrim.shiftName+': '+S.scrim.shiftText); }
-  if(node.boss){ S._bossReveal=node.boss; if((META.bossSeen||[]).indexOf(node.boss)<0){ META.bossSeen.push(node.boss); metaSave(); } }
-  render(); dealOpening();
+  if(node.boss){ S._curseNew=true; if((META.bossSeen||[]).indexOf(node.boss)<0){ META.bossSeen.push(node.boss); metaSave(); } }
+  render(); if(S._curseNew){ S._curseNew=false; try{ fpCurse(); }catch(e){} } dealOpening();
 }
 
 /* ---- battle resolution back into the run ---- */
