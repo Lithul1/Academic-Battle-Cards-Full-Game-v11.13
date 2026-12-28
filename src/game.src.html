@@ -4712,6 +4712,8 @@ body:has(.jb) #audioCtl{bottom:auto;top:10px;left:auto;right:10px}
 #abcCurse :is(small,b,i){display:block}#abcCurse small{font:400 16px/1.2 'IM Fell English SC','IM Fell English',Georgia,serif;color:#e0b75c}#abcCurse b{font-weight:400;font-size:clamp(25px,6vw,33px);line-height:1.1;color:#ff9d8c;margin:1px 0 4px}#abcCurse i{font-style:normal}
 #abcCurse.go{opacity:0;transition:opacity .3s}#abcCurse:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @keyframes fpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.86)}}@media(prefers-reduced-motion:reduce){#abcCurse{animation:none}#abcCurse.go{transition:none}}body.calm-fx #abcCurse{animation:none}
+/* fix_boss_variants */ .qd-curse .bv-by{font-style:italic;font-weight:400;opacity:.8}
+.bst-art.bv-full,.bst-altart.bv-full{object-fit:contain!important;background:#e2d0aa}
 </style>
 </head>
 <body>
@@ -7744,7 +7746,7 @@ function doDraw(){
   let target=Math.max(S.settings.handMin, p.hand.length+1);  // normal +1, floored to handMin
   if(S.scrim && S.scrim.ruleShift==='sandroid' && me()===p) target+=2;  // Infinite Scroll
   if(S.scrim && S.scrim.ruleShift==='e_popquiz' && me()===p) target=Math.max(1,target-1);  // Pop Quiz
-  if(S.scrim && SCRIM.kit==='drama' && me()===p && (S._youTurns||0)<=2) target+=1;  // The Play's the Thing
+  if(S.scrim && SCRIM.kit==='drama' && p===S.you && (S._youTurns||0)<=2) target+=1;  // The Play's the Thing
   target+=sdDraw(p);   /* fix_scrim_difficulty */
   let drawn=0;
   while(p.hand.length<target){
@@ -11696,7 +11698,7 @@ function abcInkRig(cv, A){
     if(!alive&&!act){ X.setTransform(1,0,0,1,0,0); X.clearRect(0,0,cv.width,cv.height); parts=[]; return false; }
     const z=cv.width/VW; X.setTransform(1,0,0,1,0,0); X.clearRect(0,0,cv.width,cv.height); const jx=shake?(Math.random()-.5)*shake:0, jy=shake?(Math.random()-.5)*shake:0; shake=shake>.8?shake*.78:0; X.setTransform(z,0,0,z,(OX+jx)*z,(OY+jy)*z);
     const ent=act&&act.d.enter, body=p.al>.01;
-    if(body){ X.save(); boss(p); X.restore(); if(p.fl>.05){ X.globalCompositeOperation='source-atop'; X.fillStyle='rgba(255,252,240,'+(p.fl*.8)+')'; X.fillRect(-80,-70,VW,VH); X.globalCompositeOperation='source-over'; } }
+    if(body){ X.save(); boss(p); X.restore(); bvTint(id,X,0,now,p.al); if(p.fl>.05){ X.globalCompositeOperation='source-atop'; X.fillStyle='rgba(255,252,240,'+(p.fl*.8)+')'; X.fillRect(-80,-70,VW,VH); X.globalCompositeOperation='source-over'; } }
     /* everything behind the boss goes in underneath afterwards, so the hit flash only touches the boss */
     X.globalCompositeOperation='destination-over'; const bg=ent?clamp((t-1040)/320):(act&&act.d.end?1-clamp((t-act.d.len+(id==='overlord'?950:500))/500):1);
     if(bg>0){ X.globalAlpha=bg; if(tb.floor) put('floor'); put('shadow'); if(c.amb.length&&!(act&&act.d.end)) c.amb.forEach((a,i)=>{ const b=Math.sin(now/520+i*1.7); put(a[0],a[1]+b*3,a[2]+b*6,{r:b*.09,k:a[3]*bg}); }); X.save(); X.translate(320,320); X.scale(.6+.4*bg,.6+.4*bg); X.translate(-320,-320); put('blot'); X.restore(); X.globalAlpha=1; }
@@ -11704,7 +11706,7 @@ function abcInkRig(cv, A){
     if(ent) drawCard(t); if(act&&act.d.over) act.d.over(p,un);
     if(id==='overlord'&&!act&&ph>1&&now>nextSmoke){ nextSmoke=now+(ph===3?420:1100); if(ph===3) zap(2,320,220,190); spawn('smoke',320+R(-120,120),130+R(0,60),{vy:-R(40,70),kv:.9,life:1}); } else if(id!=='overlord'&&low&&!act&&now>nextSmoke){ nextSmoke=now+850; spawn('smoke',320+R(-60,60),180+R(0,60),{vy:-R(40,70),kv:.9,life:1}); }
     for(let i=parts.length-1;i>=0;i--){ const s=parts[i]; s.t+=dt; if(s.t>=s.life){ parts.splice(i,1); continue; } s.vy+=s.g*dt; s.x+=s.vx*dt; s.y+=s.vy*dt; s.r+=s.vr*dt; s.k+=s.kv*dt; X.globalAlpha=(s.al||1)*Math.min(1,(1-s.t/s.life)*2.4); put(s.n,s.x,s.y,{r:s.r,k:s.k}); } X.globalAlpha=1;
-    tick++; if(blink>0) blink--; else if(Math.random()<.018) blink=2; ms.push(performance.now()-q); if(ms.length>60) ms.shift(); return true; }
+    if(body&&!(ent&&t<1360)) bvTint(id,X,1,now,bg*p.al); tick++; if(blink>0) blink--; else if(Math.random()<.018) blink=2; ms.push(performance.now()-q); if(ms.length>60) ms.shift(); return true; }
   function loop(){ const now=clk(); raf=requestAnimationFrame(loop); const gap=(act||parts.length||shake)?40*Math.min(1,spd):82*Math.min(1,spd); if(now-last<gap) return; const dt=Math.min(.1,(now-last)/1000); last=now; const rn=performance.now(); fps.push(rn); while(fps.length&&rn-fps[0]>1000) fps.shift(); if(!frame(now,dt)){ cancelAnimationFrame(raf); raf=0; } }
   function wake(){ if(!raf&&!document.hidden){ last=clk()-41; raf=requestAnimationFrame(loop); } }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ cancelAnimationFrame(raf); raf=0; } else if(id) wake(); });
@@ -13390,6 +13392,161 @@ function sdTurn(){ if(!S||S.over||!S.scrim||S.turn!=='you') return; const a=acti
   statusKeys=function(c){ const o=keys.apply(this,arguments); if(sdTypecast(c)){ word(); o.unshift('typecast'); } return o; };
   statusHelpModal=function(){ word(); return help.apply(this,arguments); }; }
 if(typeof window!=='undefined') window.ABC_SD={ cfg:SD, level:function(){ return S?aiProfile().name:''; }, draw:function(){ return sdDraw(S.opp); }, lead:function(){ return S&&S._lead; }, typecast:function(){ return sdTypecast(active(S.you)); } };
+/* fix_boss_variants */ /* ---- three boss variants, and color for every alternate curse ----
+   Color means "this is the alternate". DyePad brings Read Receipts, Sinsta-Eels brings Sponsored Post, the Pintendo Witch brings Loot Box.
+   Each has its own name, card, move names and Bestiary page. Health, damage and rules are those of the boss it replaces.
+   The other four alternates keep their hand-drawn boss and gain a color effect drawn by code (bvTint).
+   One engine (bvRig) moves all three from six poses each. A sheet is decoded the first time that variant turns up.
+   If a sheet cannot be used, or hand-drawn bosses are switched off, the fight shows the variant's card instead. */
+const BV={
+  dyepad:{ boss:'dyefone', name:'DyePad', sub:'The Ink-Based Tablet', accent:'#6f8f2f', atk:'Notification Barrage', blk:'Silicone Shield', hit:690,
+    cel:{idle:[37,32,439,436,219,428],cast:[507,51,482,411,240,402],power:[1044,37,454,432,227,426],block:[34,591,420,390,210,382],low:[573,546,369,443,184,435],defeat:[1028,633,499,356,249,348]},
+    lore:'Somebody handed the Ink-Based Smartphone to a toddler and wrapped it in rubber. It cannot break and it cannot be ignored. It keeps the receipt for every wrong answer, and reads them all back to you in order.' },
+  sinstaeels:{ boss:'sinstaram', name:'Sinsta\u2013Eels', sub:'The Filtered Reel', accent:'#a5793a', atk:'Electric Tail Whip', blk:'Film Reel Guard', hit:730,
+    cel:{idle:[55,32,416,448,208,440],cast:[489,80,501,404,250,396],power:[1068,24,418,470,209,462],block:[53,564,404,411,202,403],low:[518,555,402,425,201,417],defeat:[970,717,551,257,275,249]},
+    lore:'When the Filtered Feed sold its last wall, it became the reel itself. The film never ends, only loops, and every few frames there is one that somebody paid for. The shock comes free.' },
+  witch:{ boss:'pintendo', name:'Pintendo Witch', sub:'The Micro-Transaction Machine', accent:'#67405d', atk:'Remote Hex', blk:'Warranty Ward', hit:600,
+    cel:{idle:[28,38,420,431,218,425],cast:[460,61,534,401,264,393],power:[1049,13,464,456,235,449],block:[51,558,394,415,197,407],low:[546,542,389,448,198,439],defeat:[1030,601,487,396,248,386]},
+    lore:'The Micro-Transaction Machine found that ambition sells better with a prophecy attached. Every box foretells something legendary. The witch heals on the odds, and the odds are printed very small.' }
+};
+const BV_ART={ dyepad:"data:image/webp;base64,__ABCASSET_1429__", sinstaeels:"data:image/webp;base64,__ABCASSET_1431__", witch:"data:image/webp;base64,__ABCASSET_1433__" };
+const BV_FACE={ dyepad:"data:image/webp;base64,__ABCASSET_1430__", sinstaeels:"data:image/webp;base64,__ABCASSET_1432__", witch:"data:image/webp;base64,__ABCASSET_1434__" };
+const BV_K=.75;   /* the sheets are stored at three quarters of the size the poses were measured at */
+const BV_OF={}; Object.keys(BV).forEach(function(k){ BV_OF[BV[k].boss]=k; });
+Object.assign(ABC_INK_ART,BV_ART);
+if(typeof window!=='undefined') Object.keys(BV).forEach(function(k){ if(window.ABC_BOSS_IMG_ALT) window.ABC_BOSS_IMG_ALT[BV[k].boss]=BV_FACE[k]; });
+
+/* ---- the engine: same calls as abcInkRig. The game owns health, turns and damage; this only paints. ---- */
+function bvRig(cv,art){
+  'use strict';
+  let X=cv.getContext('2d'); const VW=800, VH=790, BASE=610, CX=400, ink='#28201e', gold='#f1c35a', paper='#f6dfac', rose='#b66e6d', leaf='#bad48a', PI2=6.2832, sin=Math.sin, cos=Math.cos, max=Math.max;
+  const MOVES={enter:2350,attack:1050,strong:1750,block:900,hurt:560,crit:1050,defeat:1700,taunt:1000};
+  const clamp=function(n){ return n<0?0:n>1?1:n; }, lerp=function(a,b,t){ return a+(b-a)*t; }, ease=function(t){ t=1-clamp(t); return 1-t*t*t; }, ph=function(t,a,b){ return clamp((t-a)/(b-a)); };
+  let id=null, V=null, im=null, eel=false, pad=false, raf=0, last=0, clock=0, t=0, mode=null, sp=1, alive=false, low=false, dead=false, card=null, cb=null, shown=0;
+  const at=function(x,y,r,a,f){ X.save(); X.translate(x,y); X.rotate(r||0); X.globalAlpha*=a==null?1:a; f(); X.restore(); };
+  const inked=function(fill,w){ X.fillStyle=fill; X.fill(); X.strokeStyle=ink; X.lineWidth=w; X.stroke(); };
+  const rr=function(x,y,w,h,r){ X.beginPath(); X.moveTo(x+r,y); X.arcTo(x+w,y,x+w,y+h,r); X.arcTo(x+w,y+h,x,y+h,r); X.arcTo(x,y+h,x,y,r); X.arcTo(x,y,x+w,y,r); X.closePath(); };
+  function star(x,y,r,rot,col,a){ at(x,y,rot,a,function(){ X.beginPath(); for(let i=0;i<8;i++){ const q=-Math.PI/2+i*Math.PI/4, l=i%2?r*.28:r; X.lineTo(cos(q)*l,sin(q)*l); } X.closePath(); inked(col||gold,1.8); }); }
+  function coin(x,y,r,an,a){ at(x,y,0,a,function(){ X.scale(max(.22,Math.abs(cos(an))),1); X.beginPath(); X.arc(0,0,r,0,PI2); inked(gold,3); X.beginPath(); X.arc(0,0,r*.69,0,PI2); X.lineWidth=1.6; X.stroke(); star(0,0,r*.45,0,paper); }); }
+  function dust(x,y,r,a){ at(x,y,0,a,function(){ X.beginPath(); X.arc(-r*.5,0,r*.75,0,7); X.arc(r*.33,-r*.1,r,0,7); X.arc(r*.9,.1*r,r*.6,0,7); inked(paper,1.3); }); }
+  function arc(x,y,rx,ry,a1,a2,col,w,a){ if(rx<=0||ry<=0) return; X.save(); X.globalAlpha*=a==null?1:a; X.strokeStyle=col; X.lineWidth=w; X.lineCap='round'; X.beginPath(); X.ellipse(x,y,rx,ry,0,a1,a2); X.stroke(); X.restore(); }
+  function mail(x,y,w,rot,seal,a){ at(x,y,rot,a,function(){ const h=w*.66; rr(-w/2,-h/2,w,h,max(2,w*.045)); inked(paper,max(2,w*.055)); X.beginPath(); X.moveTo(-w/2,-h/2); X.lineTo(0,h*.08); X.lineTo(w/2,-h/2); X.moveTo(-w/2,h/2); X.lineTo(-w*.13,-h*.03); X.moveTo(w/2,h/2); X.lineTo(w*.13,-h*.03); X.stroke(); if(seal){ X.beginPath(); X.arc(0,h*.03,w*.11,0,7); inked('#ab584e',1.6); } }); }
+  function film(x,y,w,rot,a){ at(x,y,rot,a,function(){ const h=w*.6; X.fillStyle='#2b2722'; X.fillRect(-w/2,-h/2,w,h); X.fillStyle=paper; for(let i=0;i<3;i++){ X.fillRect(-w/2+3+i*w/3,-h*.25,w/3-5,h*.5); X.fillRect(-w/2+5+i*w/3,-h*.43,max(3,w/6),h*.12); X.fillRect(-w/2+5+i*w/3,h*.31,max(3,w/6),h*.12); } }); }
+  function zap(x1,y1,x2,y2,seed,w,a){ X.save(); X.globalAlpha*=a==null?1:a; X.lineJoin=X.lineCap='round'; X.beginPath(); X.moveTo(x1,y1); const dx=x2-x1, dy=y2-y1, l=Math.hypot(dx,dy)||1; for(let i=1;i<8;i++){ const f=i/8, o=sin(i*16.71+seed*3.2)*(12+Math.min(20,l*.04))*(i%2?1:-1); X.lineTo(x1+dx*f-dy/l*o,y1+dy*f+dx/l*o); } X.lineTo(x2,y2); [[w+4,ink],[w,gold],[max(1.5,w*.28),'#fff1c6']].forEach(function(q){ X.lineWidth=q[0]; X.strokeStyle=q[1]; X.stroke(); }); X.restore(); }
+  function hex(x1,y1,x2,y2,u,big){ if(u<0||u>1) return; const hx=lerp(x1,x2,u), hy=lerp(y1,y2,u)+sin(u*Math.PI)*(big?-75:-25), l=big?100:58, an=Math.atan2(y2-y1,x2-x1); X.save(); X.lineCap='round'; X.beginPath(); X.moveTo(hx-cos(an)*l,hy-sin(an)*l); X.lineTo(hx,hy); [[big?20:13,ink],[big?13:8,big?rose:gold],[3,paper]].forEach(function(q){ X.lineWidth=q[0]; X.strokeStyle=q[1]; X.stroke(); }); X.restore(); star(hx,hy,big?27:19,an,big?paper:gold); }
+  /* a ring of bits flying outward: 'star', or this variant's own litter (mail, film or coins) */
+  function burst(own,x,y,age,n,v,dur){ const u=age/dur; if(u<0||u>=1) return; for(let i=0;i<n;i++){ const an=i/n*PI2+.3, d=v*(.65+(i%4)*.12)*ease(u), xx=x+cos(an)*d, yy=y+sin(an)*d+92*u*u, a=Math.pow(1-u,.65), rot=an+u*(i%2?3:-3), r=(i%3+1)*4*(1-.45*u);
+    if(!own) star(xx,yy,r+3,rot,i%3?gold:paper,a); else if(id==='witch') coin(xx,yy,r+4,i+u*9,a); else if(i%3===0) star(xx,yy,8+i%3*2,rot,eel?gold:'#b9ce77',a); else if(eel) film(xx,yy,34+i%4*4,rot,a); else mail(xx,yy,34+i%4*4,rot,i%2===0,a); } }
+  function floor(a){ if(a<=0) return; X.save(); X.globalAlpha*=a; X.fillStyle='rgba(22,18,20,.30)'; X.beginPath(); X.ellipse(CX,BASE+3,eel?148:176,eel?14:17,0,0,7); X.fill(); X.restore(); }
+  function pose(k,o){ o=o||{}; const q=V.cel[k]||V.cel.idle, s=(o.s==null?1:o.s)*(eel&&k==='defeat'?.92:1); at(CX+(o.x||0),BASE+(o.y||0),o.r||0,o.a,function(){ X.scale(s*(o.sx==null?1:o.sx),s*(o.sy==null?1:o.sy)); X.drawImage(im,q[0]*BV_K,q[1]*BV_K,q[2]*BV_K,q[3]*BV_K,-q[4],-q[5],q[2],q[3]); }); }
+  /* the card it breaks out of */
+  const ED=[[-1,-1],[-.36,-1],[.31,-1],[1,-1],[1,-.24],[1,.43],[1,1],[.23,1],[-.38,1],[-1,1],[-1,.26],[-1,-.44]];
+  function cardAt(t){ if(!card) return; const w=300, h=420, cy=385;
+    if(t<1020){ const k=ph(t,280,900), s=1+sin(t/68)*k*.025; at(CX+sin(t/23)*k*7,cy,sin(t/33)*k*.035,1,function(){ X.scale(s,s); X.drawImage(card,-w/2,-h/2,w,h); X.lineWidth=3.2; X.strokeStyle=ink; X.lineJoin='round'; for(let i=0,n=Math.floor(ph(t,380,980)*12);i<n;i++){ const x=ED[i][0], y=ED[i][1]; X.beginPath(); X.moveTo(0,0); X.lineTo(x*w*.17+(i%2?7:-7),y*h*.18); X.lineTo(x*w*.32,y*h*.31+(i%2?9:-9)); X.lineTo(x*w/2,y*h/2); X.stroke(); } }); return; }
+    const u=ph(t,1020,1770); if(u>=1){ card=null; return; } for(let i=0;i<12;i++){ const a=ED[i], b=ED[(i+1)%12]; at(CX+(a[0]+b[0])*150*ease(u),cy+(a[1]+b[1])*115*u+220*u*u,(i%2?1:-1)*u*(.7+i*.13),Math.pow(1-u,.75),function(){ X.beginPath(); X.moveTo(0,0); X.lineTo(a[0]*w/2,a[1]*h/2); X.lineTo(b[0]*w/2,b[1]*h/2); X.closePath(); X.clip(); X.drawImage(card,-w/2,-h/2,w,h); }); } }
+  function guard(t){ const u=ph(t,90,240), out=1-ph(t,635,900), e=ease(u); if(!u||!out) return; const edge=function(col){ X.fill(); X.strokeStyle=ink; X.lineWidth=8; X.stroke(); X.strokeStyle=col; X.lineWidth=5; X.stroke(); };
+    at(CX,388,0,u*out,function(){
+      if(eel){ X.fillStyle='rgba(217,179,74,.1)'; X.beginPath(); X.ellipse(0,-5,180*e,184*e,-.15,0,7); edge(gold); arc(0,-5,159,165,.1+t/200,2.7+t/200,paper,5,.9); for(let i=0;i<6;i++){ const q=i*PI2/6+t/200; star(cos(q)*178,sin(q)*183-5,9,q,gold,.75); } }
+      else if(pad){ X.fillStyle='rgba(154,186,94,.15)'; rr(-181*e,-188*e,362*e+1,380*e+1,55*e); edge(leaf); rr(-169*e,-176*e,338*e+1,356*e+1,47*e); X.strokeStyle=paper; X.lineWidth=2; X.stroke(); star(-132,-137,16,0,paper); star(129,141,12,0,paper,.8); }
+      else { X.scale(.7+.3*e,.7+.3*e); X.translate(0,11); X.fillStyle='rgba(226,186,82,.13)'; X.beginPath(); X.moveTo(-178,-92); X.quadraticCurveTo(0,-180,178,-92); X.lineTo(151,47); X.quadraticCurveTo(112,133,0,183); X.quadraticCurveTo(-112,133,-151,47); X.closePath(); edge(gold); star(0,22,24,0,paper,.85); } }); }
+  function note(x,y,u,i,big){ if(u<0||u>1) return; mail(lerp(x,big?160+i*96:400,ease(u))+sin(u*3.14)*(i%2?48:-48),lerp(y,790,u*u)-sin(u*3.14)*32,(big?58:54)*(1+.3*u),u*(i%2?1.8:-1.5)+i*.2,true,Math.min(1,(1-u)*5)); }
+  function battery(x,y,a){ at(x,y,0,a,function(){ rr(-19,-10,38,20,3); inked(paper,3); X.fillStyle=ink; X.fillRect(20,-4,5,8); X.fillStyle='#ba5b50'; X.fillRect(-15,-6,8,12); }); }
+  const rest=function(){ return low?'low':'idle'; };
+  const DO={
+    idle:function(){ const f=sin(clock*(low?.0028:.004)); floor(1); pose(rest(),{y:eel?(low?2:-17)+f*(low?3:9):f*4+(low?4:0),r:f*(eel?.025:.013),sx:1-f*.009,sy:1+f*.014});
+      if(low){ if(eel) for(let i=0;i<2;i++){ const u=((clock+i*650)%1450)/1450; star(335+i*58+sin(u*8)*7,235-u*65,4+3*u,clock*.001,gold,(1-u)*.5); } else { if(pad) battery(400,165,.6+.22*sin(clock*.006)); for(let i=0;i<2;i++){ const u=((clock+i*650)%1400)/1400; dust((pad?492:355)+32*sin(u*4+i),(pad?265:220)-u*72,5+u*9,(1-u)*.36); } } } },
+    enter:function(t){ if(t<1020){ cardAt(t); const p=ph(t,450,1010); if(p){ if(eel) [[285,260,235,405],[512,260,575,403]].forEach(function(q,i){ zap(q[0],q[1],q[2],q[3],Math.floor(t/60)+i*8,2,p*.75); }); else if(pad){ mail(560+36*p,266-55*p,34,p*2,false,p); mail(245-35*p,490+40*p,32,-p*2,true,p); } else { star(560+30*p,266-50*p,10+8*p,p*3,gold,p); star(245-35*p,490+40*p,10+6*p,-p*3,paper,p); } } return; }
+      const u=ph(t,1020,1320), f=ph(t,1320,1570), b=ph(t,1570,1940), U=sin(u*Math.PI), F=sin(f*Math.PI); floor(ph(t,1100,1510)); pose(t<1460?'power':'idle',{s:lerp(.55,1.02,ease(u))-.02*ph(t,1940,2300),y:-84*sin(u*Math.PI/2)+(eel?63:88)*ease(f)-(eel?0:4)*ph(t,1940,2300)-12*sin(b*Math.PI),sy:1+.11*U-.15*F,sx:1-.06*U+.09*F}); cardAt(t); burst(1,400,385,t-1020,11,225,740); burst(0,400,606,t-1540,7,98,430); },
+    attack:function(t){ const w=ph(t,0,200), c=ph(t,200,450), b=ph(t,670,1050); let x=0; if(t<200) pose0(rest(),{x:x=20*ease(w),y:eel?-14*w:0,r:.06*w,sy:1+(eel?.07:-.06)*w}); else if(t<700) pose0('cast',{x:x=-40*ease(c),y:-9*sin(c*Math.PI)-(eel?9:0),r:-.042,sy:1+.04*sin(c*Math.PI)}); else pose0(rest(),{x:-18*(1-ease(b)),y:eel?-10:0,r:-.035*(1-b)});
+      if(eel){ if(t>=220&&t<505){ const p=ph(t,220,500); arc(245+x,523,45+12*p,45+12*p,0,PI2,gold,3,.8); star(245+x,523,14+12*p,clock/140,paper,.8); } if(t>=490&&t<800){ const u=ph(t,490,800), e=ease(u); zap(209,496,lerp(209,400,e),lerp(496,775,e),Math.floor(t/70),7,(1-u)*.95); star(lerp(209,400,e),lerp(496,775,e),20,0,paper,1-u); } }
+      else if(pad){ if(t>=240&&t<560){ const q=ph(t,240,560); arc(340+x,410,92,76,3.22,5.5,'#c8df8a',12*(1-q*q)+2,.7); } note(425,396,(t-445)/350,0); note(425,396,(t-510)/350,1); }
+      else { if(t>=120&&t<420){ star(144+x,409,9+15*c,clock/150,gold,.75); arc(150+x,407,33,19,.2,4.9,paper,4,.6); } hex(120,405,400,780,(t-360)/330); }
+      burst(0,400,752,t-(eel||pad?760:690),6,75,300); },
+    strong:function(t){ const w=ph(t,0,280), c=ph(t,280,850), b=ph(t,1200,1750); let x=0, y=0; if(t<280) pose0(rest(),{y:15*w,r:.06*w,sy:1-.09*w}); else if(!eel&&!pad&&t>=850&&t<1190) pose0('cast',{x:x=-52,y:y=-10,r:-.075,sx:1.04,sy:1.06}); else if(t<1190) pose0('power',{x:x=t<850?8*sin(c*13):14*sin((t-850)/37)*(1-ph(t,850,1190)),y:y=t<850?-26*ease(c):-11,r:.028*sin(c*10),sx:1+.04*c,sy:1+.055*c}); else pose0(rest(),{x:-18*(1-b),y:(eel?-10:5)*sin(b*Math.PI)});
+      const ch=t>=280&&t<850;
+      if(eel){ const lx=400+x, ly=395+y; if(ch){ for(let i=0;i<3;i++){ const z=(27+i*24)*(1+.32*c); arc(lx,ly,z,z,clock/350+i,clock/350+i+5.5,i?gold:paper,3.5,.6+.36*c); } for(let i=0;i<9;i++){ const q=clock/290+i*PI2/9, d=77+c*40; star(lx+cos(q)*d,ly+sin(q)*d,7+4*c,q,gold,.85); } } if(t>=830&&t<1320){ const p=ph(t,830,1320); for(let i=0;i<5;i++) if(t>850+i*36){ const u=ease(ph(t,850+i*36,1200+i*22)); zap(lx,ly,lerp(lx,185+i*108,u),lerp(ly,790,u),Math.floor(t/80)+i*3,10*(1-p)+3,(1-p)*.92); } star(lx,ly,60*(1-p)+18,clock*.002,paper,1-p); arc(lx,ly,40+280*ease(p),40+235*ease(p),0,7,gold,8*(1-p)+1,1-p); } }
+      else if(pad){ if(ch){ for(let i=0;i<7;i++){ const q=clock/330+i*PI2/7; mail(428+x+cos(q)*(140+26*c),355+y+sin(q)*125,35+13*c,q*.25,i%2===0,.85); } arc(428+x,355+y,157,137,clock/270,clock/270+4.8,'#b5cc74',5,.8); } if(t>=810&&t<1400){ const u=ph(t,810,1400); arc(400,420,70+310*ease(u),60+265*ease(u),0,7,leaf,9*(1-u)+1,(1-u)*.8); for(let i=0;i<6;i++) note(428+x,355+y,(t-850-i*55)/470,i,true); } }
+      else { if(ch){ for(let i=0;i<8;i++){ const q=clock/220+i*Math.PI/4, d=27+46*c; star(440+cos(q)*d,161+y+sin(q)*d*.8,6+8*c,q,i%2?gold:paper,.8); } star(440,161+y,20+28*c,clock/450,paper,.95); } if(t>=800&&t<1280){ const u=ph(t,800,1280); arc(390,390,60+310*ease(u),50+310*ease(u),0,7,rose,10*(1-u)+1,(1-u)*.83); burst(1,155,405,t-840,13,225,640); for(let i=0;i<5;i++) hex(140,405,260+i*70,790,(t-850-i*38)/390,true); } }
+      burst(0,400,745,t-1270,11,120,450); },
+    block:function(t){ const u=ph(t,0,128), b=ph(t,660,900), k=ease(u)*(1-b); pose0(t<65||t>780?rest():'block',{y:(eel?-8:14)*k,x:t>215&&t<400?9*sin((t-215)/24)*(1-ph(t,215,400)):0,sy:1-.075*k}); guard(t); burst(0,400,eel||pad?555:470,t-220,8,103,400); },
+    hurt:function(t,big){ const d=big?1050:560, h=sin(ph(t,0,110)*Math.PI/2), b=ph(t,110,d), k=h*(1-ease(b)), x=(big?46:25)*k; pose0(t<d*.75?'low':rest(),{x:x,y:-(big?27:16)*k,r:(big?.17:.09)*k,sy:1-.125*sin(b*Math.PI)}); burst(0,382+x,342,t,big?12:5,big?185:95,big?640:360);
+      if(big){ burst(1,395+x,348,t-80,10,180,690); if(eel&&t<420) zap(325+x,365,455+x,455,Math.floor(t/80),4,1-t/420); if(pad&&t>90&&t<810) at(435+x,379,0,(1-(t-90)/720)*.9,function(){ X.strokeStyle='#eee5bb'; X.lineWidth=3; X.beginPath(); for(let i=0;i<7;i++){ const q=i*PI2/7+.17, a=cos(q), s=sin(q); X.moveTo(0,0); X.lineTo(a*24+6*sin(i*2),s*24); X.lineTo(a*56,s*52+4); X.lineTo(a*82,s*70); } X.stroke(); }); } },
+    crit:function(t){ DO.hurt(t,true); },
+    defeat:function(t){ const u=ph(t,260,710), o=ph(t,1180,1700); floor(1-o); if(t<710) pose('low',{x:14*sin(t/57)*(1-u),y:(eel?33:24)*u,r:-.1*sin(t/102)+.22*u,sy:1-.18*u}); else pose('defeat',{y:10+7*sin(ph(t,710,870)*Math.PI),s:1-.035*ease(o),a:1-ease(o)});
+      burst(0,404,362,t-65,7,130,485); burst(1,400,505,t-715,10,188,675); if(pad&&t>770&&t<1200){ const q=ph(t,770,1200); battery(400,300-q*55,1-q*.5); } for(let i=0;i<4;i++){ const z=(t-1100-i*68)/520; if(z>=0&&z<=1) dust(310+i*50+10*sin(z*3.5),562-z*80,10+z*23,(1-z)*.65); } },
+    taunt:function(t){ pose0(t>190&&t<710?'power':rest(),{y:-20*sin(ph(t,100,900)*Math.PI),r:.029*sin(t/90)}); if(t>220&&t<650){ const o=1-ph(t,220,650); if(eel) star(400,335,15,clock/200,gold,o); else if(pad) mail(565,280-(1-o)*52,38,t/350,true,o); else burst(0,440,161,t-350,4,65,390); } }
+  };
+  function pose0(k,o){ floor(1); pose(k,o); }
+  function wipe(){ X.setTransform(1,0,0,1,0,0); X.clearRect(0,0,cv.width,cv.height); }
+  function paint(){ wipe(); if(!alive) return; const z=cv.width/VW; X.setTransform(z,0,0,z,0,0); DO[mode||'idle'](t); }
+  function loop(now){ raf=0; if(!alive||document.hidden){ last=0; return; }
+    const d=last?Math.min(100,now-last)*sp:0; last=now; clock+=d;
+    if(mode){ t+=d; if(t>=MOVES[mode]){ const was=mode, f=cb; mode=null; cb=null; card=null; if(was==='defeat'){ alive=false; dead=true; wipe(); } if(f) f(); } }
+    if(alive&&now-shown>=(mode?40:82)){ shown=now; paint(); }
+    if(alive&&!raf) raf=requestAnimationFrame(loop); }
+  function wake(){ if(!raf&&alive&&!document.hidden){ last=0; raf=requestAnimationFrame(loop); } }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) wake(); });
+  const hitOf=function(n){ return n==='attack'?V.hit:n==='strong'?1090:0; };
+  return { VW:VW, VH:VH, OX:80, OY:70,
+    play:function(n,done,from){ if(!V||!MOVES[n]||(dead&&n!=='enter')) return 0; if(n!=='enter') card=null; else { alive=true; dead=false; low=false; } mode=n; t=Math.max(0,Math.min(from||0,MOVES[n]-1)); cb=done||null; shown=0; wake(); return {len:MOVES[n],hit:hitOf(n)}; },
+    show:function(k,o){ id=k; V=BV[k]; im=art[k]; eel=k==='sinstaeels'; pad=k==='dyepad'; alive=true; dead=false; low=false; mode=null; cb=null; clock=0; card=o&&o.card||null; if(o&&o.enter) return this.play('enter',o.done); shown=0; paint(); wake(); },
+    low:function(v){ low=!!v; wake(); }, phase:function(n){ low=n===3; wake(); },
+    still:function(k){ const was=[id,V,im,eel,pad,X], q=document.createElement('canvas'); q.width=VW; q.height=VH; id=k; V=BV[k]; im=art[k]; eel=k==='sinstaeels'; pad=k==='dyepad'; X=q.getContext('2d'); try{ pose0('idle'); }finally{ X=was[5]; } id=was[0]; V=was[1]; im=was[2]; eel=was[3]; pad=was[4]; return q; },
+    lenOf:function(n){ return MOVES[n]||0; }, hitOf:hitOf, speed:function(v){ if(v>0) sp=v; return sp; }, busy:function(){ return !!mode; }, isDead:function(){ return dead; }, stats:function(){ return {fps:0,ms:0,parts:0}; }, mode:function(){ return mode; },
+    stop:function(){ cancelAnimationFrame(raf); raf=0; alive=false; dead=false; mode=null; cb=null; card=null; wipe(); } };
+}
+/* ---- one stage, two engines: whichever boss is asked for decides which one draws ---- */
+{ const make=abcInkRig; abcInkRig=function(cv,A){ const ink=make(cv,A); let v=null, now=ink, big=false, n=0;
+    const pick=function(k){ const r=BV[k]?(v=v||bvRig(cv,A.img)):ink; if(r!==now){ now.stop(); now=r; } return r; };
+    const nm=function(m){ return now===v&&m==='attack'&&(big||n%3===2)?'strong':m; };   /* its big move: on a crit or a K.O., and every third attack */
+    const o={ VW:ink.VW,VH:ink.VH,OX:ink.OX,OY:ink.OY, show:function(k,q){ n=0; big=false; return pick(k).show(k,q); }, still:function(k,q){ return (BV[k]?(v=v||bvRig(cv,A.img)):ink).still(k,q); },
+      play:function(m,cb,from){ const r=nm(m); if(m==='attack'){ n++; big=false; } return now.play(r,cb,from); }, hitOf:function(m){ return now.hitOf(nm(m)); }, lenOf:function(m){ return now.lenOf(nm(m)); }, big:function(){ big=true; }, kind:function(){ return now===v?'variant':'ink'; }, mode:function(){ return now===v?v.mode():null; } };
+    ['low','phase','speed','busy','isDead','stats'].forEach(function(f){ o[f]=function(a){ return now[f](a); }; });
+    o.stop=function(){ ink.stop(); if(v) v.stop(); }; return o; }; }
+function bvId(){ return S&&S.scrim&&S.scrim.variant&&BV[S.scrim.variant]?S.scrim.variant:null; }
+{ const id=abcInkId, load=abcInkLoad, ev=abcInkEvent, px=abcPxBossId;
+  abcInkId=function(){ const k=id.apply(this,arguments), v=k&&bvId(); return v&&BV[v].boss===k?v:k; };
+  abcInkLoad=function(k){ return k==='shared'&&!INK.st.shared&&bvId()?'ok':load.apply(this,arguments); };   /* a variant needs only its own sheet */
+  abcInkEvent=function(side,names){ if(side==='you'&&INK.rig&&INK.rig.big&&INK.rig.kind()==='variant'&&(names.indexOf('crit')>=0||names.indexOf('ko')>=0)) INK.rig.big(); return ev.apply(this,arguments); };
+  abcPxBossId=function(){ return bvId()?null:px.apply(this,arguments); }; }   /* there is no pixel version of a variant: without its sheet, the card itself is shown */
+
+/* ---- who it is ---- */
+function bvAs(v,fn){   /* run fn while the boss answers to the variant's name */
+  const V=BV[v], b=SCRIM_BOSSES[V.boss], I=window.ABC_BOSS_IMG||{}, P=window.ABC_BOSS_IMGPOS||{}, was=[b.name,b.sub,b.atk,b.blk,b.accent,I[V.boss],P[V.boss],BOSS_LORE[V.boss]];
+  b.name=V.name; b.sub=V.sub; b.accent=V.accent; b.atk=Object.assign({},b.atk,{n:V.atk}); b.blk=Object.assign({},b.blk,{n:V.blk}); I[V.boss]=BV_FACE[v]; P[V.boss]='50% 30%'; BOSS_LORE[V.boss]=V.lore;
+  try{ return fn(); }finally{ b.name=was[0]; b.sub=was[1]; b.atk=was[2]; b.blk=was[3]; b.accent=was[4]; I[V.boss]=was[5]; if(was[6]===undefined) delete P[V.boss]; else P[V.boss]=was[6]; BOSS_LORE[V.boss]=was[7]; } }
+function bvMark(key,v){ const L=META[key]=Array.isArray(META[key])?META[key]:[]; if(L.indexOf(v)<0){ L.push(v); metaSave(); } }
+function bvHas(key,v){ return Array.isArray(META[key])&&META[key].indexOf(v)>=0; }
+{ const shift=scrimApplyShift; scrimApplyShift=function(node){ const r=shift.apply(this,arguments); const b=node&&node.boss&&SCRIM_BOSSES[node.boss], v=b&&BV_OF[node.boss];
+    if(v&&S&&S.scrim&&S.scrim.ruleShift===b.altShift){ const c=active(S.opp), V=BV[v]; if(c&&c._boss){ S.scrim.variant=v; S.opp.name=V.name; c.name=V.name; c.sub=V.sub; c.accent=V.accent; c.img=BV_FACE[v]; c.imgpos='50% 30%'; if(c.atk) c.atk.n=V.atk; if(c.blk) c.blk.n=V.blk; bvMark('bvSeen',v); } }
+    return r; }; }
+{ const over=scrimOverModal; scrimOverModal=function(){ const v=bvId(), self=this, a=arguments; if(!v) return over.apply(self,a); if(!S.opp.team.some(function(c){ return c.hp>0; })) bvMark('bvKilled',v); return bvAs(v,function(){ return over.apply(self,a); }); }; }
+if(typeof fpCurse==='function'){ const cu=fpCurse; fpCurse=function(){ const v=bvId(); return v?bvAs(v,cu):cu(); }; }
+/* the page before the fight: in the Doctoral Program the alternate is certain, so it is shown as itself; otherwise its curse carries its name */
+{ const page=qdBossPage; qdBossPage=function(){ const R=ABC_QD.reveal, node=R&&SCRIM.map.cols[R.c][R.r], v=node&&BV_OF[node.boss]; if(!v) return page(); if(SCRIM.doctoral) return bvAs(v,page);
+    const b=SCRIM_BOSSES[node.boss], met=bvHas('bvSeen',v); return page().replace('<b>Curse \u00b7 '+stEsc(b.altName)+'</b>','<b>Curse \u00b7 '+stEsc(b.altName)+'</b> <span class="bv-by">brought by '+(met?stEsc(BV[v].name):'someone else')+'</span>'); }; }
+
+/* ---- the Bestiary: each variant has its own tile and page ---- */
+{ const card=bestiaryCard, list=scrimBestiary, cmd=handleScrim;
+  bestiaryCard=function(id){ const self=this, a=arguments, v=BV[id]?id:null; if(!v){ const h=card.apply(self,a), w=BV_OF[id]; return w&&typeof h==='string'?h.replace('Alternate Form \u2014 '+SCRIM_BOSSES[id].altName,'Variant \u2014 '+BV[w].name).replace('class="bst-altart"','class="bst-altart bv-full"'):h; }
+    const b=SCRIM_BOSSES[BV[v].boss], K=META.bossKilled, A=META.bossAltSeen, sn=b.shiftName, st=b.shiftText; META.bossKilled=bvHas('bvKilled',v)?[BV[v].boss]:[]; META.bossAltSeen=[]; b.shiftName=b.altName; b.shiftText=b.altText;
+    try{ return bvAs(v,function(){ return card.call(self,BV[v].boss); }).replace('class="bst-art"','class="bst-art bv-full"').replace('Algorithm Core','Variant of '+SCRIM_BOSSES[BV[v].boss].name.replace(BV[v].name,'')); }finally{ META.bossKilled=K; META.bossAltSeen=A; b.shiftName=sn; b.shiftText=st; } };
+  scrimBestiary=function(){ const h=list.apply(this,arguments), ks=Object.keys(BV), t=ks.map(function(v){ if(!bvHas('bvSeen',v)) return '<div class="bst-tile locked"><span class="bst-face">?</span><span class="bst-nm">???</span></div>';
+      return '<button class="bst-tile '+(bvHas('bvKilled',v)?'killed':'seen')+'" data-scrim="bestiary:'+v+'" title="'+BV[v].name+'"><img class="bst-thumb" src="'+BV_FACE[v]+'" alt=""><span class="bst-nm">'+BV[v].name+'</span></button>'; }).join('');
+    const i=Math.max(h.lastIndexOf('<div class="bst-tile locked sol">'),h.lastIndexOf('<button class="bst-tile sol')); return (i<0?h:h.slice(0,i)+t+h.slice(i)).replace(' alt-forms',' alt-forms \u00b7 '+ks.filter(function(v){ return bvHas('bvSeen',v); }).length+'/'+ks.length+' variants'); };
+  handleScrim=function(c){ const p=String(c||'').split(':'); if(p[0]==='bestiary'&&BV[p[1]]){ if(bvHas('bvSeen',p[1])) showPreview(bestiaryCard(p[1])); return; } return cmd.apply(this,arguments); }; }
+
+/* ---- color for the other four alternates. Called from inside abcInkRig: step 0 right after the boss is drawn (colors only the boss), step 1 on top ---- */
+function bvTint(id,X,step,now,al){ const s=S&&S.scrim, b=SCRIM_BOSSES[id]; if(!s||!b||BV_OF[id]||s.ruleShift!==b.altShift||al<=.05) return; const T={sandroid:['214,150,52',.34],claystation:['64,158,150',.32],hexbox:['200,44,40',.3],sicsoc:['36,140,146',.32]}[id]; if(!T) return;
+  X.save();
+  if(!step){ X.globalCompositeOperation='source-atop'; X.fillStyle='rgba('+T[0]+','+T[1]*al+')'; X.fillRect(-80,-70,800,790); }
+  else { const t=now/1000, col=function(a){ return 'rgba('+T[0]+','+a+')'; }; X.globalAlpha=al; X.lineCap='round';
+    if(id==='sandroid') for(let i=0;i<13;i++){ const u=(t*(.22+(i%4)*.06)+i*.37)%1, y=120+(i*83)%410+Math.sin(u*6+i)*16, x=-70+u*560, l=26+(i%3)*18, a=Math.sin(u*Math.PI); [[7,'rgba(40,32,30,'+a*.8+')'],[4,'rgba(240,186,92,'+a+')']].forEach(function(q){ X.lineWidth=q[0]; X.strokeStyle=q[1]; X.beginPath(); X.moveTo(x,y); X.quadraticCurveTo(x+l/2,y-9,x+l,y); X.stroke(); }); }
+    else if(id==='claystation'){ const k=Math.floor(t*12)%17, cv=X.canvas, z=cv.width/800; if(k<3){ X.setTransform(1,0,0,1,0,0); for(let i=0;i<3;i++){ const y=(180+((k*67+i*131)%330))*z, h=(16+i*9)*z, d=(i%2?-1:1)*(16+k*9)*z; X.drawImage(cv,0,y,cv.width,h,d,y,cv.width,h); X.fillStyle=col(.4); X.fillRect(190*z+d,y,420*z,3*z); } } else for(let i=0;i<3;i++){ X.fillStyle=(k+i)%4?col(.9):'#28201e'; X.fillRect(520+i*18,96,13,13); } }
+    else if(id==='hexbox'){ const p=.55+.45*Math.sin(t*4); X.lineCap='butt'; for(let i=0;i<4;i++){ const on=i!==1, a0=i*Math.PI/2-Math.PI/2+.07, a1=a0+Math.PI/2-.14; [[17,'#28201e'],[10,on?'rgba('+Math.round(150+90*p)+',42,38,1)':'#5c5048']].forEach(function(q){ X.lineWidth=q[0]; X.strokeStyle=q[1]; X.beginPath(); X.arc(566,112,38,a0+(q[0]>12?-.04:0),a1+(q[0]>12?.04:0)); X.stroke(); }); } }
+    else for(let i=0;i<6;i++){ const u=(t*(i<4?.16:.32)+(i<4?i/4:i/2))%1, x=i<4?68:566, y=i<4?560-u*500:285-u*250, a=Math.min(1,Math.sin(u*Math.PI)*1.6); X.globalAlpha=al*a; X.save(); X.translate(x,y); X.rotate((i%2?1:-1)*.06); X.fillStyle='#f6dfac'; X.strokeStyle='#28201e'; X.lineWidth=4; X.fillRect(-30,-22,60,44); X.strokeRect(-30,-22,60,44); X.fillStyle=col(1); X.fillRect(-22,-14,20,20); X.fillRect(4,-14,18,5); X.fillRect(4,-4,18,5); X.fillRect(-22,11,44,4); X.restore(); } }
+  X.restore(); }
+if(typeof window!=='undefined') window.ABC_BV={ BV:BV, id:bvId, face:BV_FACE, kind:function(){ return INK.rig&&INK.rig.kind?INK.rig.kind():null; }, mode:function(){ return INK.rig&&INK.rig.mode?INK.rig.mode():null; }, play:function(n,f){ return INK.rig.play(n,null,f||0); }, rig:function(){ return INK.rig; } };
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
   return `<div class="title-screen menu-landing">
@@ -17641,7 +17798,7 @@ function scrimStartBattle(node){
         you, opp, log:[], scrim:{ node, ruleShift:null, shiftName:null, shiftText:null, eliteId:null, rosettaUsed:false } };
   scrimApplyShift(node);
   APP.screen='play';
-  pushLog(node.corrupted?('\ud83d\udc94 CORRUPTED ADAPTATION \u2014 O.T. & Desi block your path! Defeat them to claim the card.'):(node.superboss?('\u26a0 COMMENCEMENT \u2014 THE SENSORY OVER-LORD RISES!'):(node.boss?('\u26a0 ALGORITHM CORE \u2014 '+SCRIM_BOSSES[node.boss].name+'!'):(node.type==='elite'?('\ud83c\udf93 Thesis Defense \u2014 '+(S.scrim.shiftName||'an elite fight')+'!'):'\u2694 A Scrimmage begins.'))));
+  pushLog(node.corrupted?('\ud83d\udc94 CORRUPTED ADAPTATION \u2014 O.T. & Desi block your path! Defeat them to claim the card.'):(node.superboss?('\u26a0 COMMENCEMENT \u2014 THE SENSORY OVER-LORD RISES!'):(node.boss?('\u26a0 ALGORITHM CORE \u2014 '+S.opp.name+'!'):(node.type==='elite'?('\ud83c\udf93 Thesis Defense \u2014 '+(S.scrim.shiftName||'an elite fight')+'!'):'\u2694 A Scrimmage begins.'))));
   if(S.scrim.ruleShift){ pushLog((node.boss?'Global Rule Shift \u2014 ':'Elite Rule \u2014 ')+S.scrim.shiftName+': '+S.scrim.shiftText); }
   if(node.boss){ S._curseNew=true; if((META.bossSeen||[]).indexOf(node.boss)<0){ META.bossSeen.push(node.boss); metaSave(); } }
   render(); if(S._curseNew){ S._curseNew=false; try{ fpCurse(); }catch(e){} } dealOpening();
