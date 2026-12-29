@@ -8683,6 +8683,7 @@ function performAttack(side,abilKey){           // == beginAttack
   dmg+=fpAtk(A,att,ab,def);   /* fix_1e_passives */
   dmg+=sdHit(side,def);   /* fix_scrim_difficulty */
   dmg+=scHit(side,att);   /* fix_scrim_cast */
+  dmg+=ucHit(att,def);   /* fix_corrupted_ultras */
   // 1E passive & ability damage
   if(att.act>1&&att.passive){ const _P=att.passive;   /* Act passives (fix_act_passives) */
     if(_P.entryAtkAdd && (att.turnsInPlay||0)===0){ dmg+=_P.entryAtkAdd; pushLog(`${_P.name}: +${_P.entryAtkAdd} on the turn it evolves.`); }
@@ -8894,6 +8895,7 @@ function finishAttack(blocked,negated,forceNet){
   if(att.act>1&&att.passive&&att.passive.recoil&&att.hp>0){ const _rc=applyDmg(att,att.passive.recoil); if(_rc>0) pushLog(`${att.passive.name}: ${att.name} takes ${_rc} recoil.`); }
   if(def.act>1&&def.passive&&def.passive.retaliate&&att.hp>0){ const _rt=applyDmg(att,def.passive.retaliate); pushLog(`${def.passive.name}: ${att.name} takes ${_rt} for attacking ${def.name}.`);
     if(def.passive.retaliateSelf&&def.hp>0){ const _rs=applyDmg(def,def.passive.retaliateSelf); if(_rs>0) pushLog(`${def.name} loses ${_rs} HP.`); } }
+  ucAfter(side,att,def,ab);
   if(ab.sacrifice && !symbolsOff(side)){ const _sac=applyDmg(att,ab.sacrifice); if(_sac>0) pushLog(`${att.name} sacrifices ${_sac} HP.`); }
   if(ab.stripBlocks && def.blkCharge.length){ const n=def.blkCharge.length; D.discard.push(...def.blkCharge.splice(0)); pushLog(`Quick-Sand Crash buries ${def.name}'s defense — ${n} Block ABC lost.`); }
   if(!symbolsOff(side)){
@@ -9183,7 +9185,7 @@ function aiEngage(){
   setTimeout(()=>{
     if(!S||S.over){ busy=false; return; }
     if(p.flags.truce){ p.flags.truce=false; pushLog('Opponent is under Truce — attack skipped.'); endAiTurn(); }
-    else if(act.atkCharge.length>=act.atk.cost){ if(performAttack('opp','atk')===false){ pushLog('Opponent could not attack — passes.'); endAiTurn(); } }  // else finishAttack -> endAiTurn
+    else if(act.atk2?ucAiAtk(act):act.atkCharge.length>=act.atk.cost){ if(performAttack('opp',act.atk2?ucAiAtk(act):'atk')===false){ pushLog('Opponent could not attack — passes.'); endAiTurn(); } }  // else finishAttack -> endAiTurn
     else { pushLog('Opponent has no charged attack — passes.'); endAiTurn(); }
   },abcPace(500));   /* fix_gameplay_perf2 */
 }
@@ -12205,7 +12207,7 @@ function abcLibSets(id){
   const lk=deckLocked(id), src=lk?setName(id):'Faculty Lounge';
   mk('base','Base set',lk?'Your license comes with a starter kit. Packs hold the rest.':'Everything that comes with the book. All of it is ready to use.',(DATA.characters[id]||[]).map(function(c){ return it('ch:'+c.id,'ch',c.name,c,deckOwnCh(id,c.id),src+' packs, any tier'); })
     .concat((DATA.acts||[]).filter(function(a){ return a.deck===id; }).map(function(a){ return it('act:'+a.id,'act',a.name,a,!a.base||deckOwnCh(id,a.base[1])||!!firstedById(a.base[1]),'Unlocks with its character'); })),(DATA.abcs[id]||[]).map(function(a,i){ return {q:a.q,a:a.type==='ATTACK',p:a.power,own:deckOwnAb(id,i)}; }));
-  mk('fe','First Editions','One comes free with the book. Find the rest in '+src+' packs.',(DATA.firsteds||[]).filter(function(f){ return f.deck===id; }).map(function(f){ return it('fe:'+f.id,'fe',f.name,f,abcFeGot(f),(f.id==='otdesi_1e'?'Beat the Corrupted Adaptation in a Scrimmage, or ':'')+src+' packs, Silver and Gold',{free:abcFeFree(f)}); }));
+  mk('fe','First Editions','One comes free with the book. Find the rest in '+src+' packs.',(DATA.firsteds||[]).filter(function(f){ return f.deck===id; }).map(function(f){ return it('fe:'+f.id,'fe',f.name,f,abcFeGot(f),(f.tier==='ultra'?'Beat the Corrupted Adaptation in a Scrimmage, or ':'')+src+' packs, Silver and Gold',{free:abcFeFree(f)}); }));
   const k=abcStyleKey(id); if(k){ const s=abcLibSty(k), on=abcStylePref(id)===k;
     mk('sty',ABC_STYLES[k].name,'New art for cards you have. It changes the look, never the rules.',abcLibItems(k).map(function(o){ const own=s.own.indexOf(o.id)>=0; return it('sty:'+k+':'+o.id,o.g,o.name,o.def,own,ABC_STYLES[k].name+' packs, '+(o.r==='R'?'Silver and Gold':'any tier'),{o:o,rar:o.r,use:own&&on&&s.off.indexOf(o.id)<0}); })); }
   return out;
@@ -13644,6 +13646,64 @@ function scRedraft(){ if(busy||!scDraftOk()) return; const p=S.you, keep=p.hand.
   statusKeys=function(c){ const o=keys.apply(this,arguments); if(scUnd(c)&&S.you.team.indexOf(c)>=0){ word(); o.unshift('understudy'); } return o; };
   statusHelpModal=function(){ word(); return help.apply(this,arguments); }; }
 if(typeof window!=='undefined') window.ABC_SC={ cfg:SC, book:scBook, redraft:scRedraft, draftBtn:scDraftBtn, attackers:function(){ return Object.keys(S._scAtk||{}).length; } };
+/* fix_corrupted_ultras */ /* ---- six Corrupted Adaptations instead of one ----
+   A Corrupted node picks an Ultra you do not own yet. Beat it and the card joins your Library and this run. One such node a run at most.
+   Numbers are in UC. passive.ult holds rules that the engine only had for evolved cards. The enemy can now use a second attack, if its card has one. */
+const UC={ chance:.15, hp:80, hpAct:15 };
+const UC_IMG={dorothy_c:"data:image/webp;base64,__ABCASSET_1443__", dorothy_p:"data:image/webp;base64,__ABCASSET_1444__", gads_c:"data:image/webp;base64,__ABCASSET_1445__", gads_p:"data:image/webp;base64,__ABCASSET_1446__", jane_c:"data:image/webp;base64,__ABCASSET_1447__", jane_p:"data:image/webp;base64,__ABCASSET_1448__", desi_c:"data:image/webp;base64,__ABCASSET_1449__", desi_p:"data:image/webp;base64,__ABCASSET_1450__", romi_c:"data:image/webp;base64,__ABCASSET_1451__", romi_p:"data:image/webp;base64,__ABCASSET_1452__", bride_c:"data:image/webp;base64,__ABCASSET_1453__", bride_p:"data:image/webp;base64,__ABCASSET_1454__"};
+DATA.firsteds.push(
+  { id:'romijulian_1e', name:'Romi & Julian (Ultra)', deck:'romeojuliet', hp:80, archetype:'Inquisitor', accent:'#7E4A7A', img:UC_IMG.romi_p, fe:true, tier:'ultra', base:['romeojuliet','romeo'],
+    passive:{id:'devoteddeath',name:'Devoted Unto Death',text:'Whoever attacks this card takes 20 damage. Caveat: Romi & Julian lose 10 HP each time that happens.',ult:{retaliate:20,self:10}},
+    atk:{n:'Abyssal Hex',t:'\u201cThe great houses of the universe tell us \u2018no,\u2019 but they know not our love\u2026 or power.\u201d Inflict \ud83e\udea2 Tear.',cost:2,dmg:30,inflict:'tear',label:'30/2'},
+    atk2:{n:'Subjectors Bite',t:'\u201cThe dark nights on that asteroid with you were the brightest of my life.\u201d Heal 20 HP.',cost:3,dmg:40,heal:20,label:'40/3'},
+    blk:{n:'CapuTech Light Shield',t:'\u201cOur will is greater than your greed, and it will cost you.\u201d \ud83e\ude83 Riposte \u2014 while charged, attackers take 10.',cost:2,block:40,riposte:{dmg:10,mode:'hp'},label:'40/2'} },
+  { id:'jason_gadsbury_j_jameson_gat', name:'Jason Gadsbury / J. Jameson Gattington (Ultra)', short:'Jason Gadsbury', deck:'gatsby', hp:95, archetype:'Martyr', accent:'#4d6186', img:UC_IMG.gads_p, fe:true, tier:'ultra', base:['gatsby','gatsby'],
+    passive:{id:'accursed',name:'Accursed Power',text:'Attacks deal +20 while this card is below half health. Caveat: it can never be healed.',noHeal:true,ult:{lowAdd:20}},
+    atk:{n:'Green Envy of Death',t:'\u201cPlease, run, I don\u2019t want to hurt you\u2026 but I will.\u201d Costs 20 of your own HP.',cost:3,dmg:70,sacrifice:20,label:'70/3'},
+    atk2:{n:'Old Sport',t:'\u201cHA! You really thought that could kill me, old sport!?\u201d Discard a random card from hand to resolve.',cost:1,dmg:30,atkDiscardHand:1,label:'30/1'},
+    blk:{n:'Nightly Stroll',t:'\u201cIt isn\u2019t safe to go out at night\u2026 with me.\u201d',cost:1,block:20,label:'20/1'} },
+  { id:'the_bride_ultra', name:'The Bride (Ultra)', deck:'frankenstein', hp:120, archetype:'Zealot', accent:'#6d3350', img:UC_IMG.bride_p, fe:true, tier:'ultra', base:['frankenstein','creature'],
+    passive:{id:'costimmortal',name:'Cost of Immortality',text:'At the start of each of your turns this card gains \u2728 Highlight if it has none. Caveat: it is permanently \ud83e\udec6 Smudged \u2014 its ABCs need two correct answers.',smudgeLock:true,ult:{highlight:true}},
+    atk:{n:'Your Own Hands',t:'\u201cI\u2019ve taken many lives, yours is just another droplet in the glass.\u201d Add +5 damage per \u2694 and \u26ca card in your discard pile, to +40.',cost:3,dmg:20,pileScale:{counts:['atk','blk'],step:5,cap:40},label:'20+/3'},
+    atk2:{n:'Reckless Catwalk',t:'\u201cCareful, you\u2019re staring \u2014 you might miss what comes next!\u201d Costs 20 of your own HP.',cost:4,dmg:70,sacrifice:20,label:'70/4'},
+    blk:{n:'Cold Does Not Kill',t:'\u201cI was born in the cold cruelty of humanity\u2019s hubris.\u201d Clear \ud83d\udd25 Burn and \ud83e\udea2 Tear.',cost:2,block:30,blockType:'cleanse',blkCleanse:['burn','tear'],label:'30/2'} },
+  { id:'dorothy_and_toto_ultra', name:'Dorothy And Toto (Ultra)', deck:'oz', hp:125, archetype:'Warden', accent:'#8a6a1c', img:UC_IMG.dorothy_p, fe:true, tier:'ultra', base:['oz','dorothy'],
+    passive:{id:'yellowbrick',name:'Yellow Brick Blvd',text:'You may look at the top card of your deck at any time. Caveat: when this card is knocked out you discard 3 random cards.',peekOwnDeck:true,ult:{koDiscard:3}},
+    atk:{n:'Ruby Red-Bottoms',t:'\u201c\u2026I gotta keep them on till I get home. I made a promise.\u201d Gain \u2728 Highlight and Draw 1.',cost:2,dmg:30,selfStatus:'highlight',drawAfter:1,label:'30/2'},
+    atk2:{n:'Fetch Toto!',t:'\u201cGet \u2019em, boy! Bring Mama back something nice!\u201d Draw 1.',cost:2,dmg:30,drawAfter:1,label:'30/2'},
+    blk:{n:'A 125th Surprise',t:'\u201cA little for me and nothin\u2019 for you. Y\u2019all don\u2019t know where I come from, do you?\u201d Draw 1.',cost:2,block:40,onBlockDraw:1,label:'40/2'} },
+  { id:'captain_jane_pirate_queen_ul', name:'Captain Jane, Pirate Queen (Ultra)', deck:'tewwg', hp:130, archetype:'Outlaw', accent:'#9c2f24', img:UC_IMG.jane_p, fe:true, tier:'ultra', base:['tewwg','janie'],
+    passive:{id:'queensgambit',name:'Queen\u2019s Gambit',text:'Attacks ignore \ud83d\udee1\ufe0f Laminate. Caveat: this card takes +10 damage from every attack.',ult:{pierceLam:true,takeAdd:10}},
+    atk:{n:'The Hurricane',t:'Half gods are worshipped in wine and flowers. Real gods require blood. Gains \ud83d\udde1\ufe0f Pierce.',cost:3,dmg:60,flags:['pierce'],pierceLaminate:true,label:'60/3'},
+    atk2:{n:'Flintlock Kiss',t:'\u201cI never wanted this for you TC, but I aim to do what needs doin.\u201d',cost:2,dmg:40,pierceLaminate:true,label:'40/2'},
+    blk:{n:'The Pear Tree',t:'No hour is ever eternity, but it has its right to weep. Prevent the next \ud83e\ude79 Glue.',cost:2,block:20,immuneNext:['glue'],label:'20/2'} });
+Object.assign(window.ABC_FULLART,{ otdesi_1e:UC_IMG.desi_c, romijulian_1e:UC_IMG.romi_c, jason_gadsbury_j_jameson_gat:UC_IMG.gads_c, the_bride_ultra:UC_IMG.bride_c, dorothy_and_toto_ultra:UC_IMG.dorothy_c, captain_jane_pirate_queen_ul:UC_IMG.jane_c });
+{ const d=DATA.firsteds.find(function(f){ return f.id==='otdesi_1e'; }); if(d) d.img=UC_IMG.desi_p; }
+function ucUltras(){ return DATA.firsteds.filter(function(f){ return f.tier==='ultra'; }); }
+function ucName(f){ return f.short||f.name.replace(/ \((?:1E|Ultra)\)$/,''); }
+/* on the board: the character's own name, without '(Ultra)', in letters that fit */
+function ucIs(c){ return !!(c&&c.fe&&(c._corrupted||ucUltras().some(function(f){ return f.id===c.id||f.name===c.name; }))); }
+function ucPlate(c){ if(!ucIs(c)) return c._boss?'\u26a0 ALGORITHM CORE':c.name; const f=ucUltras().find(function(x){ return x.name===c.name; }), n=f?ucName(f):c.name; return '<span class="uc-nm'+(n.length>16?' long':'')+'" style="font-size:'+(n.length>16?8.5:10)+'px;line-height:1.05;letter-spacing:.2px;white-space:normal;text-transform:none">'+n+'</span>'; }
+/* the Ultras this run can still meet */
+function ucLeft(){ return ucUltras().filter(function(f){ return (META.commanders||[]).indexOf(f.id)<0&&!(SCRIM.team||[]).some(function(t){ return t&&t.id===f.id; }); }).map(function(f){ return f.id; }); }
+function ucPickCard(){ const L=ucLeft(); return L.length?L[rnd(L.length)]:'otdesi_1e'; }
+function ucCard(node){ return firstedById(node&&node.corr)||firstedById('otdesi_1e'); }   /* a run saved before this patch has O.T. & Desi */
+function ucBoss(node){ const f=ucCard(node), nm=ucName(f), bc=makeChar({id:f.id+'_boss',name:nm,hp:f.hp+UC.hp+UC.hpAct*(Math.max(1,SCRIM.act||1)-1),accent:f.accent,img:f.img,tags:['villain'],atk:clone(f.atk),blk:clone(f.blk)},1.0);
+  bc.atk2=clone(f.atk2); bc.passive=clone(f.passive); bc.fe=true; bc._boss=true; bc._corrupted=true; bc.imgpos='50% 18%'; bc.sub='Corrupted Adaptation'; if(bc.passive.smudgeLock){ bc.status.smudge=true; bc.status._smudgeLock=true; }
+  return scrimPlayerShell(nm,f.deck,[bc],shuffle(buildRunDeck(scrimBossDeck({deck:f.deck})))); }
+function ucReward(){ const g=firstedById(SCRIM._corrWon)||firstedById('otdesi_1e'), art=window.ABC_FULLART[g.id]||''; return '<div class="scrim-wrap scrim-ink"><div class="scrim-panel"><div class="scrim-title">\ud83d\udc94 Adaptation Purged!</div><p class="scrim-intro-copy">You bested the Corrupted Adaptation \u2014 the ultra-rare commander <b>'+ucName(g)+'</b> joins your Library and this run\u2019s roster.</p>'+(art?'<div class="cr-fullart"><img src="'+art+'" alt="'+ucName(g)+' card"></div>':'')+'<div class="scrim-menu"><button class="bigbtn go" data-scrim="corruptedcont">Continue the run \u203a</button></div></div></div>'; }
+/* rules */
+function ucRule(c){ return c&&c.fe&&c.passive&&c.passive.ult||null; }
+function ucHit(att,def){ let n=0; const a=ucRule(att), d=ucRule(def); if(a&&a.lowAdd&&att.hp>0&&att.hp<att.maxHp/2){ n+=a.lowAdd; pushLog(att.passive.name+': +'+a.lowAdd+' damage below half health.'); } if(d&&d.takeAdd){ n+=d.takeAdd; pushLog(def.passive.name+': '+def.name+' takes +'+d.takeAdd+'.'); } return n; }
+function ucAfter(side,att,def,ab){ const d=ucRule(def);
+  if(d&&d.retaliate&&att.hp>0){ const r=applyDmg(att,d.retaliate); pushLog(def.passive.name+': '+att.name+' takes '+r+' for attacking '+def.name+'.'); if(d.self&&def.hp>0){ const s=applyDmg(def,d.self); if(s>0) pushLog(def.name+' loses '+s+' HP.'); } }
+  if(ab.atkDiscardHand){ const p=S[side]; let k=0; for(;k<ab.atkDiscardHand&&p.hand.length;k++) p.discard.push(p.hand.splice(rnd(p.hand.length),1)[0]); if(k) pushLog(att.name+' discards '+k+' random card'+(k>1?'s':'')+' from hand.'); } }
+{ const st=startTurn; startTurn=function(){ const r=st.apply(this,arguments); if(S&&!S.over){ let ch=false; me().team.forEach(function(c){ const u=ucRule(c); if(u&&u.highlight&&c.hp>0&&c.status&&!c.status.highlight){ c.status.highlight=true; ch=true; pushLog(c.passive.name+': '+c.name+' gains Highlight.'); } }); if(ch) render(); } return r; }; }
+{ const ck=checkKO; checkKO=function(p,side){ const a=p&&active(p), u=ucRule(a), had=!!a&&p.grave.includes(a), r=ck.apply(this,arguments); if(u&&u.koDiscard&&!had&&a.hp<=0&&p.grave.includes(a)&&p.hand.length){ let k=0; for(;k<u.koDiscard&&p.hand.length;k++) p.discard.push(p.hand.splice(rnd(p.hand.length),1)[0]); pushLog(a.passive.name+': '+who(p)+' discards '+k+' random card'+(k>1?'s':'')+'.'); render(); } return r; }; }
+/* which attack the enemy uses: the hardest hit it has charged for, but never one that would knock itself out */
+function ucAiAtk(c){ if(!c||!c.atk) return null; const n=c.atkCharge.length, L=['atk','atk2'].filter(function(k){ const a=c[k]; return a&&n>=a.cost&&(!c.atk2||!a.sacrifice||a.sacrifice<c.hp); }); if(!L.length) return null; if(L.length===2&&c.atk.dmg===c.atk2.dmg) return L[rnd(2)]; return L.sort(function(a,b){ return c[b].dmg-c[a].dmg; })[0]; }
+if(typeof window!=='undefined') window.ABC_UC={ cfg:UC, left:ucLeft, ultras:ucUltras, aiAtk:ucAiAtk, boss:ucBoss };
+scrimCorruptedRewardScreen=ucReward;
 function menuScreen(){
   try{ if(typeof abcMbMenu==='function') return abcMbMenu(); }catch(e){}   /* fix_menu_book */
   return `<div class="title-screen menu-landing">
@@ -14310,8 +14370,8 @@ function charTile(p,side){
     : `<span class="mono">${initials(ch.name)}</span>`;
   return `<div class="char ${side} ${dead?'dead':''}${ch.fe?' fe':''}${ch.act>1?' act'+ch.act:''}${ch._evoFx?' evo-in':''}${ch._boss?' boss':''}${ch._big?' sol-big':''}${abcPfCls(ch)}${side==='you'&&ch.hp>0?' drop-zone':''}" data-deck="${p.setKey||''}" style="--accent:${ch.accent}${abcPfSty(ch)}"${side==='you'?` data-drop="1" data-charuid="${ch.uid}"`:''}>
     ${sbub}
-    <div class="pc-plate"><span class="pc-name">${ch._boss?'\u26a0 ALGORITHM CORE':ch.name}</span><span class="pc-hp"><u style="width:${_op}%"></u><i style="width:${pct}%"></i><b>${ch.hp}/${ch.maxHp}</b></span></div>
-    <div class="pc-art">${actArt(ch)}${port}${ch.fe?`<span class="fe-badge" title="1st Edition \u2014 ${((ch.passive&&ch.passive.name)||'').replace(/"/g,'&quot;')}">1ST ED</span>`:''}<button class="pc-flip" data-benchinfo="${side}:${ch.uid}" title="Ability details">i</button></div>
+    <div class="pc-plate"><span class="pc-name">${ucPlate(ch)}</span><span class="pc-hp"><u style="width:${_op}%"></u><i style="width:${pct}%"></i><b>${ch.hp}/${ch.maxHp}</b></span></div>
+    <div class="pc-art">${actArt(ch)}${port}${ch.fe&&!ucIs(ch)?`<span class="fe-badge" title="1st Edition \u2014 ${((ch.passive&&ch.passive.name)||'').replace(/"/g,'&quot;')}">1ST ED</span>`:''}<button class="pc-flip" data-benchinfo="${side}:${ch.uid}" title="Ability details">i</button></div>
     ${abcPfStrip(ch)}   <!-- fix_cardface_evolve -->
     <div class="pips">${chargePips(ch)}</div>
     <div class="pc-moves">
@@ -16777,7 +16837,7 @@ function buildFePreview(f){ if(!f) return '';
     const lore=(f.id==='otdesi_1e')?OTDESI_LORE:'';
     return `<div class="pv-card pvchar fe fullart-pv" data-deck="${f.deck||''}" style="--accent:${f.accent}">
       <div class="fa-card"><img src="${full}" alt="${f.name}"></div>
-      <div class="pv-name">${f.name} <span class="fe-badge">1ST ED</span> <span class="fa-tier">\u2605 ULTRA-RARE</span></div>
+      <div class="pv-name">${f.name} <span class="fa-tier">\u2605 ULTRA-RARE</span></div>
       <div class="pv-hp">\u2764 ${f.hp} HP \u00b7 ${f.deck?setName(f.deck):'no deck yet'}</div> ${archChip(f,true)}
       <div class="pv-sec"><span>Passive \u2014 ${f.passive.name}</span>${f.passive.text}</div>
       ${mvf(f.atk,'atk')}${mvf(f.atk2,'atk')}${mvf(f.blk,'blk')}
@@ -17779,9 +17839,9 @@ function scrimGenMap(act){
   if(scrimHas('syllabus')){ const mid=[]; for(let c=1;c<cols.length-1;c++) cols[c].forEach(n=>{ if(n.type!=='archives'&&n.type!=='boss') mid.push(n); }); if(mid.length) mid[rnd(mid.length)].type='archives'; }
   try{
     var _forceCorr=(typeof window!=='undefined'&&window.ABC_DEBUG&&window.ABC_DEBUG.forceCorrupted);
-    if(!SCRIM.doctoral && !SCRIM._corruptedSpawned && (_forceCorr || ((META.commanders||[]).indexOf('otdesi_1e')<0 && !(SCRIM.team||[]).some(t=>t&&t.id==='otdesi_1e') && Math.random()<0.10))){
+    if(!SCRIM.doctoral && !SCRIM._corruptedSpawned && (_forceCorr || (ucLeft().length && Math.random()<UC.chance))){
       const midc=1+rnd(Math.max(1,N-3)); const cand=(cols[midc]||[]).filter(nd=>nd&&nd.type!=='boss'&&nd.type!=='start');
-      if(cand.length){ const nd=cand[rnd(cand.length)]; nd.type='corrupted'; nd.corrupted=true; SCRIM._corruptedSpawned=true; }
+      if(cand.length){ const nd=cand[rnd(cand.length)]; nd.type='corrupted'; nd.corrupted=true; nd.corr=ucPickCard(); SCRIM._corruptedSpawned=true; }
     }
   }catch(e){}
   return { cols, pos:{c:0,r:0} };
@@ -17830,6 +17890,7 @@ function enemyDeck(k){
 }
 function scrimBossDeck(b){ const dk=b.deck||scrimRandomDeck(); const def=enemyDeck(dk); return { ab:def.ab.map(i=>({d:dk,i})).slice(0,16), bm:scrimNoHeal(def.bm).slice(0,8), cr:[] }; }
 function scrimOppPlayer(node){
+  if(node.corrupted) return ucBoss(node);   /* fix_corrupted_ultras */
   if(node.corrupted){
     const fd=firstedById('otdesi_1e');
     const bc=makeChar({id:'otdesi_boss',name:'O.T. & Desi',hp:200,accent:fd.accent,img:fd.img,tags:['villain'],atk:clone(fd.atk),blk:clone(fd.blk)},1.0);
@@ -17900,7 +17961,7 @@ function scrimStartBattle(node){
         you, opp, log:[], scrim:{ node, ruleShift:null, shiftName:null, shiftText:null, eliteId:null, rosettaUsed:false } };
   scrimApplyShift(node);
   APP.screen='play';
-  pushLog(node.corrupted?('\ud83d\udc94 CORRUPTED ADAPTATION \u2014 O.T. & Desi block your path! Defeat them to claim the card.'):(node.superboss?('\u26a0 COMMENCEMENT \u2014 THE SENSORY OVER-LORD RISES!'):(node.boss?('\u26a0 ALGORITHM CORE \u2014 '+S.opp.name+'!'):(node.type==='elite'?('\ud83c\udf93 Thesis Defense \u2014 '+(S.scrim.shiftName||'an elite fight')+'!'):'\u2694 A Scrimmage begins.'))));
+  pushLog(node.corrupted?('\ud83d\udc94 CORRUPTED ADAPTATION \u2014 '+S.opp.name+' in your path! Win to claim the card.'):(node.superboss?('\u26a0 COMMENCEMENT \u2014 THE SENSORY OVER-LORD RISES!'):(node.boss?('\u26a0 ALGORITHM CORE \u2014 '+S.opp.name+'!'):(node.type==='elite'?('\ud83c\udf93 Thesis Defense \u2014 '+(S.scrim.shiftName||'an elite fight')+'!'):'\u2694 A Scrimmage begins.'))));
   if(S.scrim.ruleShift){ pushLog((node.boss?'Global Rule Shift \u2014 ':'Elite Rule \u2014 ')+S.scrim.shiftName+': '+S.scrim.shiftText); }
   if(node.boss){ S._curseNew=true; if((META.bossSeen||[]).indexOf(node.boss)<0){ META.bossSeen.push(node.boss); metaSave(); } }
   render(); if(S._curseNew){ S._curseNew=false; try{ fpCurse(); }catch(e){} } dealOpening();
@@ -18082,7 +18143,7 @@ function scrimEventChoose(i){
     case 'part': { const a=grantArt(); msg=a?('The professor hands you <b>'+a.ic+' '+a.name+'</b>.'):'You already own everything on offer.'; break; }
     case 'settle': SCRIM.lf-=ch.need; msg='Settled. The librarian nods approvingly.'; break;
     case 'curse': SCRIM.team.forEach(t=>{ t.maxHp=Math.max(20,t.maxHp-6); if(t.curHp>t.maxHp)t.curHp=t.maxHp; }); msg='The distraction lingers \u2014 <b>\u22126 Max HP</b> to your roster for the rest of the run.'; break;
-    case 'swap': { const feids=feAll().map(f=>f.id).filter(id=>!SCRIM.team.some(t=>t.fe&&t.id===id)); if(!feids.length){ msg='No substitutes are available.'; break; } const feid=feids[rnd(feids.length)]; const fd=firstedById(feid); if(!fd){ msg='No substitutes are available.'; break; } const idx=SCRIM.team.findIndex(t=>!t.fe); const slot=idx>=0?idx:0; const mx=fd.hp||90; SCRIM.team[slot]={fe:true,id:feid,deck:fd.deck,curHp:mx,maxHp:mx}; if((META.commanders||[]).indexOf(feid)<0){ META.commanders.push(feid); metaSave(); } msg='A substitute steps in: <b>'+fd.name+'</b> joins your roster.'; break; }
+    case 'swap': { const feids=feAll().filter(f=>f.tier!=='ultra').map(f=>f.id).filter(id=>!SCRIM.team.some(t=>t.fe&&t.id===id)); if(!feids.length){ msg='No substitutes are available.'; break; } const feid=feids[rnd(feids.length)]; const fd=firstedById(feid); if(!fd){ msg='No substitutes are available.'; break; } const idx=SCRIM.team.findIndex(t=>!t.fe); const slot=idx>=0?idx:0; const mx=fd.hp||90; SCRIM.team[slot]={fe:true,id:feid,deck:fd.deck,curHp:mx,maxHp:mx}; if((META.commanders||[]).indexOf(feid)<0){ META.commanders.push(feid); metaSave(); } msg='A substitute steps in: <b>'+fd.name+'</b> joins your roster.'; break; }
     case 'lfcard': { const decks=Object.keys(DATA.characters); const d=decks[rnd(decks.length)]; const ci=rnd(DATA.abcs[d].length); SCRIM.deck.ab.push({d:d,i:ci}); const cd=DATA.abcs[d][ci]; msg='From the papers: a new <b>'+(cd?cd.type:'ABC')+'</b> card joins your deck.'; break; }
     case 'lfart': { const a=grantArt(); msg=a?('From the trinkets: <b>'+a.ic+' '+a.name+'</b>.'):'The trinket pile is bare.'; break; }
     case 'cram': SCRIM.team.forEach(t=>{ t.curHp=t.maxHp; }); SCRIM._noNextReward=true; msg='Rested and ready \u2014 <b>team healed to full.</b> (Your next Scrimmage gives no card.)'; break;
@@ -18127,10 +18188,10 @@ function scrimAfterBattle(){
   SCRIM._gainedArt=art;
   if(node.corrupted){
     S=null; stopTurnTimer(); APP.screen='scrim';
-    const fd=firstedById('otdesi_1e'); const mx=fd.hp||120;
-    SCRIM.team.push({fe:true,id:'otdesi_1e',deck:fd.deck,curHp:mx,maxHp:mx});
-    if((META.commanders||[]).indexOf('otdesi_1e')<0){ META.commanders.push('otdesi_1e'); }
-    META.otdesiEarned=true; metaSave();
+    const fd=ucCard(SCRIM.pending&&SCRIM.map&&SCRIM.map.cols[SCRIM.pending.c]&&SCRIM.map.cols[SCRIM.pending.c][SCRIM.pending.r]); const mx=fd.hp||120; SCRIM._corrWon=fd.id;
+    SCRIM.team.push({fe:true,id:fd.id,deck:fd.deck,curHp:mx,maxHp:mx});
+    if((META.commanders||[]).indexOf(fd.id)<0){ META.commanders.push(fd.id); }
+    if(fd.id==='otdesi_1e') META.otdesiEarned=true; metaSave();
     SCRIM._corruptedWon=true; SCRIM._corruptedPos={c:SCRIM.pending.c,r:SCRIM.pending.r}; SCRIM.view='corruptedreward'; try{SFX.card('pack_take',0.8);}catch(e){} render(); scrimSave(); return;
   }
   if(node.superboss){
@@ -19284,7 +19345,7 @@ function arenaOffstageStart(uid){ if(!S) return; const p=S.you;
    result and plays the pixel coin. Used by the "coin:heads|tails" evolution trigger and
    by coinSurvive; any future coin effect should call it too. */
 function cmIsChar(t,id){ return !!t && (t.id===id || (t.fe&&t.base&&t.base[1]===id)); }
-function cmPierceLam(att){ return !!(att&&att.act>1&&att.passive&&att.passive.pierceLaminate); }
+function cmPierceLam(att){ return !!(att&&att.passive&&(att.act>1&&att.passive.pierceLaminate||ucRule(att)&&ucRule(att).pierceLam)); }
 function abcCoinFlip(label){ const heads=Math.random()<0.5;
   pushLog(`\uD83E\uDE99 ${label} \u2014 the coin lands ${heads?'HEADS':'TAILS'}.`);
   try{ if(typeof abcPxCoin==='function') abcPxCoin(heads); }catch(e){}
