@@ -4718,6 +4718,7 @@ body:has(.jb) #audioCtl{bottom:auto;top:10px;left:auto;right:10px}
 .st-token.go .lg1{animation:scA .3s steps(2) infinite}.st-token.go .lg2{animation:scA .3s steps(2) .15s infinite}.st-token.go .sc-bob{animation:scB .3s ease-in-out infinite alternate}@keyframes scA{50%{transform:translateY(-12px)}}@keyframes scB{to{transform:translateY(-3px)}}
 .sc-re{white-space:nowrap}@media(prefers-reduced-motion:reduce){.st-token.go *{animation:none!important}}
 @media(max-width:600px){.kit-card{position:relative}.kit-card .kit-bk{position:absolute;right:12px;top:12px;width:88px;height:105px;margin:0}.kit-card .kit-nm,.kit-card .kit-bl{padding-right:100px}.kit-card .kit-bl{min-height:62px}}
+/* fix_scrim_touchups: room for the book above Start */ .st-tome #smap.st-route{padding-top:32px!important}
 </style>
 </head>
 <body>
@@ -10766,7 +10767,7 @@ window.addEventListener('click',function(e){
       const ns='http://www.w3.org/2000/svg', path=document.createElementNS(ns,'path');
       path.setAttribute('d',stCurve(x1,y1,x2,y2)); path.setAttribute('class','st-ink trail st-draw'); svg.appendChild(path);
       const L=path.getTotalLength(); path.style.strokeDasharray=L; path.style.strokeDashoffset=L; path.style.transition='stroke-dashoffset '+ms+'ms ease-in-out';
-      const tok=svg.querySelector('.st-token'); if(tok){ tok.style.transition='transform '+ms+'ms ease-in-out'; }
+      const tok=document.querySelector('.st-token'); if(tok){ tok.style.transition='transform '+ms+'ms ease-in-out'; }
       requestAnimationFrame(function(){ path.style.strokeDashoffset='0'; if(tok) tok.setAttribute('transform','translate('+x2+','+(y2-30)+')'); });
     }
     b.classList.add('st-stamp');
@@ -13620,7 +13621,7 @@ const SC_BK={"a":"<path d=\"M-45.4 8.2Q-68.1 0.1 -62.8 -33.9\" fill=\"none\" str
 function scBook(k){ const B=SC_BK, kit=B.col[k]?k:'own', g='<g stroke-linecap="round" stroke-linejoin="round">'; if(kit==='own') return g+B.own[0]+B.l+B.own[1]+'</g>'; const c=B.col[kit]; return g+B.a+B.l+B.r+B.f.replace(/@C/g,c[0]).replace(/@D/g,c[1])+B.w[kit].replace('@F',B.face)+'</g>'; }
 function scSvg(k){ return '<svg viewBox="-92 -112 184 220" aria-hidden="true">'+scBook(k)+'</svg>'; }
 { const roads=scrimDrawConnectors, kits=scrimKitScreen;
-  scrimDrawConnectors=function(){ const r=roads.apply(this,arguments); try{ const t=document.querySelector('.st-token'); if(t) t.innerHTML='<g transform="translate(29 24)"><ellipse cx="1" cy="23" rx="16" ry="4" fill="#1d130c" opacity=".3"/><g class="sc-bob"><g transform="translate(0 -11) scale(.32)">'+scBook(SCRIM.kit)+'</g></g></g>'; }catch(e){} return r; };
+  scrimDrawConnectors=function(){ const r=roads.apply(this,arguments); try{ /* fix_scrim_touchups */ const v=document.getElementById('smapLines'), t=v&&v.querySelector('.st-token'), o=document.getElementById('smapTop'); if(o) o.remove(); if(t){ const n=v.cloneNode(false); n.id='smapTop'; n.style.zIndex='3'; n.appendChild(t); v.after(n); } if(t) t.innerHTML='<g transform="translate(0 6)"><ellipse cx="1" cy="23" rx="16" ry="4" fill="#1d130c" opacity=".3"/><g class="sc-bob"><g transform="translate(0 -11) scale(.32)">'+scBook(SCRIM.kit)+'</g></g></g>'; }catch(e){} return r; };
   scrimKitScreen=function(){ const h=kits.apply(this,arguments); try{ return h.replace(/(data-scrim="kit:(\w+)">)<div class="kit-ic">[^]*?<\/div>/g,function(m,a,k){ return SC_BK.col[k]?a+'<div class="kit-bk">'+scSvg(k)+'</div>':m; }).replace(/(id="okCard">)<div class="kit-ic">[^]*?<\/div>/,function(m,a){ return a+'<div class="kit-bk">'+scSvg('own')+'</div>'; }); }catch(e){ return h; } }; }
 if(typeof window!=='undefined') window.addEventListener('click',function(){ if(!ST.busy) return; const t=document.querySelector('.st-token'); if(t) t.classList.add('go'); },true);
 
@@ -17340,6 +17341,7 @@ function rollTierPack(setId,tier){
   function pull(r){
     if(T.reach.indexOf(r)<0) return null;
     var a=avail(r); if(!a.length) return null;
+    if(r==='R'){ var ul=function(o){ var f=o.k==='cmd'&&firstedById(o.id); return !!f&&f.tier==='ultra'; }, pl=a.filter(function(o){ return !ul(o); }), ut=a.filter(ul); if(pl.length&&ut.length) a=Math.random()<0.05?ut:pl; }   /* fix_scrim_touchups */
     if(r==='C'){ var fresh=a.filter(function(o){ return o.k!=='bm'||bmOwned(o.id)===0; }); if(fresh.length) a=fresh; }
     var x=a[rnd(a.length)]; taken.push(x.cid||(x.k+':'+x.id)); return x;
   }
