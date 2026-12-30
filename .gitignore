@@ -14,3 +14,7 @@ dist/stub.html
 # Playwright output
 test-results/
 playwright-report/
+
+# patch backups (moved to ../ABC-backups by tidy_backups.py)
+*.bak_*
+*.bak.*
